@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T07:32:16.834658+00:00",
+  "generated_at": "2026-12-23T08:00:19.769601+00:00",
   "metrics": {
     "total_experiments": 37,
-    "completed_experiments": 6,
-    "pending_experiments": 31,
+    "completed_experiments": 7,
+    "pending_experiments": 30,
     "failed_experiments": 0,
-    "successful_runs": 6,
+    "successful_runs": 7,
     "failed_runs": 0,
-    "total_runs": 6,
+    "total_runs": 7,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 7,
+    "total_tests_passed": 8,
     "total_tests_failed": 0,
-    "benchmark_suites": 5,
-    "reports_generated": 12
+    "benchmark_suites": 6,
+    "reports_generated": 14
   },
   "categories": [
     {
@@ -27,8 +27,8 @@
       "id": "algorithms",
       "label": "Algorithms",
       "total": 6,
-      "completed": 1,
-      "pending": 5,
+      "completed": 2,
+      "pending": 4,
       "failed": 0
     },
     {
@@ -65,6 +65,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-23-al-001-aff086",
+      "task_id": "AL-001",
+      "task_title": "Searching Algorithms Comparison",
+      "category": "algorithms",
+      "category_label": "Algorithms",
+      "status": "completed",
+      "trigger": "workflow_dispatch",
+      "started_at": "2026-12-23T08:00:16.350722+00:00",
+      "duration_ms": 1596.65,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-23_al-001.md"
+    },
     {
       "run_id": "2026-12-23-ml-005-73c7d6",
       "task_id": "ML-005",
@@ -151,6 +165,50 @@
     }
   ],
   "latest_benchmarks": [
+    {
+      "id": "algo-search-comparison",
+      "title": "Searching Algorithms: Linear vs Jump vs Exponential vs Binary",
+      "category": "algorithms",
+      "executed_at": "2026-12-23T08:00:17.514734+00:00",
+      "chart_web_path": "/charts/algo-search-comparison.png",
+      "fastest": {
+        "implementation": "Binary Search",
+        "input_size": 10000,
+        "iterations": 5,
+        "warmup": 1,
+        "min_ms": 0.011,
+        "median_ms": 0.0118,
+        "mean_ms": 0.0139,
+        "max_ms": 0.023,
+        "p95_ms": 0.023,
+        "stdev_ms": 0.0051,
+        "peak_memory_kb": 0.66,
+        "throughput_ops_sec": 719548699.1,
+        "notes": "",
+        "result_checksum": "int:22700",
+        "speedup_vs_slowest": 78.32,
+        "ratio_to_fastest": 1.0
+      },
+      "slowest": {
+        "implementation": "Linear Search",
+        "input_size": 150000,
+        "iterations": 5,
+        "warmup": 1,
+        "min_ms": 11.0493,
+        "median_ms": 11.0955,
+        "mean_ms": 11.3221,
+        "max_ms": 12.2824,
+        "p95_ms": 12.2824,
+        "stdev_ms": 0.5374,
+        "peak_memory_kb": 0.73,
+        "throughput_ops_sec": 13248443.7,
+        "notes": "",
+        "result_checksum": "int:340500",
+        "speedup_vs_slowest": 1.0,
+        "ratio_to_fastest": 592.78
+      },
+      "measurements_count": 12
+    },
     {
       "id": "internals-slots-memory",
       "title": "Object Layout: __dict__ vs __slots__ Allocation & Memory",
@@ -282,50 +340,6 @@
         "ratio_to_fastest": 5.62
       },
       "measurements_count": 9
-    },
-    {
-      "id": "algo-sorting-comparison",
-      "title": "Sorting Algorithms: Pure Python Sorts vs CPython Timsort",
-      "category": "algorithms",
-      "executed_at": "2026-12-23T06:48:53.022833+00:00",
-      "chart_web_path": "/charts/algo-sorting-comparison.png",
-      "fastest": {
-        "implementation": "CPython Timsort",
-        "input_size": 400,
-        "iterations": 5,
-        "warmup": 1,
-        "min_ms": 0.023,
-        "median_ms": 0.026,
-        "mean_ms": 0.0334,
-        "max_ms": 0.0567,
-        "p95_ms": 0.0567,
-        "stdev_ms": 0.0144,
-        "peak_memory_kb": 3.25,
-        "throughput_ops_sec": 11961722.5,
-        "notes": "",
-        "result_checksum": "list(len=400)",
-        "speedup_vs_slowest": 141.39,
-        "ratio_to_fastest": 1.0
-      },
-      "slowest": {
-        "implementation": "Insertion Sort",
-        "input_size": 1600,
-        "iterations": 5,
-        "warmup": 1,
-        "min_ms": 126.6345,
-        "median_ms": 133.3419,
-        "mean_ms": 134.5439,
-        "max_ms": 144.5145,
-        "p95_ms": 144.5145,
-        "stdev_ms": 6.6439,
-        "peak_memory_kb": 12.69,
-        "throughput_ops_sec": 11892.0,
-        "notes": "",
-        "result_checksum": "list(len=1600)",
-        "speedup_vs_slowest": 1.0,
-        "ratio_to_fastest": 827.96
-      },
-      "measurements_count": 15
     }
   ]
 }

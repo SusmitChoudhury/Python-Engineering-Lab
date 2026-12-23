@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:32:16.834658+00:00",
+  "generated_at": "2026-12-23T08:00:19.769601+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -205,15 +205,15 @@
         ]
       },
       "priority": 7,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": "algo-search-comparison",
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-23T08:00:17.951018+00:00",
+      "last_duration_ms": 1596.65,
+      "attempts": 1,
       "max_retries": 2,
       "timeout_seconds": 60,
       "last_error": null,
-      "last_report_path": null
+      "last_report_path": "reports/daily/2026-12-23_al-001.md"
     },
     {
       "id": "DS-005",
