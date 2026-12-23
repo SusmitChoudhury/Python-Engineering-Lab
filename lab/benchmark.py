@@ -28,14 +28,21 @@ from lab.config import (
 )
 
 # Editorial palette matching web dashboard
-PALETTE = {
+PALETTE: dict[str, str] = {
     "ivory": "#FAF8F4",
     "panel": "#F3F0E8",
     "grid": "#DDD9CF",
     "charcoal": "#1E201D",
     "graphite": "#4A4D48",
-    "series": ["#2E4A39", "#697349", "#A15B3E", "#4A4D48", "#8B816F", "#3B5E59"],
 }
+SERIES_COLORS: tuple[str, ...] = (
+    "#2E4A39",
+    "#697349",
+    "#A15B3E",
+    "#4A4D48",
+    "#8B816F",
+    "#3B5E59",
+)
 
 
 def capture_environment() -> dict[str, Any]:
@@ -183,7 +190,7 @@ def render_benchmark_chart(
                 marker="o",
                 linewidth=2.0,
                 markersize=5,
-                color=PALETTE["series"][idx % len(PALETTE["series"])],
+                color=SERIES_COLORS[idx % len(SERIES_COLORS)],
                 label=impl,
             )
         ax1.set_xlabel("Input size (n)", fontsize=9, color=PALETTE["graphite"])
@@ -192,7 +199,7 @@ def render_benchmark_chart(
             next(float(m["mean_ms"]) for m in measurements if m["implementation"] == impl)
             for impl in implementations
         ]
-        colors = [PALETTE["series"][i % len(PALETTE["series"])] for i in range(len(implementations))]
+        colors = [SERIES_COLORS[i % len(SERIES_COLORS)] for i in range(len(implementations))]
         bars = ax1.bar(range(len(implementations)), means, color=colors, width=0.58)
         ax1.set_xticks(range(len(implementations)))
         ax1.set_xticklabels(implementations, rotation=18, ha="right", fontsize=8.5, color=PALETTE["charcoal"])
@@ -227,7 +234,7 @@ def render_benchmark_chart(
     largest_rows = [m for m in measurements if int(m["input_size"]) == largest_size]
     labels = [str(m["implementation"]) for m in largest_rows]
     memories = [float(m["peak_memory_kb"]) for m in largest_rows]
-    colors = [PALETTE["series"][i % len(PALETTE["series"])] for i in range(len(labels))]
+    colors = [SERIES_COLORS[i % len(SERIES_COLORS)] for i in range(len(labels))]
     y_pos = range(len(labels))
     bars = ax2.barh(y_pos, memories, color=colors, height=0.56)
     ax2.set_yticks(list(y_pos))

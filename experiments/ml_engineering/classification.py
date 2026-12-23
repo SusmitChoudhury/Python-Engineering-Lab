@@ -46,7 +46,7 @@ class LogisticRegressionNP:
 
     @staticmethod
     def _sigmoid(z: np.ndarray) -> np.ndarray:
-        return 1.0 / (1.0 + np.exp(-np.clip(z, -35.0, 35.0)))
+        return np.asarray(1.0 / (1.0 + np.exp(-np.clip(z, -35.0, 35.0))), dtype=float)
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> LogisticRegressionNP:
         n, d = X.shape
@@ -105,7 +105,7 @@ class GaussianNaiveBayesNP:
         mat -= mat.max(axis=1, keepdims=True)
         probs = np.exp(mat)
         probs /= probs.sum(axis=1, keepdims=True)
-        return probs[:, 1] if probs.shape[1] > 1 else probs[:, 0]
+        return np.asarray(probs[:, 1] if probs.shape[1] > 1 else probs[:, 0], dtype=float)
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         assert self.classes_ is not None
@@ -127,7 +127,7 @@ class KNNClassifierNP:
         assert self.X_train_ is not None and self.y_train_ is not None
         dists = np.linalg.norm(X[:, None, :] - self.X_train_[None, :, :], axis=2)
         nn_idx = np.argsort(dists, axis=1)[:, : self.k]
-        return np.mean(self.y_train_[nn_idx], axis=1)
+        return np.asarray(np.mean(self.y_train_[nn_idx], axis=1), dtype=float)
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         return (self.predict_proba(X) >= 0.5).astype(int)

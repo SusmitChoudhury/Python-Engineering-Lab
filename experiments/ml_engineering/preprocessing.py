@@ -49,7 +49,7 @@ class StandardScalerNP:
     def transform(self, X: np.ndarray) -> np.ndarray:
         if self.mean_ is None or self.scale_ is None:
             raise RuntimeError("Scaler must be fitted before transform()")
-        return (X - self.mean_) / self.scale_
+        return np.asarray((X - self.mean_) / self.scale_, dtype=float)
 
     def fit_transform(self, X: np.ndarray) -> np.ndarray:
         return self.fit(X).transform(X)
@@ -69,7 +69,7 @@ class MinMaxScalerNP:
     def transform(self, X: np.ndarray) -> np.ndarray:
         if self.min_ is None or self.range_ is None:
             raise RuntimeError("Scaler must be fitted before transform()")
-        return (X - self.min_) / self.range_
+        return np.asarray((X - self.min_) / self.range_, dtype=float)
 
     def fit_transform(self, X: np.ndarray) -> np.ndarray:
         return self.fit(X).transform(X)
