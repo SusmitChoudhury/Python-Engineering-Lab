@@ -124,7 +124,7 @@ def send_notification(
         with client_factory(cfg.smtp_host, cfg.smtp_port, timeout=20) as smtp:
             smtp.login(cfg.sender, cfg.app_password)
             smtp.send_message(msg)
-    except Exception as exc:  # noqa: BLE001 — never crash core lab due to email failure
+    except Exception as exc:
         return NotificationResult(
             sent=False,
             status="failed",

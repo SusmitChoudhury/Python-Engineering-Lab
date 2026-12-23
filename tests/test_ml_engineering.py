@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import numpy as np
-
 from experiments.ml_engineering.classification import (
     GaussianNaiveBayesNP,
     KNNClassifierNP,
@@ -32,7 +31,7 @@ from experiments.ml_engineering.regression import (
 def test_preprocessing_scalers_and_stratified_split() -> None:
     X = np.array([[1.0, 10.0], [2.0, 10.0], [3.0, 10.0], [4.0, 10.0], [5.0, 10.0], [6.0, 10.0]])
     y = np.array([0, 0, 0, 1, 1, 1])
-    X_tr, X_te, y_tr, y_te = stratified_train_test_split(X, y, test_size=0.33, seed=1)
+    X_tr, _X_te, y_tr, y_te = stratified_train_test_split(X, y, test_size=0.33, seed=1)
     assert y_tr.mean() == y_te.mean()
     std_s = StandardScalerNP().fit_transform(X_tr)
     assert np.allclose(std_s.mean(axis=0), 0.0, atol=1e-7)

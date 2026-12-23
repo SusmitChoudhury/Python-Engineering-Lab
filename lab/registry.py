@@ -146,9 +146,7 @@ def select_next_task(
         dedup_key = f"{task.id}:{run_date_utc}" if run_date_utc else None
         if dedup_key and dedup_key in keys:
             continue
-        if task.status == "pending":
-            candidates.append(task)
-        elif (
+        if task.status == "pending" or (
             allow_retry_failed
             and task.status == "failed"
             and task.attempts <= task.max_retries

@@ -51,7 +51,7 @@ def profile_numeric_column(series: pd.Series) -> dict[str, Any]:
     upper = q3 + 1.5 * iqr
     outliers = clean[(clean < lower) | (clean > upper)]
     return {
-        "count": int(len(clean)),
+        "count": len(clean),
         "mean": round(float(clean.mean()), 2),
         "std": round(float(clean.std(ddof=1)), 2) if len(clean) > 1 else 0.0,
         "min": round(float(clean.min()), 2),
@@ -59,7 +59,7 @@ def profile_numeric_column(series: pd.Series) -> dict[str, Any]:
         "median": round(float(clean.median()), 2),
         "q3": round(q3, 2),
         "max": round(float(clean.max()), 2),
-        "iqr_outliers": int(len(outliers)),
+        "iqr_outliers": len(outliers),
     }
 
 

@@ -135,7 +135,7 @@ def run_experiment() -> dict:
     }
     return build_result(
         task_id="AL-002",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"sample_size": len(data), "value_domain": "0..200", "seed": 2026},
         metrics={
             "all_correct": all(verified.values()),

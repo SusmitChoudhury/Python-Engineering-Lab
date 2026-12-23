@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 from experiments._base import build_result, emit_json
 
@@ -38,7 +38,7 @@ EXPERIMENT_META = {
 }
 
 
-class CircularQueue(Generic[T]):
+class CircularQueue[T]:
     """FIFO queue backed by a circular array with optional resizing."""
 
     def __init__(self, capacity: int = 8, auto_grow: bool = True) -> None:
@@ -101,7 +101,7 @@ def run_experiment() -> dict:
     q.extend(range(100, 140))
     return build_result(
         task_id="DS-002",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"initial_capacity": 4, "enqueued_total": 140, "dequeued": 60},
         metrics={
             "final_size": len(q),

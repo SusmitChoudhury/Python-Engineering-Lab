@@ -146,7 +146,7 @@ def build_pr_body(record: dict[str, Any], changed_files: list[str] | None = None
         "",
         "### What Changed",
         f"- Executed `{task_id}` via `python-engineering-lab-bot` (status: **{status}**).",
-        f"- Recorded execution history, updated task registry, generated Markdown/JSON reports, and refreshed static dashboard data.",
+        "- Recorded execution history, updated task registry, generated Markdown/JSON reports, and refreshed static dashboard data.",
     ]
     if changed_files:
         preview = changed_files[:15]

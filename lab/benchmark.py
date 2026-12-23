@@ -20,7 +20,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from lab.config import BENCHMARK_REPORTS_DIR, WEB_PUBLIC_CHARTS_DIR, atomic_write_json, atomic_write_text
+from lab.config import (
+    BENCHMARK_REPORTS_DIR,
+    WEB_PUBLIC_CHARTS_DIR,
+    atomic_write_json,
+    atomic_write_text,
+)
 
 # Editorial palette matching web dashboard
 PALETTE = {

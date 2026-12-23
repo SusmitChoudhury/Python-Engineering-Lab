@@ -6,11 +6,14 @@ import asyncio
 from pathlib import Path
 
 import pytest
-
 from experiments.python_internals.asyncio_lab import run_bounded_batch
 from experiments.python_internals.context_managers import AtomicFileWriter, measure_block
 from experiments.python_internals.decorators import retry, timed, ttl_lru_cache
-from experiments.python_internals.generators import pipeline_filter_square, take, welford_accumulator
+from experiments.python_internals.generators import (
+    pipeline_filter_square,
+    take,
+    welford_accumulator,
+)
 from experiments.python_internals.iterators import ChunkIterator, FloatRange, SlidingWindow
 from experiments.python_internals.memory_management import (
     RegularRecord,

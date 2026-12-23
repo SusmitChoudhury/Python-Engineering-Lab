@@ -111,7 +111,7 @@ def run_experiment() -> dict:
 
     return build_result(
         task_id="ML-001",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"samples": len(X), "features": X.shape[1], "test_size": 0.2},
         metrics={
             "train_rows": len(X_train),

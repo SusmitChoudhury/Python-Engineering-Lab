@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from functools import lru_cache
+from functools import cache
 
 from experiments._base import build_result, emit_json
 
@@ -92,7 +92,7 @@ def flatten_dict(data: dict, *, sep: str = ".", prefix: str = "") -> dict:
     return out
 
 
-@lru_cache(maxsize=None)
+@cache
 def fibonacci_memo(n: int) -> int:
     if n < 0:
         raise ValueError("n must be non-negative")

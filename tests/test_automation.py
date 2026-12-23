@@ -5,13 +5,17 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
-from experiments.automation.api_integration import _start_mock_server, ResilientAPIClient
+from experiments.automation.api_integration import ResilientAPIClient, _start_mock_server
 from experiments.automation.csv_processing import DEFAULT_FIXTURE as CSV_FIXTURE
 from experiments.automation.csv_processing import process_events_csv
 from experiments.automation.data_validation import partition_records
 from experiments.automation.file_management import find_duplicates, index_by_extension, safe_join
-from experiments.automation.json_processing import canonical_digest, deep_merge, diff_json, get_by_path
+from experiments.automation.json_processing import (
+    canonical_digest,
+    deep_merge,
+    diff_json,
+    get_by_path,
+)
 from experiments.automation.log_analysis import DEFAULT_FIXTURE as LOG_FIXTURE
 from experiments.automation.log_analysis import analyze_log_lines
 

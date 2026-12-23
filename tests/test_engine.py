@@ -7,7 +7,6 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
-
 from lab.config import EmailConfig, GitHubConfig, redact_secrets, safe_resolve_path
 from lab.executor import execute_task, parse_pytest_counts, validate_expected_output
 from lab.exporter import export_dashboard_data

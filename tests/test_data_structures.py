@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from experiments.data_structures.bst import BinarySearchTree
 from experiments.data_structures.graph import Graph
 from experiments.data_structures.hash_table import HashTable

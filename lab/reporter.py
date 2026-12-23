@@ -11,7 +11,6 @@ from typing import Any
 from lab.config import (
     DAILY_REPORTS_DIR,
     WEEKLY_REPORTS_DIR,
-    atomic_write_json,
     atomic_write_text,
 )
 from lab.models import CATEGORY_LABELS, ExecutionRecord, TaskSpec
@@ -77,7 +76,7 @@ def generate_daily_report(
         "",
         f"1. Validated task registry entry and safe path bounds for `{task.execution_script}`.",
         f"2. Executed module script in an isolated subprocess (`shell=False`, timeout `{task.timeout_seconds}s`).",
-        f"3. Verified expected JSON schema keys against actual stdout payload.",
+        "3. Verified expected JSON schema keys against actual stdout payload.",
         f"4. Executed verification test suite via `{task.test_command}`.",
     ]
     if task.benchmark_id:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 from experiments._base import build_result, emit_json
 
@@ -38,7 +38,7 @@ EXPERIMENT_META = {
 }
 
 
-class MinHeap(Generic[T]):
+class MinHeap[T]:
     """Array-backed binary min-heap built without relying on heapq."""
 
     def __init__(self, items: Iterable[T] = ()) -> None:
@@ -106,7 +106,7 @@ class MinHeap(Generic[T]):
         return len(self._data)
 
 
-def top_k_largest(values: Iterable[T], k: int) -> list[T]:
+def top_k_largest[T](values: Iterable[T], k: int) -> list[T]:
     """Select k largest items in O(n log k) time using a bounded MinHeap."""
     if k <= 0:
         return []
@@ -131,7 +131,7 @@ def run_experiment() -> dict:
 
     return build_result(
         task_id="DS-005",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"input_size": len(data), "k": 3},
         metrics={
             "heap_invariant_valid": valid,

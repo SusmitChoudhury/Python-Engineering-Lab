@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
-
 from experiments.data_engineering.data_cleaning import DEFAULT_FIXTURE, clean_service_events
 from experiments.data_engineering.data_transformation import transform_events
 from experiments.data_engineering.dataset_analysis import correlation_pair, profile_numeric_column

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Iterable, Iterator
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 from experiments._base import build_result, emit_json
 
@@ -39,7 +39,7 @@ EXPERIMENT_META = {
 }
 
 
-class SlidingWindow(Generic[T]):
+class SlidingWindow[T]:
     """Iterator yielding overlapping fixed-size tuple windows."""
 
     def __init__(self, source: Iterable[T], size: int) -> None:
@@ -61,7 +61,7 @@ class SlidingWindow(Generic[T]):
         return tuple(self._buffer)
 
 
-class ChunkIterator(Generic[T]):
+class ChunkIterator[T]:
     """Iterator yielding non-overlapping batches up to batch_size items."""
 
     def __init__(self, source: Iterable[T], batch_size: int) -> None:

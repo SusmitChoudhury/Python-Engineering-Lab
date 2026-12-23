@@ -29,7 +29,7 @@ def render_readme_status_block(
     return "\n".join(
         [
             START_MARKER,
-            f"| Metric | Measured Value |",
+            "| Metric | Measured Value |",
             "| --- | ---: |",
             f"| Total Registered Experiments | {len(tasks)} |",
             f"| Registry Completed | {completed} |",

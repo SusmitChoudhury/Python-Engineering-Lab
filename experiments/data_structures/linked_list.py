@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 from experiments._base import build_result, emit_json
 
@@ -40,13 +40,13 @@ EXPERIMENT_META = {
 
 
 @dataclass(slots=True)
-class ListNode(Generic[T]):
+class ListNode[T]:
     value: T | None
     prev: ListNode[T] | None = None
     next: ListNode[T] | None = None
 
 
-class DoublyLinkedList(Generic[T]):
+class DoublyLinkedList[T]:
     """Sentinel-anchored doubly linked list."""
 
     def __init__(self, items: Iterable[T] = ()) -> None:

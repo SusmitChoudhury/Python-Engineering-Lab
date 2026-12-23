@@ -119,12 +119,12 @@ def export_dashboard_data(
     experiments: list[dict[str, Any]] = []
     for task in tasks:
         script_path = safe_resolve_path(task.execution_script, REPO_ROOT)
-        extracted = (
+        extracted: dict[str, Any] = (
             _extract_experiment_meta(script_path)
             if script_path.is_file()
             else {"meta": {}, "docstring": "", "source": "", "line_count": 0}
         )
-        meta = extracted["meta"]
+        meta: dict[str, Any] = dict(extracted["meta"])
         latest_run = latest_run_by_task.get(task.id)
         test_file = _extract_test_file_from_command(task.test_command)
 

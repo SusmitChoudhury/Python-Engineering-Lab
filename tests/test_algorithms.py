@@ -5,7 +5,6 @@ from __future__ import annotations
 import random
 
 import pytest
-
 from experiments.algorithms.dynamic_programming import (
     edit_distance,
     knapsack_01,

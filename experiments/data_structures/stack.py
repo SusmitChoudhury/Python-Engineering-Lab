@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 from experiments._base import build_result, emit_json
 
@@ -39,7 +39,7 @@ EXPERIMENT_META = {
 }
 
 
-class Stack(Generic[T]):
+class Stack[T]:
     """Generic LIFO stack with optional max capacity."""
 
     def __init__(self, items: Iterable[T] = (), max_capacity: int | None = None) -> None:
@@ -124,9 +124,8 @@ def is_balanced_delimiters(expression: str) -> bool:
     for ch in expression:
         if ch in _OPENERS:
             stack.push(ch)
-        elif ch in _PAIRS:
-            if not stack or stack.pop() != _PAIRS[ch]:
-                return False
+        elif ch in _PAIRS and (not stack or stack.pop() != _PAIRS[ch]):
+            return False
     return not stack
 
 

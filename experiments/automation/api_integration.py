@@ -99,7 +99,7 @@ def _start_mock_server() -> tuple[HTTPServer, threading.Thread, dict[str, int]]:
     state = {"calls": 0}
 
     class Handler(BaseHTTPRequestHandler):
-        def do_GET(self) -> None:  # noqa: N802
+        def do_GET(self) -> None:
             state["calls"] += 1
             if state["calls"] == 1:
                 self.send_response(503)
@@ -119,7 +119,7 @@ def _start_mock_server() -> tuple[HTTPServer, threading.Thread, dict[str, int]]:
             self.end_headers()
             self.wfile.write(encoded)
 
-        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: Any) -> None:
             return
 
     server = HTTPServer(("127.0.0.1", 0), Handler)

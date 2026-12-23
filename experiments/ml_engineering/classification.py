@@ -157,7 +157,7 @@ def run_experiment() -> dict:
 
     return build_result(
         task_id="ML-003",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"samples": 300, "features": 4, "test_size": 0.25, "knn_k": 7},
         metrics={
             "logistic_regression_accuracy": round(lr_acc, 4),

@@ -242,7 +242,7 @@ def execute_task(
                 "measurements": suite["measurements"],
                 "observations": suite.get("observations", []),
             }
-        except Exception as exc:  # noqa: BLE001 — record failure honestly without faking success
+        except Exception as exc:
             exit_code = 1
             error_message = f"Benchmark {task.benchmark_id!r} failed: {exc}"
 

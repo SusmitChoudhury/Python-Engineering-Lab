@@ -11,7 +11,12 @@ from lab.benchmark import run_benchmark_by_id
 from lab.config import REGISTRY_PATH
 from lab.executor import execute_task, run_next_eligible
 from lab.exporter import export_dashboard_data
-from lab.github_integration import GitHubAPIError, GitHubClient, build_pr_body, detect_meaningful_changes
+from lab.github_integration import (
+    GitHubAPIError,
+    GitHubClient,
+    build_pr_body,
+    detect_meaningful_changes,
+)
 from lab.history import get_recent_records, load_history, summarize_history
 from lab.notifier import notify_daily_run, notify_pipeline_failure, notify_weekly_summary
 from lab.readme_sync import sync_readme

@@ -120,7 +120,7 @@ def run_experiment() -> dict:
     }
     return build_result(
         task_id="AL-001",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"array_size": len(data), "target": target},
         metrics={
             "found_index": results["binary"],

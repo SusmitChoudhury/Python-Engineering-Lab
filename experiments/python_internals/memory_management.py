@@ -101,7 +101,7 @@ def run_experiment() -> dict:
 
     return build_result(
         task_id="PI-005",
-        title=EXPERIMENT_META["title"],
+        title=str(EXPERIMENT_META["title"]),
         parameters={"instances": count},
         metrics={
             "regular_kb": round(reg_bytes / 1024.0, 1),

@@ -7,8 +7,12 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
-from experiments.algorithms.searching import binary_search, exponential_search, jump_search, linear_search
+from experiments.algorithms.searching import (
+    binary_search,
+    exponential_search,
+    jump_search,
+    linear_search,
+)
 from experiments.algorithms.sorting import heapsort, insertion_sort, merge_sort, quicksort_3way
 from experiments.data_structures.heap import MinHeap, top_k_largest
 from experiments.data_structures.queue_impl import CircularQueue
@@ -127,21 +131,26 @@ def bench_sorting_algorithms() -> dict[str, Any]:
         rng = random.Random(100 + n)
         dataset = [rng.randint(0, 5000) for _ in range(n)]
 
-        measurements.append(
-            measure_callable("Insertion Sort", lambda d=dataset: insertion_sort(d), input_size=n, iterations=5, warmup=1)
-        )
-        measurements.append(
-            measure_callable("Merge Sort", lambda d=dataset: merge_sort(d), input_size=n, iterations=5, warmup=1)
-        )
-        measurements.append(
-            measure_callable("Quicksort (3-way)", lambda d=dataset: quicksort_3way(d, seed=7), input_size=n, iterations=5, warmup=1)
-        )
-        measurements.append(
-            measure_callable("Heapsort", lambda d=dataset: heapsort(d), input_size=n, iterations=5, warmup=1)
-        )
-        measurements.append(
-            measure_callable("CPython Timsort", lambda d=dataset: sorted(d), input_size=n, iterations=5, warmup=1)
-        )
+        def _ins(d: list[int] = dataset) -> list[int]:
+            return insertion_sort(d)
+
+        def _mrg(d: list[int] = dataset) -> list[int]:
+            return merge_sort(d)
+
+        def _qs(d: list[int] = dataset) -> list[int]:
+            return quicksort_3way(d, seed=7)
+
+        def _hs(d: list[int] = dataset) -> list[int]:
+            return heapsort(d)
+
+        def _tim(d: list[int] = dataset) -> list[int]:
+            return sorted(d)
+
+        measurements.append(measure_callable("Insertion Sort", _ins, input_size=n, iterations=5, warmup=1))
+        measurements.append(measure_callable("Merge Sort", _mrg, input_size=n, iterations=5, warmup=1))
+        measurements.append(measure_callable("Quicksort (3-way)", _qs, input_size=n, iterations=5, warmup=1))
+        measurements.append(measure_callable("Heapsort", _hs, input_size=n, iterations=5, warmup=1))
+        measurements.append(measure_callable("CPython Timsort", _tim, input_size=n, iterations=5, warmup=1))
 
     return {
         "id": "algo-sorting-comparison",
@@ -163,24 +172,14 @@ def bench_slots_vs_dict() -> dict[str, Any]:
     sizes = [10_000, 30_000, 60_000]
     measurements: list[dict[str, Any]] = []
     for n in sizes:
-        measurements.append(
-            measure_callable(
-                "Regular class (__dict__)",
-                lambda count=n: [RegularRecord(i, i + 1, i + 2) for i in range(count)],
-                input_size=n,
-                iterations=5,
-                warmup=1,
-            )
-        )
-        measurements.append(
-            measure_callable(
-                "Slotted class (__slots__)",
-                lambda count=n: [SlottedRecord(i, i + 1, i + 2) for i in range(count)],
-                input_size=n,
-                iterations=5,
-                warmup=1,
-            )
-        )
+        def _alloc_reg(count: int = n) -> list[RegularRecord]:
+            return [RegularRecord(i, i + 1, i + 2) for i in range(count)]
+
+        def _alloc_slot(count: int = n) -> list[SlottedRecord]:
+            return [SlottedRecord(i, i + 1, i + 2) for i in range(count)]
+
+        measurements.append(measure_callable("Regular class (__dict__)", _alloc_reg, input_size=n, iterations=5, warmup=1))
+        measurements.append(measure_callable("Slotted class (__slots__)", _alloc_slot, input_size=n, iterations=5, warmup=1))
 
     largest = [m for m in measurements if m["input_size"] == max(sizes)]
     reg = next(m for m in largest if "__dict__" in m["implementation"])
@@ -193,7 +192,7 @@ def bench_slots_vs_dict() -> dict[str, Any]:
         "title": "Object Layout: __dict__ vs __slots__ Allocation & Memory",
         "category": "python_internals",
         "description": (
-            "Measures allocation latency and peak tracemalloc heap memory for 10k–60k "
+            "Measures allocation latency and peak tracemalloc heap memory for 10k-60k "
             "three-attribute records with standard __dict__ versus fixed __slots__."
         ),
         "measurements": measurements,
@@ -224,7 +223,8 @@ def bench_data_aggregation() -> dict[str, Any]:
             return {s: sums[s] / counts[s] for s in sums}
 
         def _pandas_agg(frame: pd.DataFrame = df) -> dict[str, float]:
-            return frame.groupby("service")["latency_ms"].mean().to_dict()
+            series = frame.groupby("service")["latency_ms"].mean()
+            return {str(k): float(v) for k, v in series.items()}
 
         def _numpy_agg(s_arr: np.ndarray = svc_col, l_arr: np.ndarray = lat_col) -> dict[str, float]:
             uniq, inv = np.unique(s_arr, return_inverse=True)
