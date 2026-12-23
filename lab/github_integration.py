@@ -155,7 +155,7 @@ def build_pr_body(record: dict[str, Any], changed_files: list[str] | None = None
         [
             "",
             "### Why It Changed",
-            "Scheduled weekday execution of the next eligible task in `config/task_registry.yaml`.",
+            "Scheduled daily execution of the next eligible task in `config/task_registry.yaml`.",
             "",
             "### Verification & Tests",
             f"- Automated unit tests: **{tests_line}**",

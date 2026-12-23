@@ -1,6 +1,6 @@
 # Python Engineering Lab
 
-An autonomous Python engineering, benchmarking, automated testing, and technical reporting platform. Scheduled GitHub Actions workflows execute one verified experiment each weekday, record repeatable benchmarks, generate Markdown/JSON technical reports, open reviewable pull requests under a dedicated bot identity, and export static JSON datasets for a Netlify-hosted Next.js dashboard.
+An autonomous Python engineering, benchmarking, automated testing, and technical reporting platform. Scheduled GitHub Actions workflows execute one verified experiment every day (Monday–Sunday), record repeatable benchmarks, generate Markdown/JSON technical reports, open reviewable pull requests under a dedicated bot identity, and export static JSON datasets for a Netlify-hosted Next.js dashboard.
 
 ## Live Verified Status
 
@@ -25,7 +25,7 @@ An autonomous Python engineering, benchmarking, automated testing, and technical
 - **Repeatable Benchmark Engine (`benchmarks/`)** measuring wall-clock latency (`perf_counter_ns`), peak Python heap allocation (`tracemalloc`), throughput, and relative speedups, complete with editorial Matplotlib charts.
 - **Structured Report Generator** producing deduplicated Markdown and JSON reports under `reports/daily/`, `reports/weekly/`, and `reports/benchmarks/`.
 - **Editorial Engineering Dashboard (`web/`)** built with Next.js, TypeScript, Tailwind CSS, and Recharts, exported statically for Netlify with zero runtime backend required.
-- **Scheduled GitHub Automation** running Monday–Friday at **09:17 IST** (`47 3 * * 1-5` UTC) plus weekly Friday consolidation at **18:00 IST** (`30 12 * * 5` UTC).
+- **Scheduled GitHub Automation** running daily (Monday–Sunday) at **09:17 IST** (`47 3 * * *` UTC) plus weekly Friday consolidation at **18:00 IST** (`30 12 * * 5` UTC).
 - **Optional Gmail SMTP Notifications** for daily completed runs, immediate pipeline/test failures, and weekly digests—gracefully disabled when secrets are not configured.
 - **Reviewable GitHub PR Workflow** authored by `python-engineering-lab-bot` with duplicate PR prevention and zero empty commits or contribution-graph manipulation.
 
@@ -127,7 +127,7 @@ npm run dev        # local dev server at http://localhost:3000
 1. Push this repository to GitHub with `main` as the default branch.
 2. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions** and **Allow GitHub Actions to create and approve pull requests**.
 3. Scheduled workflows run automatically with no external servers or Antigravity session required:
-   - `daily-lab.yml`: Monday–Friday at **09:17 IST** (`47 3 * * 1-5` UTC)
+   - `daily-lab.yml`: Daily (Monday–Sunday) at **09:17 IST** (`47 3 * * *` UTC)
    - `weekly-summary.yml`: Friday at **18:00 IST** (`30 12 * * 5` UTC)
 4. To trigger manually, open **Actions → Daily Python Engineering Lab → Run workflow**.
 5. Review and merge bot pull requests (`lab/task-*` and `lab/weekly-*`). Owner-reviewed merges maintain an honest, consistent engineering history without empty commits or impersonation.

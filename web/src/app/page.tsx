@@ -53,7 +53,7 @@ export default function OverviewPage() {
         <MetricCard
           label="Pending Queue"
           value={metrics.pending_experiments}
-          detail="Queued for Mon–Fri runs"
+          detail="Queued for daily runs (Mon–Sun)"
           accent="olive"
         />
         <MetricCard

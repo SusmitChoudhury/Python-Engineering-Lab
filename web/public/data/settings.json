@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T07:26:55.461110+00:00",
+  "generated_at": "2026-12-23T07:32:16.834658+00:00",
   "project_name": "Python Engineering Lab",
   "version": "1.0.0",
   "schedule": {
-    "daily_cron_utc": "47 3 * * 1-5",
-    "daily_human_ist": "Monday to Friday at 09:17 IST",
-    "daily_human_utc": "Monday to Friday at 03:47 UTC",
+    "daily_cron_utc": "47 3 * * *",
+    "daily_human_ist": "Daily (Monday to Sunday) at 09:17 IST",
+    "daily_human_utc": "Daily (Monday to Sunday) at 03:47 UTC",
     "timezone_display": "Asia/Kolkata",
     "utc_offset_minutes": 330,
     "weekly_cron_utc": "30 12 * * 5",

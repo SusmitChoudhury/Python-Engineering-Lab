@@ -1,5 +1,5 @@
 /**
- * Compute next scheduled Mon–Fri 03:47 UTC (09:17 IST) execution deterministically.
+ * Compute next scheduled daily (Mon–Sun) 03:47 UTC (09:17 IST) execution deterministically.
  */
 export function getNextScheduledRun(fromDate: Date = new Date()): {
   utcDate: Date;
@@ -19,13 +19,8 @@ export function getNextScheduledRun(fromDate: Date = new Date()): {
     )
   );
 
-  // Advance until weekday (Mon=1..Fri=5) strictly in the future
-  for (let i = 0; i < 10; i++) {
-    const day = candidate.getUTCDay();
-    const isWeekday = day >= 1 && day <= 5;
-    if (isWeekday && candidate.getTime() > fromDate.getTime()) {
-      break;
-    }
+  // If today's 03:47 UTC (09:17 IST) has already passed, schedule for tomorrow
+  if (candidate.getTime() <= fromDate.getTime()) {
     candidate.setUTCDate(candidate.getUTCDate() + 1);
   }
 

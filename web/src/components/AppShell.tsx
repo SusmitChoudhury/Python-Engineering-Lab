@@ -91,11 +91,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 bg-forest" aria-hidden="true" />
           <span className="font-mono text-[11px] font-medium text-charcoal">
-            Mon–Fri · 09:17 IST
+            Daily · 09:17 IST
           </span>
         </div>
         <div className="mt-1 font-mono text-[10px] text-stone">
-          cron 47 3 * * 1-5 · static export
+          cron 47 3 * * * · static export
         </div>
       </div>
     </div>

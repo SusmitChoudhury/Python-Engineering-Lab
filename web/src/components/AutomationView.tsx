@@ -40,7 +40,7 @@ export function AutomationView({
           Scheduled Execution & Task Queue
         </h1>
         <p className="mt-1.5 max-w-2xl text-[13.5px] text-graphite">
-          Autonomous weekday execution runs inside GitHub Actions with no persistent server or
+          Autonomous daily execution (Monday–Sunday) runs inside GitHub Actions with no persistent server or
           Antigravity dependency. Bot pull requests await owner review before merging to{" "}
           <code className="font-mono text-charcoal">main</code>.
         </p>
@@ -51,12 +51,12 @@ export function AutomationView({
         <MetricCard
           label="Workflow Schedule"
           value="09:17 IST"
-          detail={`Mon–Fri · cron ${settings.schedule.daily_cron_utc} UTC`}
+          detail={`Daily (Mon–Sun) · cron ${settings.schedule.daily_cron_utc} UTC`}
           accent="forest"
         />
         <MetricCard
           label="Next Scheduled Run"
-          value={nextRun ? nextRun.relativeLabel : "Mon–Fri"}
+          value={nextRun ? nextRun.relativeLabel : "Daily"}
           detail={nextRun ? `${nextRun.istLabel} (${nextRun.utcLabel})` : "03:47 UTC"}
           accent="olive"
         />

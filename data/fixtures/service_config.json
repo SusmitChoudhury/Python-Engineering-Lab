@@ -2,7 +2,7 @@
   "service": "python-engineering-lab",
   "environment": "production",
   "scheduler": {
-    "cron_utc": "47 3 * * 1-5",
+    "cron_utc": "47 3 * * *",
     "max_retries": 2,
     "timeout_seconds": 120
   },

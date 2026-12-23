@@ -2,8 +2,8 @@ name: Daily Python Engineering Lab
 
 on:
   schedule:
-    # Monday to Friday at 09:17 IST (UTC+05:30 -> 03:47 UTC)
-    - cron: "47 3 * * 1-5"
+    # Daily (Monday to Sunday) at 09:17 IST (UTC+05:30 -> 03:47 UTC)
+    - cron: "47 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

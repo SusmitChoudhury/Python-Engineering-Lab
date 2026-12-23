@@ -5,7 +5,7 @@ Python Engineering Lab is intentionally designed as a **zero-server, zero-databa
 ## High-Level Data Flow
 
 ```text
-GitHub Actions (Mon–Fri 09:17 IST / 03:47 UTC, plus Friday 18:00 IST weekly)
+GitHub Actions (Daily Mon–Sun 09:17 IST / 03:47 UTC, plus Friday 18:00 IST weekly)
    │
    ├─► python -m lab validate       (schema, path traversal & safe-command checks)
    ├─► python -m lab run-next       (isolated subprocess, retries, timeouts, pytest)
