@@ -80,7 +80,7 @@ jobs:
           git config user.name "$BOT_NAME"
           git config user.email "$BOT_EMAIL"
           git checkout -B "$BRANCH"
-          git add reports/weekly/ README.md web/public/data/
+          git add reports/weekly/ README.md docs/assets/ web/public/data/
           if git diff --cached --quiet; then
             echo "pr_url=" >> "$GITHUB_OUTPUT"
             exit 0
