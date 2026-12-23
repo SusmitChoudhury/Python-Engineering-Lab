@@ -212,7 +212,7 @@ def _wrap_html(
         # Footer
         "<div style='padding:14px 20px;background:#0F172A;color:#CBD5E1;font-size:11.5px;line-height:1.45;'>"
         f"{html.escape(footer_note)}<br/>"
-        "<span style='color:#38BDF8;font-family:Consolas,monospace;'>Scheduled Mon–Sun at 09:17 IST · Netlify + GitHub Actions</span>"
+        "<span style='color:#38BDF8;font-family:Consolas,monospace;'>Scheduled Mon-Sun at 09:17 IST · Netlify + GitHub Actions</span>"
         "</div>"
         "</div></body></html>"
     )
