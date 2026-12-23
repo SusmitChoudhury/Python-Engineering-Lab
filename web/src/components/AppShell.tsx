@@ -8,6 +8,7 @@ import {
   BarChart3,
   BookOpen,
   Clock,
+  ExternalLink,
   FileText,
   FlaskConical,
   LayoutGrid,
@@ -15,16 +16,34 @@ import {
   Settings,
   X,
 } from "lucide-react";
+import { GitHubMark, LabLogo } from "./BrandMarks";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview", icon: LayoutGrid },
-  { href: "/experiments/", label: "Experiment Library", icon: FlaskConical },
-  { href: "/automation/", label: "Automation Centre", icon: Clock },
-  { href: "/benchmarks/", label: "Benchmark Centre", icon: BarChart3 },
-  { href: "/reports/", label: "Reports", icon: FileText },
-  { href: "/history/", label: "Execution History", icon: Activity },
-  { href: "/docs/", label: "Documentation", icon: BookOpen },
-  { href: "/settings/", label: "Settings", icon: Settings },
+const GITHUB_REPO_URL = "https://github.com/SusmitChoudhury/Python-Engineering-Lab";
+
+const NAV_GROUPS = [
+  {
+    title: "Explore",
+    items: [
+      { href: "/", label: "Overview", icon: LayoutGrid },
+      { href: "/experiments/", label: "Experiment Library", icon: FlaskConical },
+      { href: "/benchmarks/", label: "Speed Benchmarks", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "Live Engine",
+    items: [
+      { href: "/automation/", label: "Automation Schedule", icon: Clock },
+      { href: "/reports/", label: "Generated Reports", icon: FileText },
+      { href: "/history/", label: "Run History", icon: Activity },
+    ],
+  },
+  {
+    title: "Guide & Setup",
+    items: [
+      { href: "/docs/", label: "How It Works", icon: BookOpen },
+      { href: "/settings/", label: "Settings", icon: Settings },
+    ],
+  },
 ];
 
 function isRouteActive(pathname: string, href: string): boolean {
@@ -40,62 +59,82 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-ivory border-r border-hairline">
-      <div className="border-b border-hairline px-5 py-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-forest text-ivory font-mono text-xs font-semibold tracking-tight">
-            PY
-          </div>
+      {/* Top Brand Identity */}
+      <div className="border-b border-hairline px-5 py-5 bg-ivory">
+        <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3.5">
+          <LabLogo className="h-12 w-12 shrink-0" />
           <div className="min-w-0">
-            <div className="text-[13px] font-semibold leading-tight tracking-tight text-charcoal">
-              Python Engineering Lab
+            <div className="text-[16px] font-bold leading-snug tracking-tight text-charcoal">
+              Python Eng. Lab
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
-              Autonomous Workbench
+            <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-sky">
+              372 Modules · Live
             </div>
           </div>
-        </div>
+        </Link>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Primary">
-        <div className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
-          Workspace
-        </div>
-        <ul className="space-y-0.5">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = isRouteActive(pathname || "/", item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2.5 px-2.5 py-2 text-[13px] transition-colors border-l-2 ${
-                    active
-                      ? "border-forest bg-panel/70 font-medium text-charcoal"
-                      : "border-transparent text-graphite hover:bg-panel/40 hover:text-charcoal"
-                  }`}
-                >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${active ? "text-forest" : "text-stone"}`}
-                    strokeWidth={1.7}
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      {/* Big Readable Navigation Links */}
+      <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6" aria-label="Primary">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title}>
+            <div className="px-3 pb-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-stone">
+              {group.title}
+            </div>
+            <ul className="space-y-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = isRouteActive(pathname || "/", item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[15px] transition-colors ${
+                        active
+                          ? "bg-forest text-white font-semibold shadow-sm"
+                          : "text-graphite font-medium hover:bg-panel hover:text-charcoal"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-5 w-5 shrink-0 ${active ? "text-white" : "text-stone"}`}
+                        strokeWidth={2}
+                      />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </nav>
 
-      <div className="border-t border-hairline px-5 py-4 bg-canvas/60">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 bg-forest" aria-hidden="true" />
-          <span className="font-mono text-[11px] font-medium text-charcoal">
-            Daily · 09:17 IST
+      {/* Bottom GitHub Link & Daily Status */}
+      <div className="border-t border-hairline p-4 bg-canvas/80 space-y-3">
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between rounded-lg border border-hairline bg-ivory px-3.5 py-2.5 text-[13.5px] font-semibold text-charcoal hover:border-sky hover:bg-sky-soft/40 transition-colors"
+        >
+          <span className="flex items-center gap-2.5">
+            <GitHubMark className="h-5 w-5 text-charcoal" />
+            <span>GitHub Repo</span>
           </span>
-        </div>
-        <div className="mt-1 font-mono text-[10px] text-stone">
-          cron 47 3 * * * · static export
+          <ExternalLink className="h-4 w-4 text-sky" />
+        </a>
+
+        <div className="rounded-lg bg-forest-soft/75 border border-forest/20 px-3.5 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-forest animate-pulse" aria-hidden="true" />
+            <span className="font-mono text-[12px] font-bold text-forest">
+              Daily Auto · 09:17 IST
+            </span>
+          </div>
+          <div className="mt-1 font-mono text-[11px] text-graphite">
+            Mon–Sun GitHub Actions
+          </div>
         </div>
       </div>
     </div>
@@ -104,44 +143,51 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-canvas text-charcoal">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-hairline bg-ivory px-4 py-3 lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-hairline bg-ivory px-4 py-3 lg:hidden shadow-sm">
+        <Link href="/" className="flex items-center gap-2.5">
+          <LabLogo className="h-9 w-9 shrink-0" />
+          <span className="text-[16px] font-bold text-charcoal">Python Engineering Lab</span>
+        </Link>
         <div className="flex items-center gap-2">
-          <div className="flex h-6 w-6 items-center justify-center bg-forest text-ivory font-mono text-[10px] font-semibold">
-            PY
-          </div>
-          <span className="text-[13px] font-semibold text-charcoal">
-            Python Engineering Lab
-          </span>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub Repository"
+            className="rounded-lg border border-hairline p-2 text-charcoal hover:bg-panel"
+          >
+            <GitHubMark className="h-5 w-5" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            className="rounded-lg border border-hairline p-2 text-charcoal hover:bg-panel"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation"
-          className="border border-hairline p-1.5 text-graphite hover:bg-panel"
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
       </header>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
-            className="absolute inset-0 bg-charcoal/25"
+            className="absolute inset-0 bg-charcoal/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative h-full w-64 max-w-[82vw]">{sidebarContent}</aside>
+          <aside className="relative h-full w-72 max-w-[85vw]">{sidebarContent}</aside>
         </div>
       )}
 
       {/* Desktop Fixed Rail */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:block lg:w-60">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:block lg:w-72">
         {sidebarContent}
       </aside>
 
       {/* Main Content */}
-      <main className="lg:pl-60">
-        <div className="mx-auto max-w-[1280px] px-5 py-7 md:px-8 md:py-9">{children}</div>
+      <main className="lg:pl-72">
+        <div className="mx-auto max-w-[1300px] px-5 py-7 md:px-10 md:py-9">{children}</div>
       </main>
     </div>
   );

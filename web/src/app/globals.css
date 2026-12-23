@@ -3,16 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f6f3ec;
-  --bg-ivory: #fcfbf7;
-  --bg-panel: #efebe2;
-  --border-hairline: #ddd7ca;
-  --ink-primary: #1b1e1a;
-  --ink-secondary: #4a4e48;
-  --ink-muted: #6b6d65;
-  --accent-forest: #2c4a3a;
-  --accent-olive: #667047;
-  --accent-terracotta: #9e5338;
+  --bg-canvas: #f7f5ee;
+  --bg-ivory: #ffffff;
+  --bg-panel: #efece3;
+  --border-hairline: #ddd8ca;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --accent-forest: #15803d;
+  --accent-sky: #0284c7;
+  --accent-amber: #b45309;
+  --accent-crimson: #dc2626;
 }
 
 @layer base {
@@ -33,20 +34,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Restrained editorial scrollbar */
+/* Subtle natural scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0ece3;
+  background: #efece3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7bfae;
+  background: #c4beb0;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a89f8d;
+  background: #94a3b8;
 }

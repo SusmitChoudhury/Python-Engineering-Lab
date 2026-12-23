@@ -27,21 +27,21 @@ from lab.config import (
     atomic_write_text,
 )
 
-# Editorial palette matching web dashboard
+# Natural high-contrast palette matching dashboard and reports
 PALETTE: dict[str, str] = {
-    "ivory": "#FAF8F4",
-    "panel": "#F3F0E8",
-    "grid": "#DDD9CF",
-    "charcoal": "#1E201D",
-    "graphite": "#4A4D48",
+    "ivory": "#FCFAF5",
+    "panel": "#FFFFFF",
+    "grid": "#E2E8F0",
+    "charcoal": "#0F172A",
+    "graphite": "#475569",
 }
 SERIES_COLORS: tuple[str, ...] = (
-    "#2E4A39",
-    "#697349",
-    "#A15B3E",
-    "#4A4D48",
-    "#8B816F",
-    "#3B5E59",
+    "#15803D",  # Forest Emerald
+    "#0284C7",  # Sky Blue
+    "#D97706",  # Warm Amber
+    "#DC2626",  # Crimson Red
+    "#334155",  # Deep Slate
+    "#0F766E",  # Ocean Teal
 )
 
 
@@ -159,116 +159,161 @@ def annotate_relative_speedups(measurements: list[dict[str, Any]]) -> list[dict[
     return annotated
 
 
+def _style_axis(ax: Any, grid_axis: str) -> None:
+    ax.set_facecolor(PALETTE["panel"])
+    ax.grid(True, axis=grid_axis, color=PALETTE["grid"], linestyle="-", linewidth=0.8)
+    ax.set_axisbelow(True)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    for spine in ("left", "bottom"):
+        ax.spines[spine].set_color("#CBD5E1")
+    ax.tick_params(colors=PALETTE["graphite"], labelsize=8.5)
+
+
 def render_benchmark_chart(
     suite: dict[str, Any],
     output_path: Path,
     mirror_dir: Path | None = WEB_PUBLIC_CHARTS_DIR,
 ) -> Path:
-    """Render a clean editorial Matplotlib chart comparing measured execution times."""
+    """Render an optimized, auto-scaled Matplotlib chart comparing speed and memory."""
+    from matplotlib.ticker import FuncFormatter
+
     measurements = suite["measurements"]
     sizes = sorted({int(m["input_size"]) for m in measurements})
     implementations = list(dict.fromkeys(str(m["implementation"]) for m in measurements))
+    color_for = {impl: SERIES_COLORS[i % len(SERIES_COLORS)] for i, impl in enumerate(implementations)}
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=150)
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.0), dpi=160)
     fig.patch.set_facecolor(PALETTE["ivory"])
 
-    # Left panel: Mean execution time
+    # Left panel: Mean execution time with automatic log scale when dynamic range > 20x
     ax1 = axes[0]
-    ax1.set_facecolor(PALETTE["panel"])
+    _style_axis(ax1, "y" if len(sizes) > 1 else "x")
+    pos_means = [float(m["mean_ms"]) for m in measurements if float(m["mean_ms"]) > 0]
+    use_log = bool(pos_means) and (max(pos_means) / min(pos_means) > 20.0)
+
     if len(sizes) > 1:
-        for idx, impl in enumerate(implementations):
+        for impl in implementations:
             pts = sorted(
                 (int(m["input_size"]), float(m["mean_ms"]))
                 for m in measurements
                 if m["implementation"] == impl
             )
             xs = [p[0] for p in pts]
-            ys = [p[1] for p in pts]
+            ys = [max(p[1], 1e-4) if use_log else p[1] for p in pts]
             ax1.plot(
                 xs,
                 ys,
                 marker="o",
-                linewidth=2.0,
-                markersize=5,
-                color=SERIES_COLORS[idx % len(SERIES_COLORS)],
+                linewidth=2.4,
+                markersize=5.5,
+                color=color_for[impl],
                 label=impl,
             )
-        ax1.set_xlabel("Input size (n)", fontsize=9, color=PALETTE["graphite"])
+        if use_log:
+            ax1.set_yscale("log")
+            ax1.yaxis.set_major_formatter(FuncFormatter(lambda val, _: f"{val:g}"))
+            pos_vals = [float(m["mean_ms"]) for m in measurements if float(m["mean_ms"]) > 0]
+            if pos_vals:
+                ax1.set_ylim(min(pos_vals) * 0.65, max(pos_vals) * 4.5)
+        ax1.xaxis.set_major_formatter(FuncFormatter(lambda val, _: f"{int(val):,}"))
+        ax1.set_xlabel("Input size (n)", fontsize=9.5, color=PALETTE["graphite"], fontweight="bold")
+        ax1.set_ylabel("Time (ms)", fontsize=9.5, color=PALETTE["graphite"], fontweight="bold")
+        ax1.legend(
+            frameon=True,
+            facecolor=PALETTE["panel"],
+            edgecolor="#CBD5E1",
+            fontsize=7.8,
+            ncol=2 if len(implementations) > 2 else 1,
+            loc="upper left",
+        )
     else:
-        means = [
-            next(float(m["mean_ms"]) for m in measurements if m["implementation"] == impl)
-            for impl in implementations
-        ]
-        colors = [SERIES_COLORS[i % len(SERIES_COLORS)] for i in range(len(implementations))]
-        bars = ax1.bar(range(len(implementations)), means, color=colors, width=0.58)
-        ax1.set_xticks(range(len(implementations)))
-        ax1.set_xticklabels(implementations, rotation=18, ha="right", fontsize=8.5, color=PALETTE["charcoal"])
-        for bar, val in zip(bars, means, strict=False):
+        single_rows = sorted(
+            [m for m in measurements if m["implementation"] in color_for],
+            key=lambda m: float(m["mean_ms"]),
+        )
+        labels = [str(m["implementation"]) for m in single_rows]
+        means = [float(m["mean_ms"]) for m in single_rows]
+        speedups = [float(m.get("speedup_vs_slowest", 1.0)) for m in single_rows]
+        y_pos = list(range(len(labels)))
+        bars = ax1.barh(y_pos, means, color=[color_for[lbl] for lbl in labels], height=0.56)
+        ax1.set_yticks(y_pos)
+        ax1.set_yticklabels(labels, fontsize=8.8, color=PALETTE["charcoal"], fontweight="bold")
+        ax1.invert_yaxis()
+        if use_log and means:
+            ax1.set_xscale("log")
+            ax1.xaxis.set_major_formatter(FuncFormatter(lambda val, _: f"{val:g}"))
+            ax1.set_xlim(left=max(min(means) * 0.25, 1e-4), right=max(means) * 5.2)
+        else:
+            ax1.set_xlim(0, max(means) * 1.42 if means else 1.0)
+        for bar, val, sp in zip(bars, means, speedups, strict=False):
+            tag = f"{val:.3f} ms ({sp:.1f}x)" if sp > 1.05 else f"{val:.3f} ms"
+            x_text = val * 1.14 if use_log else val + (max(means) * 0.025 if means else 0.02)
             ax1.text(
-                bar.get_x() + bar.get_width() / 2,
-                val,
-                f"{val:.2f} ms",
-                ha="center",
-                va="bottom",
-                fontsize=7.5,
+                x_text,
+                bar.get_y() + bar.get_height() / 2,
+                tag,
+                va="center",
+                fontsize=8.0,
+                fontweight="bold",
                 color=PALETTE["charcoal"],
             )
-        ax1.set_ylim(0, max(means) * 1.18 if means else 1.0)
+        ax1.set_xlabel("Mean Time (ms, shorter is faster)", fontsize=9.5, color=PALETTE["graphite"], fontweight="bold")
 
-    ax1.set_title("Mean Execution Time (ms, lower is faster)", fontsize=10, color=PALETTE["charcoal"], pad=10, fontweight="bold")
-    ax1.set_ylabel("Time (ms)", fontsize=9, color=PALETTE["graphite"])
-    ax1.grid(True, axis="y", color=PALETTE["grid"], linestyle="-", linewidth=0.7)
-    ax1.set_axisbelow(True)
-    for spine in ("top", "right"):
-        ax1.spines[spine].set_visible(False)
-    for spine in ("left", "bottom"):
-        ax1.spines[spine].set_color("#C9C4B8")
-    ax1.tick_params(colors=PALETTE["graphite"], labelsize=8.5)
-    if len(sizes) > 1:
-        ax1.legend(frameon=False, fontsize=8, loc="upper left")
+    scale_note = " · log scale" if use_log else ""
+    ax1.set_title(
+        f"Mean Execution Time (ms{scale_note})",
+        fontsize=10.5,
+        color=PALETTE["charcoal"],
+        pad=10,
+        fontweight="bold",
+    )
 
     # Right panel: Peak memory at largest input size
     ax2 = axes[1]
-    ax2.set_facecolor(PALETTE["panel"])
+    _style_axis(ax2, "x")
     largest_size = max(sizes)
-    largest_rows = [m for m in measurements if int(m["input_size"]) == largest_size]
+    largest_rows = sorted(
+        [m for m in measurements if int(m["input_size"]) == largest_size],
+        key=lambda m: float(m["peak_memory_kb"]),
+    )
     labels = [str(m["implementation"]) for m in largest_rows]
     memories = [float(m["peak_memory_kb"]) for m in largest_rows]
-    colors = [SERIES_COLORS[i % len(SERIES_COLORS)] for i in range(len(labels))]
-    y_pos = range(len(labels))
+    colors = [color_for.get(lbl, SERIES_COLORS[i % len(SERIES_COLORS)]) for i, lbl in enumerate(labels)]
+    y_pos = list(range(len(labels)))
     bars = ax2.barh(y_pos, memories, color=colors, height=0.56)
-    ax2.set_yticks(list(y_pos))
-    ax2.set_yticklabels(labels, fontsize=8.5, color=PALETTE["charcoal"])
+    ax2.set_yticks(y_pos)
+    ax2.set_yticklabels(labels, fontsize=8.8, color=PALETTE["charcoal"], fontweight="bold")
     ax2.invert_yaxis()
-    ax2.set_title(f"Peak Traced Memory (KB at n={largest_size:,})", fontsize=10, color=PALETTE["charcoal"], pad=10, fontweight="bold")
-    ax2.set_xlabel("Peak Memory (KB)", fontsize=9, color=PALETTE["graphite"])
-    ax2.grid(True, axis="x", color=PALETTE["grid"], linestyle="-", linewidth=0.7)
-    ax2.set_axisbelow(True)
-    for spine in ("top", "right"):
-        ax2.spines[spine].set_visible(False)
-    for spine in ("left", "bottom"):
-        ax2.spines[spine].set_color("#C9C4B8")
-    ax2.tick_params(colors=PALETTE["graphite"], labelsize=8.5)
+    ax2.set_title(
+        f"Peak Traced Memory (KB at n={largest_size:,})",
+        fontsize=10.5,
+        color=PALETTE["charcoal"],
+        pad=10,
+        fontweight="bold",
+    )
+    ax2.set_xlabel("Peak Heap Memory (KB, smaller is lighter)", fontsize=9.5, color=PALETTE["graphite"], fontweight="bold")
     max_mem = max(memories) if memories else 1.0
-    ax2.set_xlim(0, max_mem * 1.26)
+    ax2.set_xlim(0, max_mem * 1.32)
     for bar, mem in zip(bars, memories, strict=False):
         ax2.text(
-            mem + max_mem * 0.02,
+            mem + max_mem * 0.025,
             bar.get_y() + bar.get_height() / 2,
             f"{mem:.1f} KB",
             va="center",
-            fontsize=7.5,
+            fontsize=8.0,
+            fontweight="bold",
             color=PALETTE["charcoal"],
         )
 
     fig.suptitle(
-        f"{suite['title']}  |  Python {suite['environment']['python_version']}",
-        fontsize=11.5,
+        f"{suite['title']}  ·  Python {suite['environment']['python_version']}",
+        fontsize=12,
         fontweight="bold",
         color=PALETTE["charcoal"],
-        y=0.99,
+        y=0.985,
     )
-    plt.tight_layout(rect=(0, 0, 1, 0.94))
+    plt.tight_layout(rect=(0.01, 0.01, 0.99, 0.93), w_pad=3.0)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, facecolor=PALETTE["ivory"])

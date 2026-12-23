@@ -198,6 +198,17 @@ def cmd_github_pr(args: argparse.Namespace) -> int:
         return 1
 
 
+def cmd_animate(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from lab.visualizer_pygame import run_pygame_visualizer
+
+    gif_out = Path(args.export_gif) if args.export_gif else None
+    result = run_pygame_visualizer(export_gif=gif_out, frames=args.frames, fps=args.fps)
+    _print_json({"animated": True, "gif_path": str(result) if result else None})
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m lab",
@@ -260,6 +271,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_pr.add_argument("--title", default=None)
     p_pr.add_argument("--body", default=None)
     p_pr.set_defaults(func=cmd_github_pr)
+
+    p_anim = sub.add_parser("animate", help="Launch Pygame live visualizer or export animated GIF.")
+    p_anim.add_argument("--export-gif", default=None, help="Headless GIF output path.")
+    p_anim.add_argument("--frames", type=int, default=84)
+    p_anim.add_argument("--fps", type=int, default=14)
+    p_anim.set_defaults(func=cmd_animate)
 
     return parser
 

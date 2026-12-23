@@ -13,6 +13,7 @@
 <br/><br/>
 
 [![Open Live Dashboard](https://img.shields.io/badge/LIVE%20DASHBOARD-python--engineering--lab.netlify.app-38BDF8?style=for-the-badge&logo=netlify&logoColor=070B14&labelColor=090D16)](https://python-engineering-lab.netlify.app/)
+[![GitHub Repo](https://img.shields.io/badge/GITHUB-SusmitChoudhury%2FPython--Engineering--Lab-FFFFFF?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=090D16)](https://github.com/SusmitChoudhury/Python-Engineering-Lab)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFD60A&label=CI%20PIPELINE&labelColor=090D16&color=FFD60A)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/ci.yml)
 [![Daily Lab](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/daily-lab.yml?branch=main&style=for-the-badge&logo=clockify&logoColor=FFFFFF&label=DAILY%2009%3A17%20IST&labelColor=FF3B30&color=FFFFFF)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/daily-lab.yml)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-FF3B30?style=for-the-badge&logo=opensourceinitiative&logoColor=FFFFFF&labelColor=090D16)](LICENSE)
@@ -78,6 +79,7 @@ Runs **daily (Monâ€“Sun) at 09:17 IST (`47 3 * * *` UTC)** via GitHub Actions â€
 ![Ruff](https://img.shields.io/badge/Ruff-FFD60A?style=for-the-badge&logo=ruff&logoColor=090D16)
 ![MyPy](https://img.shields.io/badge/MyPy-38BDF8?style=for-the-badge&logo=python&logoColor=FFFFFF)
 ![PyYAML](https://img.shields.io/badge/PyYAML-FF3B30?style=for-the-badge&logo=yaml&logoColor=FFFFFF)
+![Pygame](https://img.shields.io/badge/Pygame-Live%20Visualizer-15803D?style=for-the-badge&logo=python&logoColor=FFD60A)
 
 ### Dashboard, Automation & Hosting
 ![Next.js 15](https://img.shields.io/badge/Next.js%2015-090D16?style=for-the-badge&logo=nextdotjs&logoColor=FFFFFF)
@@ -88,6 +90,16 @@ Runs **daily (Monâ€“Sun) at 09:17 IST (`47 3 * * *` UTC)** via GitHub Actions â€
 ![Netlify](https://img.shields.io/badge/Netlify-38BDF8?style=for-the-badge&logo=netlify&logoColor=090D16)
 ![Gmail SMTP](https://img.shields.io/badge/Gmail%20SMTP-FF3B30?style=for-the-badge&logo=gmail&logoColor=FFFFFF)
 
+</div>
+
+---
+
+## Pygame Live Visualizer Preview
+
+Rendered natively via **Pygame** (`python -m lab animate`) showing the 5-stage autonomous workflow and real measured algorithm speed race:
+
+<div align="center">
+  <img src="docs/assets/pygame_preview.gif" alt="Pygame Autonomous Pipeline and Speed Race Preview" width="90%" />
 </div>
 
 ---

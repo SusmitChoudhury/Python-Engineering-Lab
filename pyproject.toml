@@ -26,6 +26,9 @@ dev = [
     "types-PyYAML>=6.0",
     "types-requests>=2.32",
 ]
+visual = [
+    "pygame>=2.6,<3.0",
+]
 
 [project.scripts]
 python-lab = "lab.cli:main"

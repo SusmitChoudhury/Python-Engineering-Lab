@@ -3,9 +3,12 @@ import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Python Engineering Lab — Autonomous Engineering Platform",
+  title: "Python Engineering Lab — Autonomous Engineering & Telemetry",
   description:
-    "Autonomous Python engineering experiments, repeatable benchmarks, automated verification, and technical reporting dashboard.",
+    "Autonomous Python engineering experiments, repeatable benchmarks, automated pytest verification, and live Netlify telemetry.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

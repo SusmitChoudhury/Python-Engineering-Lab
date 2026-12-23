@@ -15,6 +15,18 @@ export function ExperimentsView({ items }: { items: ExperimentItem[] }) {
   const [sourceCache, setSourceCache] = useState<Record<string, string>>({});
   const [loadingSource, setLoadingSource] = useState(false);
 
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get("category");
+      if (cat && items.some((i) => i.category === cat)) {
+        setCategory(cat);
+      }
+    } catch {
+      // Ignore invalid URL query
+    }
+  }, [items]);
+
   const categories = useMemo(() => {
     const map = new Map<string, string>();
     for (const item of items) {
