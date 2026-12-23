@@ -1,0 +1,12 @@
+2026-12-01T09:00:01Z INFO service=auth-api route=/v1/token status=200 latency_ms=28.4 request_id=req-01
+2026-12-01T09:00:04Z INFO service=search route=/v1/query status=200 latency_ms=17.2 request_id=req-02
+2026-12-01T09:00:09Z WARN service=billing route=/v1/charge status=429 latency_ms=144.8 request_id=req-03
+2026-12-01T09:00:12Z ERROR service=billing route=/v1/charge status=502 latency_ms=512.0 request_id=req-04 msg=upstream_timeout
+2026-12-01T09:00:15Z INFO service=ingest route=/v1/events status=201 latency_ms=63.1 request_id=req-05
+2026-12-01T09:00:18Z INFO service=auth-api route=/v1/token status=200 latency_ms=31.0 request_id=req-06
+2026-12-01T09:00:21Z ERROR service=worker route=/internal/job status=500 latency_ms=891.3 request_id=req-07 msg=db_lock_wait
+2026-12-01T09:00:25Z INFO service=search route=/v1/query status=200 latency_ms=22.9 request_id=req-08
+2026-12-01T09:00:30Z WARN service=auth-api route=/v1/token status=401 latency_ms=12.5 request_id=req-09
+2026-12-01T09:00:33Z ERROR service=billing route=/v1/charge status=502 latency_ms=480.7 request_id=req-10 msg=upstream_timeout
+2026-12-01T09:00:37Z INFO service=ingest route=/v1/events status=201 latency_ms=58.6 request_id=req-11
+2026-12-01T09:00:40Z INFO service=search route=/v1/query status=200 latency_ms=19.8 request_id=req-12

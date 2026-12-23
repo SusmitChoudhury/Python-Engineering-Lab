@@ -35,5 +35,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+!data/fixtures/*.log
 tmp/
 .lab-tmp/
