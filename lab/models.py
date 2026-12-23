@@ -12,6 +12,12 @@ VALID_CATEGORIES: tuple[str, ...] = (
     "automation",
     "data_engineering",
     "ml_engineering",
+    "systems_networking",
+    "security_cryptography",
+    "numerical_scientific",
+    "software_architecture",
+    "testing_quality",
+    "text_nlp_databases",
 )
 
 CATEGORY_LABELS: dict[str, str] = {
@@ -21,6 +27,12 @@ CATEGORY_LABELS: dict[str, str] = {
     "automation": "Automation",
     "data_engineering": "Data Engineering",
     "ml_engineering": "Machine Learning Engineering",
+    "systems_networking": "Systems & Networking",
+    "security_cryptography": "Security & Cryptography",
+    "numerical_scientific": "Numerical & Scientific Computing",
+    "software_architecture": "Software Architecture & Patterns",
+    "testing_quality": "Testing & Code Quality",
+    "text_nlp_databases": "Text, NLP & Storage Engines",
 }
 
 VALID_STATUSES: tuple[str, ...] = (

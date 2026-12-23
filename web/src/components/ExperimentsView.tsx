@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import type { ExperimentItem } from "@/lib/types";
 import { formatDuration, formatTimestampShort } from "@/lib/schedule";
@@ -12,6 +12,8 @@ export function ExperimentsView({ items }: { items: ExperimentItem[] }) {
   const [category, setCategory] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>(items[0]?.id ?? "");
+  const [sourceCache, setSourceCache] = useState<Record<string, string>>({});
+  const [loadingSource, setLoadingSource] = useState(false);
 
   const categories = useMemo(() => {
     const map = new Map<string, string>();
@@ -40,6 +42,36 @@ export function ExperimentsView({ items }: { items: ExperimentItem[] }) {
     return filtered.find((i) => i.id === selectedId) ?? filtered[0] ?? null;
   }, [filtered, selectedId]);
 
+  useEffect(() => {
+    if (!active) return;
+    if (active.source_code || sourceCache[active.id]) return;
+    let cancelled = false;
+    setLoadingSource(true);
+    fetch(`/data/details/${active.id}.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((payload: { source_code?: string }) => {
+        if (!cancelled && typeof payload.source_code === "string") {
+          setSourceCache((prev) => ({ ...prev, [active.id]: payload.source_code as string }));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSourceCache((prev) => ({
+            ...prev,
+            [active.id]: "# Source snapshot unavailable. Re-run `python -m lab export`.",
+          }));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingSource(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [active, sourceCache]);
+
+  const activeSource = active ? (active.source_code ?? sourceCache[active.id] ?? "") : "";
+
   return (
     <div className="space-y-6">
       <header className="border-b border-hairline pb-5">
@@ -50,8 +82,8 @@ export function ExperimentsView({ items }: { items: ExperimentItem[] }) {
           Curated Python Engineering Modules
         </h1>
         <p className="mt-1.5 text-[13.5px] text-graphite max-w-2xl">
-          Inspect {items.length} real, tested implementations spanning data structures, algorithms,
-          Python internals, automation, data engineering, and machine learning.
+          Inspect {items.length} real, tested implementations across {categories.length} engineering
+          domains. Source code loads lazily per module to keep browsing fast.
         </p>
       </header>
 
@@ -286,7 +318,13 @@ export function ExperimentsView({ items }: { items: ExperimentItem[] }) {
                   <h3 className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-stone font-semibold">
                     Implementation Source ({active.line_count} lines)
                   </h3>
-                  <CodeBlock code={active.source_code} filename={active.execution_script} />
+                  {activeSource ? (
+                    <CodeBlock code={activeSource} filename={active.execution_script} />
+                  ) : (
+                    <div className="border border-hairline bg-panel/40 px-4 py-6 font-mono text-[12px] text-stone">
+                      {loadingSource ? "Loading module source..." : "Select a module to inspect source code."}
+                    </div>
+                  )}
                 </div>
               </div>
             </article>

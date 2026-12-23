@@ -133,7 +133,7 @@ export interface ExperimentItem {
     observations: string[];
     report_md_path: string | null;
   } | null;
-  source_code: string;
+  source_code?: string;
 }
 
 export interface TaskItem {

@@ -21,7 +21,7 @@ def test_engine_registry_is_valid() -> None:
     _, tasks = load_registry()
     errors = validate_registry(tasks, check_files_exist=True)
     assert errors == [], f"Unexpected registry errors: {errors}"
-    assert len(tasks) == 37
+    assert len(tasks) >= 372
 
 
 def test_engine_blocks_path_traversal_and_unsafe_commands() -> None:
@@ -191,6 +191,7 @@ def test_engine_history_summary_and_export(tmp_path: Path) -> None:
         charts_out_dir=tmp_path / "charts",
         history_path=hp,
     )
-    assert manifest["counts"]["experiments"] == 37
+    assert manifest["counts"]["experiments"] >= 372
     assert (tmp_path / "data" / "overview.json").is_file()
+    assert (tmp_path / "data" / "details").is_dir()
     assert sys.version_info >= (3, 11)

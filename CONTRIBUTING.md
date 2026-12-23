@@ -11,13 +11,19 @@ Thank you for contributing genuine, well-tested Python engineering work.
 
 ## Adding a New Experiment
 
-1. Choose the appropriate category package under `experiments/`:
+1. Choose the appropriate domain package under `experiments/` (12 domains):
    - `data_structures`
    - `algorithms`
    - `python_internals`
    - `automation`
    - `data_engineering`
    - `ml_engineering`
+   - `systems_networking`
+   - `security_cryptography`
+   - `numerical_scientific`
+   - `software_architecture`
+   - `testing_quality`
+   - `text_nlp_databases`
 2. Include `EXPERIMENT_META` with `id`, `title`, `category`, `problem_statement`, `explanation`, `time_complexity`, `space_complexity`, `applications`, `limitations`, `example_input`, and `example_output`.
 3. Implement `run_experiment()` returning a structured JSON payload via `experiments._base.build_result(...)` and guard CLI execution with `if __name__ == "__main__": emit_json(run_experiment())`.
 4. Add unit tests in the matching `tests/test_<category>.py` file.

@@ -95,8 +95,8 @@ def validate_registry(
             errors.append(
                 f"{prefix}: invalid status {task.status!r} (expected one of {VALID_STATUSES})"
             )
-        if not (1 <= task.priority <= 100):
-            errors.append(f"{prefix}: priority must be between 1 and 100, got {task.priority}")
+        if not (1 <= task.priority <= 1000):
+            errors.append(f"{prefix}: priority must be between 1 and 1000, got {task.priority}")
         if task.max_retries < 0 or task.max_retries > 5:
             errors.append(f"{prefix}: max_retries must be between 0 and 5")
         if task.timeout_seconds < 5 or task.timeout_seconds > 600:

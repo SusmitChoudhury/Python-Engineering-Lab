@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T08:00:19.769601+00:00",
+  "generated_at": "2026-12-23T15:34:10.821499+00:00",
   "metrics": {
-    "total_experiments": 37,
+    "total_experiments": 372,
     "completed_experiments": 7,
-    "pending_experiments": 30,
+    "pending_experiments": 365,
     "failed_experiments": 0,
     "successful_runs": 7,
     "failed_runs": 0,
@@ -18,49 +18,97 @@
     {
       "id": "data_structures",
       "label": "Data Structures",
-      "total": 7,
+      "total": 31,
       "completed": 1,
-      "pending": 6,
+      "pending": 30,
       "failed": 0
     },
     {
       "id": "algorithms",
       "label": "Algorithms",
-      "total": 6,
+      "total": 31,
       "completed": 2,
-      "pending": 4,
+      "pending": 29,
       "failed": 0
     },
     {
       "id": "python_internals",
       "label": "Python Internals",
-      "total": 8,
+      "total": 31,
       "completed": 1,
-      "pending": 7,
+      "pending": 30,
       "failed": 0
     },
     {
       "id": "automation",
       "label": "Automation",
-      "total": 6,
+      "total": 31,
       "completed": 1,
-      "pending": 5,
+      "pending": 30,
       "failed": 0
     },
     {
       "id": "data_engineering",
       "label": "Data Engineering",
-      "total": 5,
+      "total": 31,
       "completed": 1,
-      "pending": 4,
+      "pending": 30,
       "failed": 0
     },
     {
       "id": "ml_engineering",
       "label": "Machine Learning Engineering",
-      "total": 5,
+      "total": 31,
       "completed": 1,
-      "pending": 4,
+      "pending": 30,
+      "failed": 0
+    },
+    {
+      "id": "systems_networking",
+      "label": "Systems & Networking",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
+      "failed": 0
+    },
+    {
+      "id": "security_cryptography",
+      "label": "Security & Cryptography",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
+      "failed": 0
+    },
+    {
+      "id": "numerical_scientific",
+      "label": "Numerical & Scientific Computing",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
+      "failed": 0
+    },
+    {
+      "id": "software_architecture",
+      "label": "Software Architecture & Patterns",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
+      "failed": 0
+    },
+    {
+      "id": "testing_quality",
+      "label": "Testing & Code Quality",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
+      "failed": 0
+    },
+    {
+      "id": "text_nlp_databases",
+      "label": "Text, NLP & Storage Engines",
+      "total": 31,
+      "completed": 0,
+      "pending": 31,
       "failed": 0
     }
   ],

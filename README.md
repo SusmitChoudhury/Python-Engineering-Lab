@@ -7,9 +7,9 @@ An autonomous Python engineering, benchmarking, automated testing, and technical
 <!-- LAB_STATUS_START -->
 | Metric | Measured Value |
 | --- | ---: |
-| Total Registered Experiments | 37 |
+| Total Registered Experiments | 372 |
 | Registry Completed | 7 |
-| Registry Pending | 30 |
+| Registry Pending | 365 |
 | Registry Failed | 0 |
 | Recorded Executions | 7 |
 | Successful Runs | 7 |
@@ -20,7 +20,7 @@ An autonomous Python engineering, benchmarking, automated testing, and technical
 
 ## Key Features
 
-- **37 Curated Python Experiments** across six engineering categories: Data Structures, Algorithms, Python Internals, Automation, Data Engineering, and Machine Learning Engineering.
+- **372 Curated Python Experiments** across **12 engineering domains** (31 per domain): Data Structures, Algorithms, Python Internals, Automation, Data Engineering, Machine Learning Engineering, Systems & Networking, Security & Cryptography, Numerical & Scientific Computing, Software Architecture & Patterns, Testing & Code Quality, and Text, NLP & Storage Engines — a full **365-day** queue remaining after the initial 7 verified runs.
 - **Autonomous Task Execution Engine (`lab/`)** with YAML registry validation, priority scheduling, retry handling, execution timeouts, same-day deduplication, failure logging, and atomic state persistence.
 - **Repeatable Benchmark Engine (`benchmarks/`)** measuring wall-clock latency (`perf_counter_ns`), peak Python heap allocation (`tracemalloc`), throughput, and relative speedups, complete with editorial Matplotlib charts.
 - **Structured Report Generator** producing deduplicated Markdown and JSON reports under `reports/daily/`, `reports/weekly/`, and `reports/benchmarks/`.
@@ -60,12 +60,12 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for security boundaries, subpro
 .
 ├── .github/workflows/       # daily-lab.yml, weekly-summary.yml, ci.yml
 ├── benchmarks/              # Comparative benchmark suites and runner registry
-├── config/                  # lab_config.json & task_registry.yaml (37 tasks)
+├── config/                  # lab_config.json & task_registry.yaml (372 tasks)
 ├── data/
 │   ├── fixtures/            # Deterministic CSV, JSON, and log fixtures
 │   └── history/             # Real execution ledger and hashed notification log
 ├── docs/                    # Architecture reference
-├── experiments/             # 6 categories, 37 real documented Python modules
+├── experiments/             # 12 domains, 372 real documented Python modules
 ├── lab/                     # Autonomous engine package & CLI (`python -m lab`)
 ├── reports/                 # Generated daily, weekly, and benchmark reports
 ├── tests/                   # Comprehensive pytest suite for engine + library

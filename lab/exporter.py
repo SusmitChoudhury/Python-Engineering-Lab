@@ -115,7 +115,9 @@ def export_dashboard_data(
         if tid and tid not in latest_run_by_task:
             latest_run_by_task[tid] = rec
 
-    # Build rich Experiment Library entries from real Python source files
+    # Build lightweight Experiment Library index + lazy per-experiment source JSON files
+    details_dir = output_dir / "details"
+    details_dir.mkdir(parents=True, exist_ok=True)
     experiments: list[dict[str, Any]] = []
     for task in tasks:
         script_path = safe_resolve_path(task.execution_script, REPO_ROOT)
@@ -127,6 +129,11 @@ def export_dashboard_data(
         meta: dict[str, Any] = dict(extracted["meta"])
         latest_run = latest_run_by_task.get(task.id)
         test_file = _extract_test_file_from_command(task.test_command)
+
+        atomic_write_json(
+            details_dir / f"{task.id}.json",
+            {"id": task.id, "source_code": extracted["source"]},
+        )
 
         experiments.append(
             {
@@ -172,7 +179,6 @@ def export_dashboard_data(
                     if latest_run
                     else None
                 ),
-                "source_code": extracted["source"],
             }
         )
 
