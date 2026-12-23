@@ -61,7 +61,7 @@ def build_star_schema(orders: pd.DataFrame) -> dict[str, pd.DataFrame]:
     dim_date.insert(0, "date_sk", parsed.dt.strftime("%Y%m%d").astype(int))
     dim_date["year"] = parsed.dt.year
     dim_date["month"] = parsed.dt.month
-    dim_date["day_of_week"] = parsed.dt.dayofweek
+    dim_date["day_of_week"] = parsed.dt.day_of_week
 
     fact = (
         df.merge(dim_customer, on=["customer_code", "segment", "country"], how="left")

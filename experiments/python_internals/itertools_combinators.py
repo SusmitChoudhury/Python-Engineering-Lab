@@ -45,7 +45,7 @@ def batch_stream[T](streams: Iterable[Iterable[T]], size: int) -> list[tuple[T, 
     """Flatten multiple iterables and emit fixed-size tuples using chain and batched."""
     if size <= 0:
         raise ValueError("size must be positive")
-    return list(batched(chain.from_iterable(streams), size, strict=False))
+    return list(batched(chain.from_iterable(streams), size))
 
 
 def adjacent_deltas(values: Iterable[float]) -> list[float]:
