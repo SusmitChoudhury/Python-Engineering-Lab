@@ -1,0 +1,15 @@
+{
+  "service": "python-engineering-lab",
+  "environment": "production",
+  "scheduler": {
+    "cron_utc": "47 3 * * 1-5",
+    "max_retries": 2,
+    "timeout_seconds": 120
+  },
+  "features": {
+    "benchmarking": true,
+    "reports": true,
+    "notifications": false
+  },
+  "tags": ["python", "automation", "observability"]
+}

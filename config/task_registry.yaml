@@ -1,0 +1,958 @@
+schema_version: 1
+project: python-engineering-lab
+updated_at: '2026-12-23T06:47:19.307210+00:00'
+tasks:
+- id: DS-002
+  title: Circular Ring-Buffer Queue
+  category: data_structures
+  description: Fixed-capacity circular ring buffer with automatic resizing avoiding O(n) list.pop(0) shifts.
+  module: experiments.data_structures.queue_impl
+  execution_script: experiments/data_structures/queue_impl.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k queue
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 1
+  status: completed
+  benchmark_id: ds-queue-comparison
+  last_executed_at: '2026-12-23T06:46:03.886834+00:00'
+  last_duration_ms: 7890.45
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_ds-002.md
+- id: AL-002
+  title: Sorting Algorithms Suite
+  category: algorithms
+  description: Insertion sort, merge sort, 3-way randomized quicksort, and heapsort benchmarked against
+    Timsort.
+  module: experiments.algorithms.sorting
+  execution_script: experiments/algorithms/sorting.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k sorting
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 2
+  status: completed
+  benchmark_id: algo-sorting-comparison
+  last_executed_at: '2026-12-23T06:46:21.094383+00:00'
+  last_duration_ms: 11931.5
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_al-002.md
+- id: PI-005
+  title: Memory Management & __slots__
+  category: python_internals
+  description: Compare __dict__ vs __slots__ memory allocations with tracemalloc, weakrefs, and cyclic
+    GC.
+  module: experiments.python_internals.memory_management
+  execution_script: experiments/python_internals/memory_management.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k memory
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 3
+  status: completed
+  benchmark_id: internals-slots-memory
+  last_executed_at: '2026-12-23T06:46:35.948108+00:00'
+  last_duration_ms: 9507.21
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_pi-005.md
+- id: AU-004
+  title: Structured Log Analyzer
+  category: automation
+  description: Regex parsing, error signature clustering, and nearest-rank p50/p95 latency analysis.
+  module: experiments.automation.log_analysis
+  execution_script: experiments/automation/log_analysis.py
+  dependencies: []
+  test_command: pytest tests/test_automation.py -k log_analysis
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 4
+  status: completed
+  benchmark_id: null
+  last_executed_at: '2026-12-23T06:46:46.923993+00:00'
+  last_duration_ms: 5719.05
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_au-004.md
+- id: DE-001
+  title: Pandas Data Cleaning Pipeline
+  category: data_engineering
+  description: Vectorized string normalization, deduplication, negative latency quarantine, and median
+    imputation.
+  module: experiments.data_engineering.data_cleaning
+  execution_script: experiments/data_engineering/data_cleaning.py
+  dependencies:
+  - pandas
+  - numpy
+  test_command: pytest tests/test_data_engineering.py -k cleaning
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 5
+  status: completed
+  benchmark_id: data-groupby-comparison
+  last_executed_at: '2026-12-23T06:47:04.697154+00:00'
+  last_duration_ms: 12302.0
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 90
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_de-001.md
+- id: ML-005
+  title: Model Performance Comparison Harness
+  category: ml_engineering
+  description: Standardized benchmark comparing Logistic Regression, Gaussian NB, and k-NN in pure NumPy.
+  module: experiments.ml_engineering.performance_comparison
+  execution_script: experiments/ml_engineering/performance_comparison.py
+  dependencies:
+  - numpy
+  test_command: pytest tests/test_ml_engineering.py -k comparison
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+    - limitations
+  priority: 6
+  status: completed
+  benchmark_id: ml-classifier-latency
+  last_executed_at: '2026-12-23T06:47:19.287155+00:00'
+  last_duration_ms: 9025.95
+  attempts: 1
+  max_retries: 2
+  timeout_seconds: 90
+  last_error: null
+  last_report_path: reports/daily/2026-12-23_ml-005.md
+- id: AL-001
+  title: Searching Algorithms Comparison
+  category: algorithms
+  description: Linear, binary, lower-bound, jump, and exponential search with asymptotic benchmark suite.
+  module: experiments.algorithms.searching
+  execution_script: experiments/algorithms/searching.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k search
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 7
+  status: pending
+  benchmark_id: algo-search-comparison
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-005
+  title: Binary Min-Heap & Top-K Selection
+  category: data_structures
+  description: Array-backed binary min-heap with Floyd bottom-up heapify and bounded top-k selection.
+  module: experiments.data_structures.heap
+  execution_script: experiments/data_structures/heap.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k heap
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 8
+  status: pending
+  benchmark_id: ds-topk-comparison
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-001
+  title: Parameterized Engineering Decorators
+  category: python_internals
+  description: Retry with backoff, TTL/LRU bounded cache, and nanosecond timing decorators.
+  module: experiments.python_internals.decorators
+  execution_script: experiments/python_internals/decorators.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k decorator
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 9
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AU-005
+  title: Resilient REST API Client
+  category: automation
+  description: Paginated HTTP client with transient 503 exponential backoff verified via local loopback
+    server.
+  module: experiments.automation.api_integration
+  execution_script: experiments/automation/api_integration.py
+  dependencies:
+  - requests
+  test_command: pytest tests/test_automation.py -k api_integration
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 10
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DE-003
+  title: Deterministic ETL Pipeline
+  category: data_engineering
+  description: Modular extract-transform-load job emitting deterministic CSV summaries and SHA-256 lineage
+    manifests.
+  module: experiments.data_engineering.etl_pipeline
+  execution_script: experiments/data_engineering/etl_pipeline.py
+  dependencies:
+  - pandas
+  test_command: pytest tests/test_data_engineering.py -k etl
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 11
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: ML-004
+  title: Model Evaluation & Cross-Validation
+  category: ml_engineering
+  description: Confusion matrix, precision/recall/F1, rank-based ROC-AUC, and leakage-free stratified
+    5-fold CV.
+  module: experiments.ml_engineering.model_evaluation
+  execution_script: experiments/ml_engineering/model_evaluation.py
+  dependencies:
+  - numpy
+  test_command: pytest tests/test_ml_engineering.py -k evaluation
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 12
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-001
+  title: Bounded & Min-Tracking Stack
+  category: data_structures
+  description: Generic LIFO stack, run-length compressed O(1) MinStack, and delimiter balancer.
+  module: experiments.data_structures.stack
+  execution_script: experiments/data_structures/stack.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k stack
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 13
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AL-006
+  title: Weighted Graph Algorithms
+  category: algorithms
+  description: Dijkstra shortest paths, Bellman-Ford negative edge relaxation, Union-Find, and Kruskal
+    MST.
+  module: experiments.algorithms.graph_algorithms
+  execution_script: experiments/algorithms/graph_algorithms.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k graph
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 14
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-008
+  title: Asyncio Bounded Concurrency
+  category: python_internals
+  description: Cooperative async batch runner with Semaphore rate limiting and isolated per-task timeouts.
+  module: experiments.python_internals.asyncio_lab
+  execution_script: experiments/python_internals/asyncio_lab.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k asyncio
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 15
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AU-002
+  title: Streaming CSV Processing
+  category: automation
+  description: Memory-bounded DictReader streaming aggregation with whitespace normalization and row quarantine.
+  module: experiments.automation.csv_processing
+  execution_script: experiments/automation/csv_processing.py
+  dependencies: []
+  test_command: pytest tests/test_automation.py -k csv
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 16
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DE-004
+  title: Dataset Schema & Quality Contracts
+  category: data_engineering
+  description: Table-level Pandas data contracts for required columns, null budgets, uniqueness, and DQ
+    scoring.
+  module: experiments.data_engineering.schema_validation
+  execution_script: experiments/data_engineering/schema_validation.py
+  dependencies:
+  - pandas
+  test_command: pytest tests/test_data_engineering.py -k schema
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 17
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: ML-002
+  title: Linear & Ridge Regression Solvers
+  category: ml_engineering
+  description: Compare closed-form normal equations vs vectorized batch gradient descent Ridge regression.
+  module: experiments.ml_engineering.regression
+  execution_script: experiments/ml_engineering/regression.py
+  dependencies:
+  - numpy
+  test_command: pytest tests/test_ml_engineering.py -k regression
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 18
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-004
+  title: Binary Search Tree (BST)
+  category: data_structures
+  description: Iterative insert, two-child deletion, range queries, height metrics, and invariant validator.
+  module: experiments.data_structures.bst
+  execution_script: experiments/data_structures/bst.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k bst
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 19
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AL-004
+  title: Dynamic Programming Solvers
+  category: algorithms
+  description: 0/1 knapsack with item reconstruction, LCS, and rolling-row Levenshtein edit distance.
+  module: experiments.algorithms.dynamic_programming
+  execution_script: experiments/algorithms/dynamic_programming.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k dynamic
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 20
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-004
+  title: Context Managers & Resource Safety
+  category: python_internals
+  description: AtomicFileWriter rollback manager, timing decorator context, and ExitStack teardown demo.
+  module: experiments.python_internals.context_managers
+  execution_script: experiments/python_internals/context_managers.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k context
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 21
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AU-001
+  title: File Management & Duplicate Detection
+  category: automation
+  description: Size-first SHA-256 duplicate finder, safe path bounds checker, and extension indexer.
+  module: experiments.automation.file_management
+  execution_script: experiments/automation/file_management.py
+  dependencies: []
+  test_command: pytest tests/test_automation.py -k file_management
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 22
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DE-002
+  title: Tabular Feature & Window Transformations
+  category: data_engineering
+  description: Derived throughput ratios, SLA breach flags, rolling baselines, and service-region pivots.
+  module: experiments.data_engineering.data_transformation
+  execution_script: experiments/data_engineering/data_transformation.py
+  dependencies:
+  - pandas
+  test_command: pytest tests/test_data_engineering.py -k transform
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 23
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: ML-001
+  title: Leakage-Free Feature Preprocessing
+  category: ml_engineering
+  description: Fit-on-train StandardScaler, MinMaxScaler, and seeded stratified train/test splitting.
+  module: experiments.ml_engineering.preprocessing
+  execution_script: experiments/ml_engineering/preprocessing.py
+  dependencies:
+  - numpy
+  test_command: pytest tests/test_ml_engineering.py -k preprocessing
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 24
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-006
+  title: Open-Addressing Hash Table
+  category: data_structures
+  description: Linear-probing hash table with tombstones, probe metrics, and load-factor rehashing.
+  module: experiments.data_structures.hash_table
+  execution_script: experiments/data_structures/hash_table.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k hash_table
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 25
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AL-005
+  title: Greedy Optimization Algorithms
+  category: algorithms
+  description: Interval scheduling, fractional knapsack, and lossless Huffman prefix coding.
+  module: experiments.algorithms.greedy
+  execution_script: experiments/algorithms/greedy.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k greedy
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 26
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-006
+  title: Multithreading & Synchronization
+  category: python_internals
+  description: ThreadPoolExecutor I/O speedup comparison and mutex-guarded shared counter validation.
+  module: experiments.python_internals.multithreading
+  execution_script: experiments/python_internals/multithreading.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k multithread
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 27
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AU-003
+  title: JSON Diffing, Merge & Canonicalization
+  category: automation
+  description: Non-mutating deep merge, structural recursive diff, dot-path query, and canonical SHA-256
+    digest.
+  module: experiments.automation.json_processing
+  execution_script: experiments/automation/json_processing.py
+  dependencies: []
+  test_command: pytest tests/test_automation.py -k json
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 28
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DE-005
+  title: Dataset Profiling & Outlier Analysis
+  category: data_engineering
+  description: Descriptive quantiles, Tukey 1.5*IQR outlier detection, and Pearson feature correlation.
+  module: experiments.data_engineering.dataset_analysis
+  execution_script: experiments/data_engineering/dataset_analysis.py
+  dependencies:
+  - pandas
+  - numpy
+  test_command: pytest tests/test_data_engineering.py -k analysis
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 29
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: ML-003
+  title: Binary Classification Algorithms
+  category: ml_engineering
+  description: Logistic regression, Gaussian Naive Bayes, and vectorized k-NN classifiers in pure NumPy.
+  module: experiments.ml_engineering.classification
+  execution_script: experiments/ml_engineering/classification.py
+  dependencies:
+  - numpy
+  test_command: pytest tests/test_ml_engineering.py -k classification
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 30
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-003
+  title: Sentinel Doubly Linked List
+  category: data_structures
+  description: Dummy-sentinel doubly linked list with O(1) insert/unlink and in-place pointer reversal.
+  module: experiments.data_structures.linked_list
+  execution_script: experiments/data_structures/linked_list.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k linked_list
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 31
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AL-003
+  title: Recursion & Backtracking Patterns
+  category: algorithms
+  description: N-Queens constraint backtracking, binary exponentiation, dict flattening, and memoized
+    Fibonacci.
+  module: experiments.algorithms.recursion
+  execution_script: experiments/algorithms/recursion.py
+  dependencies: []
+  test_command: pytest tests/test_algorithms.py -k recursion
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 32
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-002
+  title: Iterator Protocol & Sliding Windows
+  category: python_internals
+  description: Custom SlidingWindow, ChunkIterator, and drift-free FloatRange iterator classes.
+  module: experiments.python_internals.iterators
+  execution_script: experiments/python_internals/iterators.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k iterator
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 33
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: AU-006
+  title: Record-Level Data Validation
+  category: automation
+  description: Runtime payload rules checking emails, ISO timestamps, ranges, and cross-field constraints.
+  module: experiments.automation.data_validation
+  execution_script: experiments/automation/data_validation.py
+  dependencies: []
+  test_command: pytest tests/test_automation.py -k data_validation
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 34
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: DS-007
+  title: Adjacency-List Graph Structure
+  category: data_structures
+  description: Sparse directed/undirected graph with BFS, DFS, cycle detection, and Kahn topological sorting.
+  module: experiments.data_structures.graph
+  execution_script: experiments/data_structures/graph.py
+  dependencies: []
+  test_command: pytest tests/test_data_structures.py -k graph
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 35
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-003
+  title: Generator Pipelines & Constant Memory
+  category: python_internals
+  description: Composable lazy yield pipeline feeding Welford's online variance coroutine in O(1) space.
+  module: experiments.python_internals.generators
+  execution_script: experiments/python_internals/generators.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k generator
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 36
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 60
+  last_error: null
+  last_report_path: null
+- id: PI-007
+  title: Multiprocessing for CPU Workloads
+  category: python_internals
+  description: Chunked prime counting comparing sequential vs ProcessPoolExecutor with Windows spawn safety.
+  module: experiments.python_internals.multiprocessing_lab
+  execution_script: experiments/python_internals/multiprocessing_lab.py
+  dependencies: []
+  test_command: pytest tests/test_python_internals.py -k multiprocessing
+  expected_output:
+    status: ok
+    required_keys:
+    - status
+    - task_id
+    - metrics
+    - observations
+  priority: 37
+  status: pending
+  benchmark_id: null
+  last_executed_at: null
+  last_duration_ms: null
+  attempts: 0
+  max_retries: 2
+  timeout_seconds: 90
+  last_error: null
+  last_report_path: null

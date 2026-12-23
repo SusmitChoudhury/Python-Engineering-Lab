@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "report_type": "weekly",
+  "week_key": "2026-W52",
+  "generated_at": "2026-12-23T06:47:24.307856+00:00",
+  "window_runs": 6,
+  "completed_runs": 6,
+  "failed_runs": 0,
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "total_duration_seconds": 56.38,
+  "registry_completed": 6,
+  "registry_pending": 31,
+  "registry_failed": 0,
+  "registry_total": 37,
+  "benchmarks": [
+    {
+      "id": "ml-classifier-latency",
+      "title": "Classifier Fit + Predict Latency (Pure NumPy Models)",
+      "measurements_count": 3
+    },
+    {
+      "id": "data-groupby-comparison",
+      "title": "Grouped Aggregation: Pure Python vs Pandas vs NumPy",
+      "measurements_count": 9
+    },
+    {
+      "id": "internals-slots-memory",
+      "title": "Object Layout: __dict__ vs __slots__ Allocation & Memory",
+      "measurements_count": 6
+    },
+    {
+      "id": "algo-sorting-comparison",
+      "title": "Sorting Algorithms: Pure Python Sorts vs CPython Timsort",
+      "measurements_count": 15
+    },
+    {
+      "id": "ds-queue-comparison",
+      "title": "FIFO Queue Implementations: list vs Ring Buffer vs deque",
+      "measurements_count": 9
+    }
+  ],
+  "markdown_file": "2026-W52.md",
+  "content_hash": "f2af64e120c0921a"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T06:50:02.251652+00:00",
+  "counts": {
+    "experiments": 37,
+    "tasks": 37,
+    "executions": 6,
+    "benchmarks": 5,
+    "daily_reports": 6,
+    "weekly_reports": 1
+  }
+}

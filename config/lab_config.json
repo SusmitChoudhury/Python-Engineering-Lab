@@ -1,0 +1,51 @@
+{
+  "project_name": "Python Engineering Lab",
+  "version": "1.0.0",
+  "tagline": "Autonomous Python experimentation, verification, benchmarking, and technical reporting.",
+  "schedule": {
+    "daily_cron_utc": "47 3 * * 1-5",
+    "daily_human_ist": "Monday to Friday at 09:17 IST",
+    "daily_human_utc": "Monday to Friday at 03:47 UTC",
+    "timezone_display": "Asia/Kolkata",
+    "utc_offset_minutes": 330,
+    "weekly_cron_utc": "30 12 * * 5",
+    "weekly_human_ist": "Friday at 18:00 IST",
+    "weekly_human_utc": "Friday at 12:30 UTC",
+    "max_tasks_per_run": 1
+  },
+  "execution": {
+    "default_timeout_seconds": 120,
+    "default_max_retries": 2,
+    "retry_backoff_seconds": 2,
+    "pytest_timeout_seconds": 180,
+    "benchmark_timeout_seconds": 180,
+    "allow_duplicate_daily_runs": false
+  },
+  "notifications": {
+    "provider": "Gmail SMTP (SSL/TLS)",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "required_secrets": [
+      "LAB_EMAIL_ADDRESS",
+      "LAB_EMAIL_APP_PASSWORD",
+      "LAB_NOTIFICATION_RECIPIENT"
+    ],
+    "notify_on_success_when_task_executed": true,
+    "notify_on_noop": false,
+    "notify_on_failure": true,
+    "notify_weekly_summary": true
+  },
+  "automation_identity": {
+    "git_name": "python-engineering-lab-bot",
+    "git_email": "python-engineering-lab-bot@users.noreply.github.com",
+    "branch_prefix": "lab/task-",
+    "weekly_branch_prefix": "lab/weekly-",
+    "owner_review_required": true
+  },
+  "hosting": {
+    "frontend_platform": "Netlify",
+    "publish_directory": "web/out",
+    "source_and_automation": "GitHub / GitHub Actions",
+    "runtime_backend_required": false
+  }
+}

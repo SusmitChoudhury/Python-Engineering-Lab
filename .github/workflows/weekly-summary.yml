@@ -1,0 +1,109 @@
+name: Weekly Engineering Summary
+
+on:
+  schedule:
+    # Fridays at 18:00 IST (12:30 UTC)
+    - cron: "30 12 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-python-engineering-lab
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  BOT_NAME: python-engineering-lab-bot
+  BOT_EMAIL: python-engineering-lab-bot@users.noreply.github.com
+
+jobs:
+  weekly-consolidation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate consolidated weekly report and export dashboard data
+        id: weekly_gen
+        run: |
+          python -m lab weekly --days 7 > /tmp/weekly_out.json
+          cat /tmp/weekly_out.json
+          python -m lab sync-readme
+          python -m lab export
+          python - <<'PY'
+          import json, os
+          d = json.load(open("/tmp/weekly_out.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"changed={str(d.get('changed', False)).lower()}\n")
+          PY
+
+      - name: Upload weekly report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-lab-report-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 60
+          path: reports/weekly/
+
+      - name: Open or reuse weekly review pull request
+        id: weekly_pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          WEEK_KEY=$(date -u +%G-W%V)
+          BRANCH="lab/weekly-${WEEK_KEY}"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No meaningful weekly changes."
+            echo "pr_url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+          git checkout -B "$BRANCH"
+          git add reports/weekly/ README.md web/public/data/
+          if git diff --cached --quiet; then
+            echo "pr_url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "lab(weekly): publish consolidated summary for ${WEEK_KEY}"
+          git push -u origin "$BRANCH" --force-with-lease
+          PR_JSON=$(python -m lab github-pr --head "$BRANCH" --base main --title "lab(weekly): engineering summary ${WEEK_KEY}")
+          echo "$PR_JSON"
+          PR_URL=$(python -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("url") or "")' "$PR_JSON")
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Send weekly summary email (if configured)
+        env:
+          LAB_EMAIL_ADDRESS: ${{ secrets.LAB_EMAIL_ADDRESS }}
+          LAB_EMAIL_APP_PASSWORD: ${{ secrets.LAB_EMAIL_APP_PASSWORD }}
+          LAB_NOTIFICATION_RECIPIENT: ${{ secrets.LAB_NOTIFICATION_RECIPIENT }}
+          PR_URL: ${{ steps.weekly_pr.outputs.pr_url }}
+        run: python -m lab notify --kind weekly --pr-url "$PR_URL"
+
+      - name: Send failure alert (if configured)
+        if: ${{ failure() }}
+        env:
+          LAB_EMAIL_ADDRESS: ${{ secrets.LAB_EMAIL_ADDRESS }}
+          LAB_EMAIL_APP_PASSWORD: ${{ secrets.LAB_EMAIL_APP_PASSWORD }}
+          LAB_NOTIFICATION_RECIPIENT: ${{ secrets.LAB_NOTIFICATION_RECIPIENT }}
+        run: python -m lab notify --kind failure --stage "weekly-summary-workflow" --detail "Run https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} failed."

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Structured Log Analyzer",
+  "task_id": "AU-004",
+  "category": "automation",
+  "category_label": "Automation",
+  "execution_date": "2026-12-23T06:46:40.982913+00:00",
+  "run_id": "2026-12-23-au-004-d6b2a5",
+  "status": "completed",
+  "duration_ms": 5719.05,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "fixture": "application.log",
+    "lines_read": 12
+  },
+  "metrics": {
+    "total_parsed": 12,
+    "unparsed_lines": 0,
+    "level_counts": {
+      "INFO": 7,
+      "WARN": 2,
+      "ERROR": 3
+    },
+    "error_rate_pct": 25.0,
+    "p50_latency_ms": 31.0,
+    "p95_latency_ms": 891.3,
+    "top_error_signatures": {
+      "billing:upstream_timeout": 2,
+      "worker:db_lock_wait": 1
+    },
+    "service_p95_ms": {
+      "auth-api": 31.0,
+      "billing": 512.0,
+      "ingest": 63.1,
+      "search": 22.9,
+      "worker": 891.3
+    }
+  },
+  "observations": [
+    "Tail p95 latency (891.3 ms) far exceeded median p50 (31.0 ms) due to 5xx timeouts.",
+    "Clustered 3 ERROR records into 2 unique signatures."
+  ],
+  "limitations": [
+    "Multiline stack traces require pre-joining before single-line regex matching.",
+    "Exact percentile sorting scales with memory; huge logs should use t-digest/HDR histograms."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.13.7",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count": 16,
+    "numpy_version": "2.3.4",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-23T06:46:41.204912+00:00"
+  },
+  "error_message": null,
+  "content_hash": "bab56990fc375b99",
+  "markdown_file": "2026-12-23_au-004.md"
+}

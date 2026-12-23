@@ -1,0 +1,175 @@
+name: Daily Python Engineering Lab
+
+on:
+  schedule:
+    # Monday to Friday at 09:17 IST (UTC+05:30 -> 03:47 UTC)
+    - cron: "47 3 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Select next eligible task without executing or opening a PR"
+        required: false
+        type: boolean
+        default: false
+      skip_benchmark:
+        description: "Skip attached comparative benchmark suite for this run"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-python-engineering-lab
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  BOT_NAME: python-engineering-lab-bot
+  BOT_EMAIL: python-engineering-lab-bot@users.noreply.github.com
+
+jobs:
+  run-daily-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        id: install_deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate task registry
+        id: validate_registry
+        run: python -m lab validate
+
+      - name: Execute next eligible engineering task
+        id: run_task
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          SKIP_BENCH: ${{ inputs.skip_benchmark || false }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          TRIGGER="scheduled"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TRIGGER="workflow_dispatch"
+          fi
+          ARGS="--trigger $TRIGGER"
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "$SKIP_BENCH" = "true" ]; then
+            ARGS="$ARGS --skip-benchmark"
+          fi
+          python -m lab run-next $ARGS > /tmp/lab_run_output.json
+          cat /tmp/lab_run_output.json
+
+          python - <<'PY'
+          import json, os
+          data = json.load(open("/tmp/lab_run_output.json", encoding="utf-8"))
+          status = data.get("status", "noop")
+          task_id = data.get("task_id", "")
+          title = data.get("task_title", "")
+          report_path = data.get("report_md_path", "")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"status={status}\n")
+              fh.write(f"task_id={task_id}\n")
+              fh.write(f"task_slug={task_id.lower()}\n")
+              fh.write(f"task_title={title}\n")
+              fh.write(f"report_path={report_path}\n")
+          PY
+
+      - name: Sync README metrics and export static dashboard JSON
+        id: export_assets
+        if: ${{ steps.run_task.outputs.status == 'completed' }}
+        run: |
+          python -m lab sync-readme
+          python -m lab export
+
+      - name: Upload execution reports and history artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-lab-artifacts-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 30
+          path: |
+            reports/
+            data/history/executions.json
+            /tmp/lab_run_output.json
+
+      - name: Detect meaningful changes and prepare reviewable PR
+        id: publish_pr
+        if: ${{ steps.run_task.outputs.status == 'completed' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TASK_ID: ${{ steps.run_task.outputs.task_id }}
+          TASK_SLUG: ${{ steps.run_task.outputs.task_slug }}
+          TASK_TITLE: ${{ steps.run_task.outputs.task_title }}
+        run: |
+          CHANGED=$(git status --porcelain)
+          if [ -z "$CHANGED" ]; then
+            echo "No meaningful repository changes detected."
+            echo "pr_url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RUN_DATE=$(date -u +%Y-%m-%d)
+          BRANCH="lab/task-${TASK_SLUG}-${RUN_DATE}"
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+          git checkout -B "$BRANCH"
+          git add config/task_registry.yaml data/history/executions.json reports/ README.md web/public/data/ web/public/charts/
+          if git diff --cached --quiet; then
+            echo "No staged changes after filtering."
+            echo "pr_url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "lab(${TASK_ID}): execute ${TASK_TITLE} (${RUN_DATE})"
+          git push -u origin "$BRANCH" --force-with-lease
+          PR_JSON=$(python -m lab github-pr --head "$BRANCH" --base main --title "lab(${TASK_ID}): ${TASK_TITLE} (${RUN_DATE})")
+          echo "$PR_JSON"
+          PR_URL=$(python -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("url") or "")' "$PR_JSON")
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Send daily summary email (if configured)
+        if: ${{ steps.run_task.outputs.status == 'completed' }}
+        env:
+          LAB_EMAIL_ADDRESS: ${{ secrets.LAB_EMAIL_ADDRESS }}
+          LAB_EMAIL_APP_PASSWORD: ${{ secrets.LAB_EMAIL_APP_PASSWORD }}
+          LAB_NOTIFICATION_RECIPIENT: ${{ secrets.LAB_NOTIFICATION_RECIPIENT }}
+          PR_URL: ${{ steps.publish_pr.outputs.pr_url }}
+          REPORT_PATH: ${{ steps.run_task.outputs.report_path }}
+        run: |
+          REPORT_URL="https://github.com/${{ github.repository }}/blob/main/${REPORT_PATH}"
+          python -m lab notify --kind daily --pr-url "$PR_URL" --report-url "$REPORT_URL"
+
+      - name: Send immediate failure alert (if configured)
+        if: ${{ failure() }}
+        env:
+          LAB_EMAIL_ADDRESS: ${{ secrets.LAB_EMAIL_ADDRESS }}
+          LAB_EMAIL_APP_PASSWORD: ${{ secrets.LAB_EMAIL_APP_PASSWORD }}
+          LAB_NOTIFICATION_RECIPIENT: ${{ secrets.LAB_NOTIFICATION_RECIPIENT }}
+        run: |
+          STAGE="daily-lab-workflow"
+          if [ "${{ steps.install_deps.outcome }}" = "failure" ]; then STAGE="dependency-installation"; fi
+          if [ "${{ steps.validate_registry.outcome }}" = "failure" ]; then STAGE="registry-validation"; fi
+          if [ "${{ steps.run_task.outcome }}" = "failure" ]; then STAGE="task-execution-or-tests"; fi
+          if [ "${{ steps.export_assets.outcome }}" = "failure" ]; then STAGE="report-and-export"; fi
+          if [ "${{ steps.publish_pr.outcome }}" = "failure" ]; then STAGE="github-pr-publishing"; fi
+          python -m lab notify --kind failure --stage "$STAGE" --detail "Workflow run https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} failed at stage: $STAGE"

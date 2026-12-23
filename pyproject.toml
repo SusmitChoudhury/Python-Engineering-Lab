@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-engineering-lab"
+version = "1.0.0"
+description = "Autonomous Python engineering, benchmarking, testing, and technical reporting platform."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9,<4.0",
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<3.0",
+    "psutil>=6.0,<8.0",
+    "PyYAML>=6.0,<7.0",
+    "requests>=2.32,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.13,<2.0",
+    "pytest>=8.3,<10.0",
+    "ruff>=0.8,<1.0",
+    "types-PyYAML>=6.0",
+    "types-requests>=2.32",
+]
+
+[project.scripts]
+python-lab = "lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lab*", "experiments*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning:matplotlib.*",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["lab", "experiments", "benchmarks", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501", # handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
+files = ["lab"]

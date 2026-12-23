@@ -1,0 +1,17 @@
+event_id,timestamp,service,region,latency_ms,status_code,retries,payload_bytes,email
+evt-001,2026-12-01T09:00:00Z,auth-api,ap-south-1,42.5,200,0,512,ops@example.com
+evt-002,2026-12-01T09:01:12Z,auth-api,ap-south-1,118.2,200,1,640,alice@example.com
+evt-003,2026-12-01T09:02:05Z,billing,eu-west-1,305.0,502,2,1024,bad-email
+evt-004,2026-12-01T09:02:05Z,billing,eu-west-1,305.0,502,2,1024,bad-email
+evt-005,2026-12-01T09:03:44Z,ingest,us-east-1,,200,0,2048,bob@example.com
+evt-006,2026-12-01T09:04:19Z, ingest ,us-east-1,64.8,201,0,1536,carol@example.com
+evt-007,2026-12-01T09:05:30Z,search,ap-south-1,19.4,200,0,384,dave@example.com
+evt-008,2026-12-01T09:06:11Z,search,AP-SOUTH-1,-12.0,200,0,384,eve@example.com
+evt-009,2026-12-01T09:07:22Z,billing,eu-west-1,88.7,200,0,768,frank@example.com
+evt-010,2026-12-01T09:08:50Z,worker,us-east-1,412.6,504,3,4096,grace@example.com
+evt-011,2026-12-01T09:09:15Z,auth-api,ap-south-1,37.1,200,0,480,heidi@example.com
+evt-012,2026-12-01T09:10:03Z,ingest,us-east-1,73.9,201,0,1800,ivan@example.com
+evt-013,2026-12-01T09:11:41Z,search,ap-south-1,24.8,200,0,420,judy@example.com
+evt-014,2026-12-01T09:12:08Z,worker,eu-west-1,190.4,200,1,2560,ken@example.com
+evt-015,2026-12-01T09:13:55Z,auth-api,eu-west-1,51.2,401,0,256,liam@example.com
+evt-016,2026-12-01T09:14:27Z,billing,ap-south-1,126.3,200,0,896,mia@example.com

@@ -1,0 +1,80 @@
+{
+  "id": "ml-classifier-latency",
+  "title": "Classifier Fit + Predict Latency (Pure NumPy Models)",
+  "category": "ml_engineering",
+  "description": "Measures combined training and holdout inference wall time and peak Python heap memory across Logistic Regression, Gaussian Naive Bayes, and vectorized k-NN on 1,200 samples.",
+  "measurements": [
+    {
+      "implementation": "Logistic Regression (GD)",
+      "input_size": 1200,
+      "iterations": 7,
+      "warmup": 1,
+      "min_ms": 20.3674,
+      "median_ms": 28.6422,
+      "mean_ms": 26.7614,
+      "max_ms": 33.0001,
+      "p95_ms": 33.0001,
+      "stdev_ms": 4.8548,
+      "peak_memory_kb": 46.36,
+      "throughput_ops_sec": 44840.6,
+      "notes": "",
+      "result_checksum": "ndarray(len=300)",
+      "speedup_vs_slowest": 1.45,
+      "ratio_to_fastest": 46.14
+    },
+    {
+      "implementation": "Gaussian Naive Bayes",
+      "input_size": 1200,
+      "iterations": 7,
+      "warmup": 1,
+      "min_ms": 0.4088,
+      "median_ms": 0.5984,
+      "mean_ms": 0.58,
+      "max_ms": 0.8558,
+      "p95_ms": 0.8558,
+      "stdev_ms": 0.1664,
+      "peak_memory_kb": 44.74,
+      "throughput_ops_sec": 2068914.6,
+      "notes": "",
+      "result_checksum": "ndarray(len=300)",
+      "speedup_vs_slowest": 67.03,
+      "ratio_to_fastest": 1.0
+    },
+    {
+      "implementation": "k-NN (k=7 vectorized)",
+      "input_size": 1200,
+      "iterations": 7,
+      "warmup": 1,
+      "min_ms": 34.8255,
+      "median_ms": 38.6166,
+      "mean_ms": 38.8785,
+      "max_ms": 44.6558,
+      "p95_ms": 44.6558,
+      "stdev_ms": 3.2083,
+      "peak_memory_kb": 21130.23,
+      "throughput_ops_sec": 30865.4,
+      "notes": "",
+      "result_checksum": "ndarray(len=300)",
+      "speedup_vs_slowest": 1.0,
+      "ratio_to_fastest": 67.03
+    }
+  ],
+  "observations": [
+    "Gaussian Naive Bayes requires a single closed-form pass for class means and variances.",
+    "Vectorized k-NN shifts memory cost to the pairwise (m x n x d) distance tensor during prediction."
+  ],
+  "executed_at": "2026-12-23T06:49:16.117703+00:00",
+  "environment": {
+    "python_version": "3.13.7",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count": 16,
+    "numpy_version": "2.3.4",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-23T06:49:16.342600+00:00"
+  },
+  "chart_filename": "ml-classifier-latency.png",
+  "chart_web_path": "/charts/ml-classifier-latency.png"
+}
