@@ -1,85 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Python Engineering Lab Animated Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Python Engineering Lab Bold Animated Banner">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#171B17"/>
-      <stop offset="55%" stop-color="#1F2821"/>
-      <stop offset="100%" stop-color="#293A2E"/>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#111C33"/>
     </linearGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2C4A3A" stop-opacity="0.1"/>
-      <stop offset="35%" stop-color="#6E8B5B"/>
-      <stop offset="65%" stop-color="#D49A6A"/>
-      <stop offset="100%" stop-color="#2C4A3A" stop-opacity="0.1"/>
+    <linearGradient id="quadSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF3B30"/>
+      <stop offset="34%" stop-color="#FFD60A"/>
+      <stop offset="68%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
-    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#314135" stroke-width="0.7" stroke-opacity="0.45"/>
+    <pattern id="techGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.14"/>
     </pattern>
   </defs>
 
-  <!-- Canvas & Architectural Grid -->
-  <rect width="1200" height="280" rx="8" fill="url(#bgGrad)"/>
-  <rect width="1200" height="280" rx="8" fill="url(#gridPattern)"/>
-  <rect x="1" y="1" width="1198" height="278" rx="7" fill="none" stroke="#3A4C3E" stroke-width="1.5"/>
+  <!-- Outer Vibrant Accent Frame -->
+  <rect x="6" y="6" width="1188" height="288" rx="16" fill="#38BDF8"/>
+  <rect x="3" y="3" width="1188" height="288" rx="16" fill="#FF3B30"/>
+  <rect x="0" y="0" width="1188" height="288" rx="16" fill="url(#canvasBg)" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="0" y="0" width="1188" height="288" rx="16" fill="url(#techGrid)"/>
 
-  <!-- Subtle Animated Accent Sweep -->
-  <rect x="44" y="218" width="1112" height="2.5" rx="1.25" fill="#2A372D"/>
-  <rect x="44" y="218" width="320" height="2.5" rx="1.25" fill="url(#accentLine)">
-    <animate attributeName="x" values="44;836;44" dur="7s" repeatCount="indefinite"/>
-  </rect>
+  <!-- Top Color Accent Bar -->
+  <rect x="0" y="0" width="1188" height="8" rx="4" fill="url(#quadSweep)"/>
 
-  <!-- Top Left Live Status Pill -->
-  <g transform="translate(46, 36)">
-    <rect width="278" height="28" rx="4" fill="#233227" stroke="#3E5945" stroke-width="1"/>
-    <circle cx="16" cy="14" r="4.5" fill="#77B27D">
-      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  <!-- Top Left Live Red Pill -->
+  <g transform="translate(42, 32)">
+    <rect width="290" height="30" rx="6" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="18" cy="15" r="5" fill="#FFFFFF">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="16" cy="14" r="8" fill="none" stroke="#77B27D" stroke-width="1">
-      <animate attributeName="r" values="4.5;10;4.5" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0;0.7" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <text x="30" y="18.5" fill="#D9E5D8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">AUTONOMOUS · DAILY 09:17 IST</text>
+    <text x="34" y="19.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800" letter-spacing="1.2">LIVE · DAILY 09:17 IST AUTO</text>
   </g>
 
-  <!-- Top Right Badge -->
-  <g transform="translate(918, 36)">
-    <rect width="236" height="28" rx="4" fill="#2A2620" stroke="#785A46" stroke-width="1"/>
-    <text x="118" y="18.5" text-anchor="middle" fill="#E8C9B0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.1">372 MODULES · 12 DOMAINS</text>
+  <!-- Top Right Yellow & Sky Blue Pills -->
+  <g transform="translate(766, 32)">
+    <rect x="0" y="0" width="186" height="30" rx="6" fill="#FFD60A" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="93" y="19.5" text-anchor="middle" fill="#070B14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="900" letter-spacing="1">372 MODULES</text>
+
+    <rect x="200" y="0" width="180" height="30" rx="6" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="290" y="19.5" text-anchor="middle" fill="#070B14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="900" letter-spacing="1">12 DOMAINS</text>
   </g>
 
-  <!-- Main Title & Subtitle -->
-  <text x="46" y="124" fill="#FAF8F4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.8">
-    Python Engineering Lab
-  </text>
-  <text x="48" y="162" fill="#BFC7BD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400">
-    Autonomous experimentation, pytest verification, repeatable benchmarking &amp; technical reporting.
+  <!-- Embedded Mini Gen-Z Emblem on Right -->
+  <g transform="translate(1010, 88)">
+    <rect x="8" y="8" width="128" height="128" rx="26" fill="#FF3B30"/>
+    <rect x="4" y="4" width="128" height="128" rx="26" fill="#38BDF8"/>
+    <rect x="0" y="0" width="128" height="128" rx="26" fill="#090D16" stroke="#FFFFFF" stroke-width="3.5"/>
+    <path d="M 38 24 C 38 17, 46 15, 68 15 C 88 15, 96 19, 96 31 L 96 52 C 96 59, 90 64, 82 64 L 54 64 C 44 64, 38 70, 38 80 L 38 86 L 26 86 C 17 86, 12 79, 12 68 C 12 56, 18 50, 30 50 L 60 50 L 60 44 L 38 44 Z"
+          fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 92 104 C 92 111, 84 113, 62 113 C 42 113, 34 109, 34 97 L 34 76 C 34 69, 40 64, 48 64 L 76 64 C 86 64, 92 58, 92 48 L 92 42 L 104 42 C 113 42, 118 49, 118 60 C 118 72, 112 78, 100 78 L 70 78 L 70 84 L 92 84 Z"
+          fill="#FFD60A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="71,44 56,67 67,67 60,86 79,62 68,62" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Title -->
+  <text x="42" y="128" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="900" letter-spacing="-1">
+    PYTHON <tspan fill="#38BDF8">ENGINEERING</tspan> <tspan fill="#FFD60A">LAB</tspan>
   </text>
 
-  <!-- Animated Terminal Cursor Tagline -->
-  <text x="48" y="198" fill="#8FB996" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
-    $ python -m lab run-next --trigger scheduled &amp;&amp; python -m lab export
+  <!-- Subtitle -->
+  <text x="44" y="166" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="600">
+    Autonomous Python Execution · Pytest Verification · Real Benchmarks · Netlify Static Telemetry
   </text>
-  <rect x="615" y="186" width="8" height="15" fill="#8FB996">
-    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+
+  <!-- Terminal Prompt Line -->
+  <rect x="42" y="184" width="690" height="30" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="56" y="203.5" fill="#FFD60A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">
+    $ <tspan fill="#FFFFFF">python -m lab run-next</tspan> <tspan fill="#38BDF8">--trigger scheduled</tspan> <tspan fill="#FF3B30">&amp;&amp;</tspan> <tspan fill="#FFFFFF">python -m lab export</tspan>
+  </text>
+  <rect x="688" y="191.5" width="9" height="15" fill="#FFD60A">
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Bottom Pill Strip -->
-  <g transform="translate(46, 236)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">
-    <rect x="0" y="0" width="122" height="24" rx="3" fill="#233227" stroke="#395240"/>
-    <text x="61" y="15.5" text-anchor="middle" fill="#CFE2D2">PYTHON 3.12+</text>
+  <!-- Animated Quad-Color Laser Sweep -->
+  <rect x="42" y="228" width="1104" height="4" rx="2" fill="#1E293B"/>
+  <rect x="42" y="228" width="320" height="4" rx="2" fill="url(#quadSweep)">
+    <animate attributeName="x" values="42;826;42" dur="5.5s" repeatCount="indefinite"/>
+  </rect>
 
-    <rect x="134" y="0" width="136" height="24" rx="3" fill="#2A2F24" stroke="#4D573A"/>
-    <text x="202" y="15.5" text-anchor="middle" fill="#DCE2CE">PYTEST · RUFF</text>
+  <!-- Bottom Bold Color-Blocked Tech Pills -->
+  <g transform="translate(42, 244)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800">
+    <rect x="0" y="0" width="128" height="26" rx="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="64" y="17" text-anchor="middle" fill="#070B14">PYTHON 3.12+</text>
 
-    <rect x="282" y="0" width="154" height="24" rx="3" fill="#2B241E" stroke="#6E4E3B"/>
-    <text x="359" y="15.5" text-anchor="middle" fill="#EBD0BC">NUMPY · PANDAS</text>
+    <rect x="140" y="0" width="136" height="26" rx="5" fill="#FFD60A" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="208" y="17" text-anchor="middle" fill="#070B14">PYTEST · RUFF</text>
 
-    <rect x="448" y="0" width="166" height="24" rx="3" fill="#233227" stroke="#395240"/>
-    <text x="531" y="15.5" text-anchor="middle" fill="#CFE2D2">NEXT.JS · RECHARTS</text>
+    <rect x="288" y="0" width="152" height="26" rx="5" fill="#FF3B30" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="364" y="17" text-anchor="middle" fill="#FFFFFF">NUMPY · PANDAS</text>
 
-    <rect x="626" y="0" width="174" height="24" rx="3" fill="#262A27" stroke="#454D46"/>
-    <text x="713" y="15.5" text-anchor="middle" fill="#D9DDD9">GITHUB ACTIONS · PR</text>
+    <rect x="452" y="0" width="166" height="26" rx="5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="535" y="17" text-anchor="middle" fill="#070B14">NEXT.JS · RECHARTS</text>
 
-    <rect x="812" y="0" width="144" height="24" rx="3" fill="#243130" stroke="#3C5957"/>
-    <text x="884" y="15.5" text-anchor="middle" fill="#CBE3E0">NETLIFY STATIC</text>
+    <rect x="630" y="0" width="176" height="26" rx="5" fill="#0F172A" stroke="#FFD60A" stroke-width="1.5"/>
+    <text x="718" y="17" text-anchor="middle" fill="#FFD60A">GITHUB ACTIONS PR</text>
+
+    <rect x="818" y="0" width="144" height="26" rx="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="890" y="17" text-anchor="middle" fill="#070B14">NETLIFY LIVE</text>
   </g>
 </svg>

@@ -1,30 +1,36 @@
 <div align="center">
 
 <a href="https://python-engineering-lab.netlify.app/">
-  <img src="docs/assets/banner.svg" alt="Python Engineering Lab Banner" width="100%" />
+  <img src="docs/assets/logo.svg" alt="Python Engineering Lab Gen-Z Logo" width="136" />
+</a>
+
+<br/>
+
+<a href="https://python-engineering-lab.netlify.app/">
+  <img src="docs/assets/banner.svg" alt="Python Engineering Lab Animated Banner" width="100%" />
 </a>
 
 <br/><br/>
 
-[![Open Live Dashboard](https://img.shields.io/badge/LIVE%20DASHBOARD-python--engineering--lab.netlify.app-2C4A3A?style=for-the-badge&logo=netlify&logoColor=white)](https://python-engineering-lab.netlify.app/)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20Pipeline)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/ci.yml)
-[![Daily Lab](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/daily-lab.yml?branch=main&style=for-the-badge&logo=clockify&logoColor=white&label=Daily%2009%3A17%20IST)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/daily-lab.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-A15B3E?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Open Live Dashboard](https://img.shields.io/badge/LIVE%20DASHBOARD-python--engineering--lab.netlify.app-38BDF8?style=for-the-badge&logo=netlify&logoColor=070B14&labelColor=090D16)](https://python-engineering-lab.netlify.app/)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFD60A&label=CI%20PIPELINE&labelColor=090D16&color=FFD60A)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/ci.yml)
+[![Daily Lab](https://img.shields.io/github/actions/workflow/status/SusmitChoudhury/Python-Engineering-Lab/daily-lab.yml?branch=main&style=for-the-badge&logo=clockify&logoColor=FFFFFF&label=DAILY%2009%3A17%20IST&labelColor=FF3B30&color=FFFFFF)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/actions/workflows/daily-lab.yml)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-FF3B30?style=for-the-badge&logo=opensourceinitiative&logoColor=FFFFFF&labelColor=090D16)](LICENSE)
 
 <br/>
 
 <!-- Dynamic Live Counts sourced directly from web/public/data/overview.json -->
-[![Total Experiments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.total_experiments&label=Experiments&color=2C4A3A&style=flat-square&logo=python&logoColor=white)](https://python-engineering-lab.netlify.app/experiments/)
-[![Completed Experiments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.completed_experiments&label=Completed&color=3E6B48&style=flat-square&logo=checkmarx&logoColor=white)](https://python-engineering-lab.netlify.app/history/)
-[![Pending Queue](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.pending_experiments&label=Pending%20Queue&color=667047&style=flat-square&logo=buffer&logoColor=white)](https://python-engineering-lab.netlify.app/automation/)
-[![Success Rate](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.success_rate_pct&suffix=%25&label=Run%20Success%20Rate&color=2E7D32&style=flat-square)](https://python-engineering-lab.netlify.app/history/)
-[![Benchmark Suites](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.benchmark_suites&label=Benchmark%20Suites&color=9E5338&style=flat-square&logo=speedtest&logoColor=white)](https://python-engineering-lab.netlify.app/benchmarks/)
-[![Last Sync](https://img.shields.io/github/last-commit/SusmitChoudhury/Python-Engineering-Lab?style=flat-square&color=4A4E48&label=Last%20Updated&logo=git&logoColor=white)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/commits/main)
+[![Total Experiments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.total_experiments&label=EXPERIMENTS&color=38BDF8&labelColor=090D16&style=flat-square&logo=python&logoColor=FFD60A)](https://python-engineering-lab.netlify.app/experiments/)
+[![Completed Experiments](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.completed_experiments&label=COMPLETED&color=FFD60A&labelColor=090D16&style=flat-square&logo=checkmarx&logoColor=38BDF8)](https://python-engineering-lab.netlify.app/history/)
+[![Pending Queue](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.pending_experiments&label=PENDING%20QUEUE&color=FFFFFF&labelColor=090D16&style=flat-square&logo=buffer&logoColor=FF3B30)](https://python-engineering-lab.netlify.app/automation/)
+[![Success Rate](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.success_rate_pct&suffix=%25&label=SUCCESS%20RATE&color=38BDF8&labelColor=090D16&style=flat-square)](https://python-engineering-lab.netlify.app/history/)
+[![Benchmark Suites](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSusmitChoudhury%2FPython-Engineering-Lab%2Fmain%2Fweb%2Fpublic%2Fdata%2Foverview.json&query=%24.metrics.benchmark_suites&label=BENCHMARKS&color=FF3B30&labelColor=090D16&style=flat-square&logo=speedtest&logoColor=FFFFFF)](https://python-engineering-lab.netlify.app/benchmarks/)
+[![Last Sync](https://img.shields.io/github/last-commit/SusmitChoudhury/Python-Engineering-Lab?style=flat-square&color=FFD60A&labelColor=090D16&label=LAST%20SYNC&logo=git&logoColor=FFFFFF)](https://github.com/SusmitChoudhury/Python-Engineering-Lab/commits/main)
 
 **An autonomous Python engineering, verification, benchmarking & technical reporting platform.**  
 Runs **daily (Mon–Sun) at 09:17 IST (`47 3 * * *` UTC)** via GitHub Actions — executing real Python modules, running `pytest`, recording benchmarks, generating reports, opening bot pull requests, sending Gmail summaries, and publishing a static dashboard on **Netlify**.
 
-[Explore Live Dashboard →](https://python-engineering-lab.netlify.app/) · [Browse Experiments →](experiments/) · [Read Daily Reports →](reports/daily/) · [Architecture →](docs/ARCHITECTURE.md)
+[**Explore Live Dashboard →**](https://python-engineering-lab.netlify.app/) · [**Browse Experiments →**](experiments/) · [**Read Daily Reports →**](reports/daily/) · [**Architecture →**](docs/ARCHITECTURE.md)
 
 </div>
 
@@ -64,23 +70,23 @@ Runs **daily (Mon–Sun) at 09:17 IST (`47 3 * * *` UTC)** via GitHub Actions �
 <div align="center">
 
 ### Python Engineering & Verification Engine
-![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-Verified-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Vectorized-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-Data%20Pipelines-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Charts-11557C?style=for-the-badge)
-![Ruff](https://img.shields.io/badge/Ruff-Linter-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
-![MyPy](https://img.shields.io/badge/MyPy-Type%20Checked-2A6DB2?style=for-the-badge)
-![YAML](https://img.shields.io/badge/PyYAML-Task%20Registry-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
+![Python 3.12+](https://img.shields.io/badge/Python%203.12%2B-38BDF8?style=for-the-badge&logo=python&logoColor=090D16)
+![Pytest](https://img.shields.io/badge/Pytest-FFD60A?style=for-the-badge&logo=pytest&logoColor=090D16)
+![NumPy](https://img.shields.io/badge/NumPy-090D16?style=for-the-badge&logo=numpy&logoColor=38BDF8)
+![Pandas](https://img.shields.io/badge/Pandas-FF3B30?style=for-the-badge&logo=pandas&logoColor=FFFFFF)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-FFFFFF?style=for-the-badge&logo=plotly&logoColor=FF3B30)
+![Ruff](https://img.shields.io/badge/Ruff-FFD60A?style=for-the-badge&logo=ruff&logoColor=090D16)
+![MyPy](https://img.shields.io/badge/MyPy-38BDF8?style=for-the-badge&logo=python&logoColor=FFFFFF)
+![PyYAML](https://img.shields.io/badge/PyYAML-FF3B30?style=for-the-badge&logo=yaml&logoColor=FFFFFF)
 
 ### Dashboard, Automation & Hosting
-![Next.js](https://img.shields.io/badge/Next.js%2015-Static%20Export-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Editorial%20UI-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Recharts](https://img.shields.io/badge/Recharts-Interactive%20Charts-22B5BF?style=for-the-badge)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Daily%2009%3A17%20IST-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-Static%20Hosting-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
-![Gmail SMTP](https://img.shields.io/badge/Gmail%20SMTP-Alerts%20%26%20Digests-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
+![Next.js 15](https://img.shields.io/badge/Next.js%2015-090D16?style=for-the-badge&logo=nextdotjs&logoColor=FFFFFF)
+![TypeScript](https://img.shields.io/badge/TypeScript-38BDF8?style=for-the-badge&logo=typescript&logoColor=090D16)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-FFFFFF?style=for-the-badge&logo=tailwindcss&logoColor=0284C7)
+![Recharts](https://img.shields.io/badge/Recharts-FFD60A?style=for-the-badge&logo=chartdotjs&logoColor=090D16)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-FF3B30?style=for-the-badge&logo=githubactions&logoColor=FFFFFF)
+![Netlify](https://img.shields.io/badge/Netlify-38BDF8?style=for-the-badge&logo=netlify&logoColor=090D16)
+![Gmail SMTP](https://img.shields.io/badge/Gmail%20SMTP-FF3B30?style=for-the-badge&logo=gmail&logoColor=FFFFFF)
 
 </div>
 
@@ -167,7 +173,7 @@ Every domain holds **31 self-contained, documented, tested modules** (`experimen
 │   ├── fixtures/            # Deterministic CSV, JSON, and log fixtures
 │   └── history/             # Real execution ledger and hashed notification log
 ├── docs/
-│   ├── assets/              # Animated banner.svg & auto-synced telemetry.svg
+│   ├── assets/              # Gen-Z logo.svg, animated banner.svg & telemetry.svg
 │   └── ARCHITECTURE.md      # Security & data-flow reference
 ├── experiments/             # 12 domains, 372 documented Python modules
 ├── lab/                     # Autonomous engine package & CLI (`python -m lab`)
