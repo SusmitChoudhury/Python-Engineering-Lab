@@ -52,14 +52,14 @@ Runs **daily (Monâ€“Sun) at 09:17 IST (`47 3 * * *` UTC)** via GitHub Actions â€
 | Metric | Measured Value |
 | --- | ---: |
 | Total Registered Experiments | 372 |
-| Registry Completed | 7 |
-| Registry Pending | 365 |
+| Registry Completed | 8 |
+| Registry Pending | 364 |
 | Registry Failed | 0 |
-| Recorded Executions | 7 |
-| Successful Runs | 7 |
+| Recorded Executions | 8 |
+| Successful Runs | 8 |
 | Failed Runs | 0 |
-| Tests Passed (Executed Runs) | 8 |
-| Last Synced (UTC) | `2026-12-23` |
+| Tests Passed (Executed Runs) | 9 |
+| Last Synced (UTC) | `2026-12-24` |
 <!-- LAB_STATUS_END -->
 
 </details>

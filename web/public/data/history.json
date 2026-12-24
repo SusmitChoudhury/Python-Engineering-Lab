@@ -1,18 +1,148 @@
 {
-  "generated_at": "2026-12-23T17:14:37.163802+00:00",
+  "generated_at": "2026-12-24T10:57:08.204222+00:00",
   "summary": {
-    "total_runs": 7,
-    "successful_runs": 7,
+    "total_runs": 8,
+    "successful_runs": 8,
     "failed_runs": 0,
     "skipped_runs": 0,
     "success_rate_pct": 100.0,
-    "average_duration_ms": 8281.83,
-    "total_tests_passed": 8,
+    "average_duration_ms": 7359.48,
+    "total_tests_passed": 9,
     "total_tests_failed": 0,
-    "last_run_at": "2026-12-23T08:00:16.350722+00:00",
+    "last_run_at": "2026-12-24T10:57:04.261042+00:00",
     "last_status": "completed"
   },
   "items": [
+    {
+      "run_id": "2026-12-24-ds-005-6cc988",
+      "dedup_key": "DS-005:2026-12-24",
+      "task_id": "DS-005",
+      "task_title": "Binary Min-Heap & Top-K Selection",
+      "category": "data_structures",
+      "trigger": "scheduled",
+      "status": "completed",
+      "started_at": "2026-12-24T10:57:04.261042+00:00",
+      "finished_at": "2026-12-24T10:57:05.167242+00:00",
+      "duration_ms": 903.03,
+      "attempts": 1,
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tests_total": 1,
+      "experiment_output": {
+        "status": "ok",
+        "task_id": "DS-005",
+        "title": "Binary Min-Heap & Top-K Selection",
+        "parameters": {
+          "input_size": 12,
+          "k": 3
+        },
+        "metrics": {
+          "heap_invariant_valid": true,
+          "sorted_matches_builtin": true,
+          "min_element": 3,
+          "top_3_largest": [
+            91,
+            88,
+            73
+          ]
+        },
+        "observations": [
+          "Bottom-up heapify produced a valid min-heap invariant across all internal nodes.",
+          "Bounded MinHeap retained only k=3 elements while scanning the entire input stream."
+        ],
+        "limitations": [
+          "Arbitrary decrease-key requires an external index map (not included here).",
+          "Unstable ordering among equal priorities unless wrapped in (priority, seq, item)."
+        ]
+      },
+      "benchmark_summary": {
+        "id": "ds-topk-comparison",
+        "title": "Top-K Selection (k=10): Full Sort vs Bounded MinHeap",
+        "category": "data_structures",
+        "executed_at": "2026-12-24T10:57:04.875405+00:00",
+        "chart_web_path": "/charts/ds-topk-comparison.png",
+        "measurements": [
+          {
+            "implementation": "Full sort slice (sorted)",
+            "input_size": 40000,
+            "iterations": 7,
+            "warmup": 1,
+            "min_ms": 4.7242,
+            "median_ms": 4.7869,
+            "mean_ms": 4.8019,
+            "max_ms": 4.8622,
+            "p95_ms": 4.8622,
+            "stdev_ms": 0.055,
+            "peak_memory_kb": 468.88,
+            "throughput_ops_sec": 8330005.3,
+            "notes": "",
+            "result_checksum": "list(len=10)",
+            "speedup_vs_slowest": 1.71,
+            "ratio_to_fastest": 1.06
+          },
+          {
+            "implementation": "Custom MinHeap top-k",
+            "input_size": 40000,
+            "iterations": 7,
+            "warmup": 1,
+            "min_ms": 4.4713,
+            "median_ms": 4.5445,
+            "mean_ms": 4.5464,
+            "max_ms": 4.6229,
+            "p95_ms": 4.6229,
+            "stdev_ms": 0.0447,
+            "peak_memory_kb": 0.54,
+            "throughput_ops_sec": 8798128.0,
+            "notes": "",
+            "result_checksum": "list(len=10)",
+            "speedup_vs_slowest": 1.8,
+            "ratio_to_fastest": 1.0
+          },
+          {
+            "implementation": "Custom MinHeap build+pop",
+            "input_size": 40000,
+            "iterations": 5,
+            "warmup": 1,
+            "min_ms": 8.0523,
+            "median_ms": 8.2226,
+            "mean_ms": 8.2045,
+            "max_ms": 8.4557,
+            "p95_ms": 8.4557,
+            "stdev_ms": 0.1663,
+            "peak_memory_kb": 313.19,
+            "throughput_ops_sec": 4875389.3,
+            "notes": "",
+            "result_checksum": "list(len=10)",
+            "speedup_vs_slowest": 1.0,
+            "ratio_to_fastest": 1.8
+          }
+        ],
+        "observations": [
+          "Bounded MinHeap keeps auxiliary memory proportional to k rather than n.",
+          "CPython's C-implemented sorted() can still outpace pure-Python heap sifts at moderate n."
+        ]
+      },
+      "validation_errors": [],
+      "error_message": null,
+      "stdout_excerpt": "{\n  \"status\": \"ok\",\n  \"task_id\": \"DS-005\",\n  \"title\": \"Binary Min-Heap & Top-K Selection\",\n  \"parameters\": {\n    \"input_size\": 12,\n    \"k\": 3\n  },\n  \"metrics\": {\n    \"heap_invariant_valid\": true,\n    \"sorted_matches_builtin\": true,\n    \"min_element\": 3,\n    \"top_3_largest\": [\n      91,\n      88,\n      73\n    ]\n  },\n  \"observations\": [\n    \"Bottom-up heapify produced a valid min-heap invariant across all internal nodes.\",\n    \"Bounded MinHeap retained only k=3 elements while scanning the entire input stream.\"\n  ],\n  \"limitations\": [\n    \"Arbitrary decrease-key requires an external index map (not included here).\",\n    \"Unstable ordering among equal priorities unless wrapped in (priority, seq, item).\"\n  ]\n}",
+      "stderr_excerpt": "",
+      "report_md_path": "reports/daily/2026-12-24_ds-005.md",
+      "report_json_path": "reports/daily/2026-12-24_ds-005.json",
+      "pr_url": null,
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-24T10:57:04.264196+00:00"
+      }
+    },
     {
       "run_id": "2026-12-23-al-001-aff086",
       "dedup_key": "AL-001:2026-12-23",

@@ -1,6 +1,87 @@
 {
-  "generated_at": "2026-12-23T17:14:37.163802+00:00",
+  "generated_at": "2026-12-24T10:57:08.204222+00:00",
   "items": [
+    {
+      "id": "ds-topk-comparison",
+      "title": "Top-K Selection (k=10): Full Sort vs Bounded MinHeap",
+      "category": "data_structures",
+      "description": "Compares retrieving the top 10 largest values from 40,000 integers using full sorting versus bounded O(n log k) MinHeap streaming.",
+      "measurements": [
+        {
+          "implementation": "Full sort slice (sorted)",
+          "input_size": 40000,
+          "iterations": 7,
+          "warmup": 1,
+          "min_ms": 4.7242,
+          "median_ms": 4.7869,
+          "mean_ms": 4.8019,
+          "max_ms": 4.8622,
+          "p95_ms": 4.8622,
+          "stdev_ms": 0.055,
+          "peak_memory_kb": 468.88,
+          "throughput_ops_sec": 8330005.3,
+          "notes": "",
+          "result_checksum": "list(len=10)",
+          "speedup_vs_slowest": 1.71,
+          "ratio_to_fastest": 1.06
+        },
+        {
+          "implementation": "Custom MinHeap top-k",
+          "input_size": 40000,
+          "iterations": 7,
+          "warmup": 1,
+          "min_ms": 4.4713,
+          "median_ms": 4.5445,
+          "mean_ms": 4.5464,
+          "max_ms": 4.6229,
+          "p95_ms": 4.6229,
+          "stdev_ms": 0.0447,
+          "peak_memory_kb": 0.54,
+          "throughput_ops_sec": 8798128.0,
+          "notes": "",
+          "result_checksum": "list(len=10)",
+          "speedup_vs_slowest": 1.8,
+          "ratio_to_fastest": 1.0
+        },
+        {
+          "implementation": "Custom MinHeap build+pop",
+          "input_size": 40000,
+          "iterations": 5,
+          "warmup": 1,
+          "min_ms": 8.0523,
+          "median_ms": 8.2226,
+          "mean_ms": 8.2045,
+          "max_ms": 8.4557,
+          "p95_ms": 8.4557,
+          "stdev_ms": 0.1663,
+          "peak_memory_kb": 313.19,
+          "throughput_ops_sec": 4875389.3,
+          "notes": "",
+          "result_checksum": "list(len=10)",
+          "speedup_vs_slowest": 1.0,
+          "ratio_to_fastest": 1.8
+        }
+      ],
+      "observations": [
+        "Bounded MinHeap keeps auxiliary memory proportional to k rather than n.",
+        "CPython's C-implemented sorted() can still outpace pure-Python heap sifts at moderate n."
+      ],
+      "executed_at": "2026-12-24T10:57:04.875405+00:00",
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-24T10:57:04.875487+00:00"
+      },
+      "chart_filename": "ds-topk-comparison.png",
+      "chart_web_path": "/charts/ds-topk-comparison.png",
+      "markdown": "# Benchmark Report: Top-K Selection (k=10): Full Sort vs Bounded MinHeap\n\n- **Benchmark ID:** `ds-topk-comparison`\n- **Category:** `data_structures`\n- **Executed At (UTC):** `2026-12-24T10:57:04.875405+00:00`\n- **Environment:** Python `3.12.16` · NumPy `2.5.5` · Pandas `2.3.3` · Linux-7.0.0-1024-azure-x86_64-with-glibc2.43 (4 CPUs)\n\n## Objective\n\nCompares retrieving the top 10 largest values from 40,000 integers using full sorting versus bounded O(n log k) MinHeap streaming.\n\n## Measurements\n\n| Implementation | Input Size | Iterations | Mean (ms) | Median (ms) | P95 (ms) | Std Dev (ms) | Peak Mem (KB) | Speedup vs Slowest |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Full sort slice (sorted) | 40,000 | 7 | 4.8019 | 4.7869 | 4.8622 | 0.0550 | 468.88 | 1.71x |\n| Custom MinHeap top-k | 40,000 | 7 | 4.5464 | 4.5445 | 4.6229 | 0.0447 | 0.54 | 1.80x |\n| Custom MinHeap build+pop | 40,000 | 5 | 8.2045 | 8.2226 | 8.4557 | 0.1663 | 313.19 | 1.00x |\n\n## Technical Observations\n\n- Bounded MinHeap keeps auxiliary memory proportional to k rather than n.\n- CPython's C-implemented sorted() can still outpace pure-Python heap sifts at moderate n.\n\n## Visual Comparison\n\n![Top-K Selection (k=10): Full Sort vs Bounded MinHeap](ds-topk-comparison.png)\n\n## Methodology Notes\n\n- Measured using `time.perf_counter_ns()` after explicit warmup iterations and garbage collection.\n- Peak Python heap allocation captured with `tracemalloc` in an isolated run (excludes C-level buffers outside Python allocator).\n- All numbers represent real executions in the recorded environment above; no synthetic estimates are used.\n"
+    },
     {
       "id": "algo-search-comparison",
       "title": "Searching Algorithms: Linear vs Jump vs Exponential vs Binary",

@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-23T17:14:37.163802+00:00",
+  "generated_at": "2026-12-24T10:57:08.204222+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 7,
-    "pending_experiments": 365,
+    "completed_experiments": 8,
+    "pending_experiments": 364,
     "failed_experiments": 0,
-    "successful_runs": 7,
+    "successful_runs": 8,
     "failed_runs": 0,
-    "total_runs": 7,
+    "total_runs": 8,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 8,
+    "total_tests_passed": 9,
     "total_tests_failed": 0,
-    "benchmark_suites": 6,
-    "reports_generated": 14
+    "benchmark_suites": 7,
+    "reports_generated": 16
   },
   "categories": [
     {
       "id": "data_structures",
       "label": "Data Structures",
       "total": 31,
-      "completed": 1,
-      "pending": 30,
+      "completed": 2,
+      "pending": 29,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-24-ds-005-6cc988",
+      "task_id": "DS-005",
+      "task_title": "Binary Min-Heap & Top-K Selection",
+      "category": "data_structures",
+      "category_label": "Data Structures",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-24T10:57:04.261042+00:00",
+      "duration_ms": 903.03,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-24_ds-005.md"
+    },
     {
       "run_id": "2026-12-23-al-001-aff086",
       "task_id": "AL-001",
@@ -213,6 +227,50 @@
     }
   ],
   "latest_benchmarks": [
+    {
+      "id": "ds-topk-comparison",
+      "title": "Top-K Selection (k=10): Full Sort vs Bounded MinHeap",
+      "category": "data_structures",
+      "executed_at": "2026-12-24T10:57:04.875405+00:00",
+      "chart_web_path": "/charts/ds-topk-comparison.png",
+      "fastest": {
+        "implementation": "Custom MinHeap top-k",
+        "input_size": 40000,
+        "iterations": 7,
+        "warmup": 1,
+        "min_ms": 4.4713,
+        "median_ms": 4.5445,
+        "mean_ms": 4.5464,
+        "max_ms": 4.6229,
+        "p95_ms": 4.6229,
+        "stdev_ms": 0.0447,
+        "peak_memory_kb": 0.54,
+        "throughput_ops_sec": 8798128.0,
+        "notes": "",
+        "result_checksum": "list(len=10)",
+        "speedup_vs_slowest": 1.8,
+        "ratio_to_fastest": 1.0
+      },
+      "slowest": {
+        "implementation": "Custom MinHeap build+pop",
+        "input_size": 40000,
+        "iterations": 5,
+        "warmup": 1,
+        "min_ms": 8.0523,
+        "median_ms": 8.2226,
+        "mean_ms": 8.2045,
+        "max_ms": 8.4557,
+        "p95_ms": 8.4557,
+        "stdev_ms": 0.1663,
+        "peak_memory_kb": 313.19,
+        "throughput_ops_sec": 4875389.3,
+        "notes": "",
+        "result_checksum": "list(len=10)",
+        "speedup_vs_slowest": 1.0,
+        "ratio_to_fastest": 1.8
+      },
+      "measurements_count": 3
+    },
     {
       "id": "algo-search-comparison",
       "title": "Searching Algorithms: Linear vs Jump vs Exponential vs Binary",
@@ -344,50 +402,6 @@
         "ratio_to_fastest": 67.03
       },
       "measurements_count": 3
-    },
-    {
-      "id": "data-groupby-comparison",
-      "title": "Grouped Aggregation: Pure Python vs Pandas vs NumPy",
-      "category": "data_engineering",
-      "executed_at": "2026-12-23T06:49:09.365816+00:00",
-      "chart_web_path": "/charts/data-groupby-comparison.png",
-      "fastest": {
-        "implementation": "NumPy bincount vectorized",
-        "input_size": 5000,
-        "iterations": 5,
-        "warmup": 1,
-        "min_ms": 0.9088,
-        "median_ms": 0.9507,
-        "mean_ms": 0.9598,
-        "max_ms": 1.035,
-        "p95_ms": 1.035,
-        "stdev_ms": 0.0473,
-        "peak_memory_kb": 436.66,
-        "throughput_ops_sec": 5209418.6,
-        "notes": "",
-        "result_checksum": "dict(len=5)",
-        "speedup_vs_slowest": 2.13,
-        "ratio_to_fastest": 1.0
-      },
-      "slowest": {
-        "implementation": "Pure Python dict loop",
-        "input_size": 50000,
-        "iterations": 5,
-        "warmup": 1,
-        "min_ms": 25.756,
-        "median_ms": 29.0185,
-        "mean_ms": 28.0739,
-        "max_ms": 29.2502,
-        "p95_ms": 29.2502,
-        "stdev_ms": 1.5635,
-        "peak_memory_kb": 1.0,
-        "throughput_ops_sec": 1781011.1,
-        "notes": "",
-        "result_checksum": "dict(len=5)",
-        "speedup_vs_slowest": 1.0,
-        "ratio_to_fastest": 5.62
-      },
-      "measurements_count": 9
     }
   ]
 }

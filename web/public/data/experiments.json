@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:14:37.163802+00:00",
+  "generated_at": "2026-12-24T10:57:08.204222+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -464,11 +464,11 @@
       "test_command": "pytest tests/test_data_structures.py -k heap",
       "dependencies": [],
       "priority": 8,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": "ds-topk-comparison",
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-24T10:57:05.167242+00:00",
+      "last_duration_ms": 903.03,
+      "attempts": 1,
       "line_count": 151,
       "problem_statement": "Maintain dynamic priority access with O(1) minimum inspection, O(log n) updates, and O(n) linear-time heap construction using Floyd's sift-down algorithm.",
       "explanation": "Stores a complete binary tree implicitly in a contiguous Python list where children of i live at 2i+1 and 2i+2. Bottom-up heapify starts from n//2 - 1 and sifts down, achieving O(n) total comparisons instead of O(n log n).",
@@ -485,7 +485,31 @@
       ],
       "example_input": "heapify([9, 4, 7, 1, 8, 3, 2]); top_k_largest(values, 3)",
       "example_output": "min=1, top_3=[9, 8, 7]",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-24-ds-005-6cc988",
+        "status": "completed",
+        "started_at": "2026-12-24T10:57:04.261042+00:00",
+        "duration_ms": 903.03,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "heap_invariant_valid": true,
+          "sorted_matches_builtin": true,
+          "min_element": 3,
+          "top_3_largest": [
+            91,
+            88,
+            73
+          ]
+        },
+        "observations": [
+          "Bottom-up heapify produced a valid min-heap invariant across all internal nodes.",
+          "Bounded MinHeap retained only k=3 elements while scanning the entire input stream."
+        ],
+        "report_md_path": "reports/daily/2026-12-24_ds-005.md"
+      }
     },
     {
       "id": "AL-006",
