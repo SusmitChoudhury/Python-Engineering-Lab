@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:57:08.204222+00:00",
+  "generated_at": "2026-12-25T11:08:10.848666+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -263,15 +263,15 @@
         ]
       },
       "priority": 9,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-25T11:08:07.669652+00:00",
+      "last_duration_ms": 383.62,
+      "attempts": 1,
       "max_retries": 2,
       "timeout_seconds": 60,
       "last_error": null,
-      "last_report_path": null
+      "last_report_path": "reports/daily/2026-12-25_al-006.md"
     },
     {
       "id": "PI-001",
