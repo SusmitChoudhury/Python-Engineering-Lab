@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:08:10.848666+00:00",
+  "generated_at": "2026-12-25T14:13:02.691642+00:00",
   "project_name": "Python Engineering Lab",
   "version": "1.0.0",
   "schedule": {
@@ -58,7 +58,7 @@
   },
   "github": {
     "configured_in_export_env": false,
-    "repository_set": true,
+    "repository_set": false,
     "bot_name": "python-engineering-lab-bot"
   }
 }

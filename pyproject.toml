@@ -9,6 +9,7 @@ description = "Autonomous Python engineering, benchmarking, testing, and technic
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
+authors = [{ name = "Susmit Choudhury" }]
 dependencies = [
     "matplotlib>=3.9,<4.0",
     "numpy>=2.0,<3.0",
@@ -17,6 +18,11 @@ dependencies = [
     "PyYAML>=6.0,<7.0",
     "requests>=2.32,<3.0",
 ]
+
+[project.urls]
+Homepage = "https://python-engineering-lab.netlify.app/"
+Repository = "https://github.com/SusmitChoudhury/Python-Engineering-Lab"
+Issues = "https://github.com/SusmitChoudhury/Python-Engineering-Lab/issues"
 
 [project.optional-dependencies]
 dev = [
