@@ -1,8 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T10:57:05.168343+00:00",
-  "total_executions": 8,
+  "updated_at": "2026-12-25T11:08:07.670981+00:00",
+  "total_executions": 9,
   "executions": [
+    {
+      "run_id": "2026-12-25-al-006-409aef",
+      "dedup_key": "AL-006:2026-12-25",
+      "task_id": "AL-006",
+      "task_title": "Weighted Graph Algorithms",
+      "category": "algorithms",
+      "trigger": "scheduled",
+      "status": "completed",
+      "started_at": "2026-12-25T11:08:07.282955+00:00",
+      "finished_at": "2026-12-25T11:08:07.669652+00:00",
+      "duration_ms": 383.62,
+      "attempts": 1,
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tests_total": 1,
+      "experiment_output": {
+        "status": "ok",
+        "task_id": "AL-006",
+        "title": "Weighted Graph Algorithms",
+        "parameters": {
+          "nodes": 6,
+          "directed_edges": 9
+        },
+        "metrics": {
+          "shortest_path_A_to_F": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "shortest_cost_A_to_F": 7.0,
+          "dijkstra_matches_bellman_ford": true,
+          "mst_total_cost": 7.0,
+          "mst_edge_count": 5
+        },
+        "observations": [
+          "Dijkstra and Bellman-Ford converged to identical distances across all 6 nodes.",
+          "Kruskal MST connected all 6 vertices with 5 edges (cost 7.0)."
+        ],
+        "limitations": [
+          "Dijkstra yields wrong distances if negative edge weights are present.",
+          "Bellman-Ford is noticeably slower on dense large graphs."
+        ]
+      },
+      "benchmark_summary": null,
+      "validation_errors": [],
+      "error_message": null,
+      "stdout_excerpt": "{\n  \"status\": \"ok\",\n  \"task_id\": \"AL-006\",\n  \"title\": \"Weighted Graph Algorithms\",\n  \"parameters\": {\n    \"nodes\": 6,\n    \"directed_edges\": 9\n  },\n  \"metrics\": {\n    \"shortest_path_A_to_F\": [\n      \"A\",\n      \"B\",\n      \"C\",\n      \"D\",\n      \"E\",\n      \"F\"\n    ],\n    \"shortest_cost_A_to_F\": 7.0,\n    \"dijkstra_matches_bellman_ford\": true,\n    \"mst_total_cost\": 7.0,\n    \"mst_edge_count\": 5\n  },\n  \"observations\": [\n    \"Dijkstra and Bellman-Ford converged to identical distances across all 6 nodes.\",\n    \"Kruskal MST connected all 6 vertices with 5 edges (cost 7.0).\"\n  ],\n  \"limitations\": [\n    \"Dijkstra yields wrong distances if negative edge weights are present.\",\n    \"Bellman-Ford is noticeably slower on dense large graphs.\"\n  ]\n}",
+      "stderr_excerpt": "",
+      "report_md_path": "reports/daily/2026-12-25_al-006.md",
+      "report_json_path": "reports/daily/2026-12-25_al-006.json",
+      "pr_url": null,
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-25T11:08:07.286007+00:00"
+      }
+    },
     {
       "run_id": "2026-12-24-ds-005-6cc988",
       "dedup_key": "DS-005:2026-12-24",

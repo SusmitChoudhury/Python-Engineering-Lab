@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-24T10:57:08.204222+00:00",
+  "generated_at": "2026-12-25T11:08:10.848666+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 8,
-    "pending_experiments": 364,
+    "completed_experiments": 9,
+    "pending_experiments": 363,
     "failed_experiments": 0,
-    "successful_runs": 8,
+    "successful_runs": 9,
     "failed_runs": 0,
-    "total_runs": 8,
+    "total_runs": 9,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 9,
+    "total_tests_passed": 10,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 16
+    "reports_generated": 17
   },
   "categories": [
     {
@@ -27,8 +27,8 @@
       "id": "algorithms",
       "label": "Algorithms",
       "total": 31,
-      "completed": 2,
-      "pending": 29,
+      "completed": 3,
+      "pending": 28,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-25-al-006-409aef",
+      "task_id": "AL-006",
+      "task_title": "Weighted Graph Algorithms",
+      "category": "algorithms",
+      "category_label": "Algorithms",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-25T11:08:07.282955+00:00",
+      "duration_ms": 383.62,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-25_al-006.md"
+    },
     {
       "run_id": "2026-12-24-ds-005-6cc988",
       "task_id": "DS-005",
