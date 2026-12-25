@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:13:02.691642+00:00",
+  "generated_at": "2026-12-25T18:56:03.008710+00:00",
   "daily": [
     {
       "schema_version": 1,
@@ -1591,18 +1591,28 @@
       "schema_version": 1,
       "report_type": "weekly",
       "week_key": "2026-W52",
-      "generated_at": "2026-12-23T06:47:24.307856+00:00",
-      "window_runs": 6,
-      "completed_runs": 6,
+      "generated_at": "2026-12-25T18:55:59.664655+00:00",
+      "window_runs": 9,
+      "completed_runs": 9,
       "failed_runs": 0,
-      "tests_passed": 7,
+      "tests_passed": 10,
       "tests_failed": 0,
-      "total_duration_seconds": 56.38,
-      "registry_completed": 6,
-      "registry_pending": 31,
+      "total_duration_seconds": 59.26,
+      "registry_completed": 9,
+      "registry_pending": 363,
       "registry_failed": 0,
-      "registry_total": 37,
+      "registry_total": 372,
       "benchmarks": [
+        {
+          "id": "ds-topk-comparison",
+          "title": "Top-K Selection (k=10): Full Sort vs Bounded MinHeap",
+          "measurements_count": 3
+        },
+        {
+          "id": "algo-search-comparison",
+          "title": "Searching Algorithms: Linear vs Jump vs Exponential vs Binary",
+          "measurements_count": 12
+        },
         {
           "id": "ml-classifier-latency",
           "title": "Classifier Fit + Predict Latency (Pure NumPy Models)",
@@ -1630,8 +1640,8 @@
         }
       ],
       "markdown_file": "2026-W52.md",
-      "content_hash": "f2af64e120c0921a",
-      "markdown": "# Weekly Engineering Summary — 2026-W52\n\n- **Period Ending (UTC):** `2026-12-23T06:47:24.307856+00:00`\n- **Recorded Runs in Window:** 6 (6 completed, 0 failed)\n- **Tests Executed:** 7 passed, 0 failed\n- **Cumulative Execution Duration:** 56.38 s\n- **Library Registry Progress:** 6 / 37 completed (31 pending, 0 failed)\n\n## Completed Experiments\n\n| Date | Task ID | Title | Category | Tests | Duration (ms) |\n| --- | --- | --- | --- | ---: | ---: |\n| 2026-12-23 | `ML-005` | Model Performance Comparison Harness | Machine Learning Engineering | 1/1 | 9026.0 |\n| 2026-12-23 | `DE-001` | Pandas Data Cleaning Pipeline | Data Engineering | 1/1 | 12302.0 |\n| 2026-12-23 | `AU-004` | Structured Log Analyzer | Automation | 1/1 | 5719.1 |\n| 2026-12-23 | `PI-005` | Memory Management & __slots__ | Python Internals | 1/1 | 9507.2 |\n| 2026-12-23 | `AL-002` | Sorting Algorithms Suite | Algorithms | 1/1 | 11931.5 |\n| 2026-12-23 | `DS-002` | Circular Ring-Buffer Queue | Data Structures | 2/2 | 7890.4 |\n\n## Benchmark Observations\n\n- **`ml-classifier-latency`** — Classifier Fit + Predict Latency (Pure NumPy Models) (3 measured data points).\n- **`data-groupby-comparison`** — Grouped Aggregation: Pure Python vs Pandas vs NumPy (9 measured data points).\n- **`internals-slots-memory`** — Object Layout: __dict__ vs __slots__ Allocation & Memory (6 measured data points).\n- **`algo-sorting-comparison`** — Sorting Algorithms: Pure Python Sorts vs CPython Timsort (15 measured data points).\n- **`ds-queue-comparison`** — FIFO Queue Implementations: list vs Ring Buffer vs deque (9 measured data points).\n\n## Failed Tasks\n\nNo failed tasks in this window.\n\n## Outstanding High-Priority Queue\n\n- `[P7]` `AL-001` — Searching Algorithms Comparison (Algorithms)\n- `[P8]` `DS-005` — Binary Min-Heap & Top-K Selection (Data Structures)\n- `[P9]` `PI-001` — Parameterized Engineering Decorators (Python Internals)\n- `[P10]` `AU-005` — Resilient REST API Client (Automation)\n- `[P11]` `DE-003` — Deterministic ETL Pipeline (Data Engineering)\n- `[P12]` `ML-004` — Model Evaluation & Cross-Validation (Machine Learning Engineering)\n- `[P13]` `DS-001` — Bounded & Min-Tracking Stack (Data Structures)\n- `[P14]` `AL-006` — Weighted Graph Algorithms (Algorithms)\n"
+      "content_hash": "879e1cafd45f0a9f",
+      "markdown": "# Weekly Engineering Summary — 2026-W52\n\n- **Period Ending (UTC):** `2026-12-25T18:55:59.664655+00:00`\n- **Recorded Runs in Window:** 9 (9 completed, 0 failed)\n- **Tests Executed:** 10 passed, 0 failed\n- **Cumulative Execution Duration:** 59.26 s\n- **Library Registry Progress:** 9 / 372 completed (363 pending, 0 failed)\n\n## Completed Experiments\n\n| Date | Task ID | Title | Category | Tests | Duration (ms) |\n| --- | --- | --- | --- | ---: | ---: |\n| 2026-12-25 | `AL-006` | Weighted Graph Algorithms | Algorithms | 1/1 | 383.6 |\n| 2026-12-24 | `DS-005` | Binary Min-Heap & Top-K Selection | Data Structures | 1/1 | 903.0 |\n| 2026-12-23 | `AL-001` | Searching Algorithms Comparison | Algorithms | 1/1 | 1596.7 |\n| 2026-12-23 | `ML-005` | Model Performance Comparison Harness | Machine Learning Engineering | 1/1 | 9026.0 |\n| 2026-12-23 | `DE-001` | Pandas Data Cleaning Pipeline | Data Engineering | 1/1 | 12302.0 |\n| 2026-12-23 | `AU-004` | Structured Log Analyzer | Automation | 1/1 | 5719.1 |\n| 2026-12-23 | `PI-005` | Memory Management & __slots__ | Python Internals | 1/1 | 9507.2 |\n| 2026-12-23 | `AL-002` | Sorting Algorithms Suite | Algorithms | 1/1 | 11931.5 |\n| 2026-12-23 | `DS-002` | Circular Ring-Buffer Queue | Data Structures | 2/2 | 7890.4 |\n\n## Benchmark Observations\n\n- **`ds-topk-comparison`** — Top-K Selection (k=10): Full Sort vs Bounded MinHeap (3 measured data points).\n- **`algo-search-comparison`** — Searching Algorithms: Linear vs Jump vs Exponential vs Binary (12 measured data points).\n- **`ml-classifier-latency`** — Classifier Fit + Predict Latency (Pure NumPy Models) (3 measured data points).\n- **`data-groupby-comparison`** — Grouped Aggregation: Pure Python vs Pandas vs NumPy (9 measured data points).\n- **`internals-slots-memory`** — Object Layout: __dict__ vs __slots__ Allocation & Memory (6 measured data points).\n- **`algo-sorting-comparison`** — Sorting Algorithms: Pure Python Sorts vs CPython Timsort (15 measured data points).\n- **`ds-queue-comparison`** — FIFO Queue Implementations: list vs Ring Buffer vs deque (9 measured data points).\n\n## Failed Tasks\n\nNo failed tasks in this window.\n\n## Outstanding High-Priority Queue\n\n- `[P10]` `PI-001` — Parameterized Engineering Decorators (Python Internals)\n- `[P11]` `AU-005` — Resilient REST API Client (Automation)\n- `[P12]` `DE-003` — Deterministic ETL Pipeline (Data Engineering)\n- `[P13]` `ML-004` — Model Evaluation & Cross-Validation (Machine Learning Engineering)\n- `[P14]` `SN-001` — HTTP/1.1 Request Parser (Systems & Networking)\n- `[P15]` `SC-001` — Constant-Time Comparison (Security & Cryptography)\n- `[P16]` `NS-001` — Bisection Root Finding (Numerical & Scientific Computing)\n- `[P17]` `SA-001` — Strategy Dispatch Registry (Software Architecture & Patterns)\n"
     }
   ],
   "benchmarks": [

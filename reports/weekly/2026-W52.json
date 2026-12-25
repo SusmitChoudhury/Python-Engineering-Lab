@@ -2,18 +2,28 @@
   "schema_version": 1,
   "report_type": "weekly",
   "week_key": "2026-W52",
-  "generated_at": "2026-12-23T06:47:24.307856+00:00",
-  "window_runs": 6,
-  "completed_runs": 6,
+  "generated_at": "2026-12-25T18:55:59.664655+00:00",
+  "window_runs": 9,
+  "completed_runs": 9,
   "failed_runs": 0,
-  "tests_passed": 7,
+  "tests_passed": 10,
   "tests_failed": 0,
-  "total_duration_seconds": 56.38,
-  "registry_completed": 6,
-  "registry_pending": 31,
+  "total_duration_seconds": 59.26,
+  "registry_completed": 9,
+  "registry_pending": 363,
   "registry_failed": 0,
-  "registry_total": 37,
+  "registry_total": 372,
   "benchmarks": [
+    {
+      "id": "ds-topk-comparison",
+      "title": "Top-K Selection (k=10): Full Sort vs Bounded MinHeap",
+      "measurements_count": 3
+    },
+    {
+      "id": "algo-search-comparison",
+      "title": "Searching Algorithms: Linear vs Jump vs Exponential vs Binary",
+      "measurements_count": 12
+    },
     {
       "id": "ml-classifier-latency",
       "title": "Classifier Fit + Predict Latency (Pure NumPy Models)",
@@ -41,5 +51,5 @@
     }
   ],
   "markdown_file": "2026-W52.md",
-  "content_hash": "f2af64e120c0921a"
+  "content_hash": "879e1cafd45f0a9f"
 }
