@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-25T14:13:02.691642+00:00",
+  "generated_at": "2026-12-26T10:39:26.667415+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 9,
-    "pending_experiments": 363,
+    "completed_experiments": 10,
+    "pending_experiments": 362,
     "failed_experiments": 0,
-    "successful_runs": 9,
+    "successful_runs": 10,
     "failed_runs": 0,
-    "total_runs": 9,
+    "total_runs": 10,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 10,
+    "total_tests_passed": 11,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 17
+    "reports_generated": 18
   },
   "categories": [
     {
@@ -35,8 +35,8 @@
       "id": "python_internals",
       "label": "Python Internals",
       "total": 31,
-      "completed": 1,
-      "pending": 30,
+      "completed": 2,
+      "pending": 29,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-26-pi-001-fac9c5",
+      "task_id": "PI-001",
+      "task_title": "Parameterized Engineering Decorators",
+      "category": "python_internals",
+      "category_label": "Python Internals",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-26T10:39:23.130773+00:00",
+      "duration_ms": 892.86,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-26_pi-001.md"
+    },
     {
       "run_id": "2026-12-25-al-006-409aef",
       "task_id": "AL-006",

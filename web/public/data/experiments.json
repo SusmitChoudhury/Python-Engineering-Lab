@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:13:02.691642+00:00",
+  "generated_at": "2026-12-26T10:39:26.667415+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -586,11 +586,11 @@
       "test_command": "pytest tests/test_python_internals.py -k decorator",
       "dependencies": [],
       "priority": 10,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-26T10:39:24.026600+00:00",
+      "last_duration_ms": 892.86,
+      "attempts": 1,
       "line_count": 165,
       "problem_statement": "Encapsulate cross-cutting reliability concerns—retry with backoff, bounded TTL memoization, and latency instrumentation—without cluttering core business logic.",
       "explanation": "Decorators wrap callables while preserving metadata via functools.wraps. The bounded TTL cache combines OrderedDict LRU eviction with monotonic expiry timestamps so stale entries are purged deterministically without wall-clock jumps.",
@@ -607,7 +607,30 @@
       ],
       "example_input": "flaky_fn failing twice then returning 'ok'; ttl_cache(maxsize=2, ttl=5.0)",
       "example_output": "attempts=3, result='ok', cache_hits=2",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-26-pi-001-fac9c5",
+        "status": "completed",
+        "started_at": "2026-12-26T10:39:23.130773+00:00",
+        "duration_ms": 892.86,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "retry_result": "recovered",
+          "retry_attempts": 3,
+          "cache_hits": 2,
+          "cache_misses": 3,
+          "cache_evictions": 1,
+          "metadata_preserved": true,
+          "recorded_timing_ms": 0.0065
+        },
+        "observations": [
+          "retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.",
+          "Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions."
+        ],
+        "report_md_path": "reports/daily/2026-12-26_pi-001.md"
+      }
     },
     {
       "id": "AU-005",
