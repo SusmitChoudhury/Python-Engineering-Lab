@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Parameterized Engineering Decorators",
+  "task_id": "PI-001",
+  "category": "python_internals",
+  "category_label": "Python Internals",
+  "execution_date": "2026-12-26T10:39:23.130773+00:00",
+  "run_id": "2026-12-26-pi-001-fac9c5",
+  "status": "completed",
+  "duration_ms": 892.86,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "max_attempts": 3,
+    "cache_maxsize": 2,
+    "calls": 5
+  },
+  "metrics": {
+    "retry_result": "recovered",
+    "retry_attempts": 3,
+    "cache_hits": 2,
+    "cache_misses": 3,
+    "cache_evictions": 1,
+    "metadata_preserved": true,
+    "recorded_timing_ms": 0.0065
+  },
+  "observations": [
+    "retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.",
+    "Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions."
+  ],
+  "limitations": [
+    "TTL cache keys must be hashable (tuples/primitives).",
+    "Stacking multiple decorators adds small per-call Python frame overhead."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-26T10:39:23.133720+00:00"
+  },
+  "error_message": null,
+  "content_hash": "7d30615a7490ca9e",
+  "markdown_file": "2026-12-26_pi-001.md"
+}

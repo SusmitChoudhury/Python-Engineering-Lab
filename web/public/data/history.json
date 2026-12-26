@@ -1,18 +1,82 @@
 {
-  "generated_at": "2026-12-25T14:13:02.691642+00:00",
+  "generated_at": "2026-12-26T10:39:26.667415+00:00",
   "summary": {
-    "total_runs": 9,
-    "successful_runs": 9,
+    "total_runs": 10,
+    "successful_runs": 10,
     "failed_runs": 0,
     "skipped_runs": 0,
     "success_rate_pct": 100.0,
-    "average_duration_ms": 6584.38,
-    "total_tests_passed": 10,
+    "average_duration_ms": 6015.23,
+    "total_tests_passed": 11,
     "total_tests_failed": 0,
-    "last_run_at": "2026-12-25T11:08:07.282955+00:00",
+    "last_run_at": "2026-12-26T10:39:23.130773+00:00",
     "last_status": "completed"
   },
   "items": [
+    {
+      "run_id": "2026-12-26-pi-001-fac9c5",
+      "dedup_key": "PI-001:2026-12-26",
+      "task_id": "PI-001",
+      "task_title": "Parameterized Engineering Decorators",
+      "category": "python_internals",
+      "trigger": "scheduled",
+      "status": "completed",
+      "started_at": "2026-12-26T10:39:23.130773+00:00",
+      "finished_at": "2026-12-26T10:39:24.026600+00:00",
+      "duration_ms": 892.86,
+      "attempts": 1,
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tests_total": 1,
+      "experiment_output": {
+        "status": "ok",
+        "task_id": "PI-001",
+        "title": "Parameterized Engineering Decorators",
+        "parameters": {
+          "max_attempts": 3,
+          "cache_maxsize": 2,
+          "calls": 5
+        },
+        "metrics": {
+          "retry_result": "recovered",
+          "retry_attempts": 3,
+          "cache_hits": 2,
+          "cache_misses": 3,
+          "cache_evictions": 1,
+          "metadata_preserved": true,
+          "recorded_timing_ms": 0.0065
+        },
+        "observations": [
+          "retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.",
+          "Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions."
+        ],
+        "limitations": [
+          "TTL cache keys must be hashable (tuples/primitives).",
+          "Stacking multiple decorators adds small per-call Python frame overhead."
+        ]
+      },
+      "benchmark_summary": null,
+      "validation_errors": [],
+      "error_message": null,
+      "stdout_excerpt": "{\n  \"status\": \"ok\",\n  \"task_id\": \"PI-001\",\n  \"title\": \"Parameterized Engineering Decorators\",\n  \"parameters\": {\n    \"max_attempts\": 3,\n    \"cache_maxsize\": 2,\n    \"calls\": 5\n  },\n  \"metrics\": {\n    \"retry_result\": \"recovered\",\n    \"retry_attempts\": 3,\n    \"cache_hits\": 2,\n    \"cache_misses\": 3,\n    \"cache_evictions\": 1,\n    \"metadata_preserved\": true,\n    \"recorded_timing_ms\": 0.0065\n  },\n  \"observations\": [\n    \"retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.\",\n    \"Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions.\"\n  ],\n  \"limitations\": [\n    \"TTL cache keys must be hashable (tuples/primitives).\",\n    \"Stacking multiple decorators adds small per-call Python frame overhead.\"\n  ]\n}",
+      "stderr_excerpt": "",
+      "report_md_path": "reports/daily/2026-12-26_pi-001.md",
+      "report_json_path": "reports/daily/2026-12-26_pi-001.json",
+      "pr_url": null,
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-26T10:39:23.133720+00:00"
+      }
+    },
     {
       "run_id": "2026-12-25-al-006-409aef",
       "dedup_key": "AL-006:2026-12-25",

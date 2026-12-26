@@ -1,6 +1,63 @@
 {
-  "generated_at": "2026-12-25T14:13:02.691642+00:00",
+  "generated_at": "2026-12-26T10:39:26.667415+00:00",
   "daily": [
+    {
+      "schema_version": 1,
+      "report_type": "daily",
+      "title": "Parameterized Engineering Decorators",
+      "task_id": "PI-001",
+      "category": "python_internals",
+      "category_label": "Python Internals",
+      "execution_date": "2026-12-26T10:39:23.130773+00:00",
+      "run_id": "2026-12-26-pi-001-fac9c5",
+      "status": "completed",
+      "duration_ms": 892.86,
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "parameters": {
+        "max_attempts": 3,
+        "cache_maxsize": 2,
+        "calls": 5
+      },
+      "metrics": {
+        "retry_result": "recovered",
+        "retry_attempts": 3,
+        "cache_hits": 2,
+        "cache_misses": 3,
+        "cache_evictions": 1,
+        "metadata_preserved": true,
+        "recorded_timing_ms": 0.0065
+      },
+      "observations": [
+        "retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.",
+        "Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions."
+      ],
+      "limitations": [
+        "TTL cache keys must be hashable (tuples/primitives).",
+        "Stacking multiple decorators adds small per-call Python frame overhead."
+      ],
+      "benchmark_id": null,
+      "benchmark_measurements": [],
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-26T10:39:23.133720+00:00"
+      },
+      "error_message": null,
+      "content_hash": "7d30615a7490ca9e",
+      "markdown_file": "2026-12-26_pi-001.md",
+      "markdown": "# Daily Engineering Report: Parameterized Engineering Decorators\n\n- **Task ID:** `PI-001`\n- **Category:** Python Internals\n- **Execution Date (UTC):** `2026-12-26T10:39:23.130773+00:00`\n- **Run ID:** `2026-12-26-pi-001-fac9c5`\n- **Trigger:** `scheduled`\n- **Status:** **COMPLETED**\n- **Attempts:** 1\n- **Total Duration:** 892.86 ms\n- **Environment:** Python `3.12.16` on `Linux-7.0.0-1021-aws-x86_64-with-glibc2.43`\n\n## Objective\n\nRetry with backoff, TTL/LRU bounded cache, and nanosecond timing decorators.\n\n## Methodology\n\n1. Validated task registry entry and safe path bounds for `experiments/python_internals/decorators.py`.\n2. Executed module script in an isolated subprocess (`shell=False`, timeout `60s`).\n3. Verified expected JSON schema keys against actual stdout payload.\n4. Executed verification test suite via `pytest tests/test_python_internals.py -k decorator`.\n\n## Input Parameters\n\n```json\n{\n  \"max_attempts\": 3,\n  \"cache_maxsize\": 2,\n  \"calls\": 5\n}\n```\n\n## Actual Results\n\n| Metric | Measured Value |\n| --- | --- |\n| retry_result | `recovered` |\n| retry_attempts | `3` |\n| cache_hits | `2` |\n| cache_misses | `3` |\n| cache_evictions | `1` |\n| metadata_preserved | `True` |\n| recorded_timing_ms | `0.0065` |\n\n## Test Results\n\n- **Command:** `pytest tests/test_python_internals.py -k decorator`\n- **Passed:** 1\n- **Failed:** 0\n- **Skipped:** 0\n- **Total Recorded:** 1\n\n## Benchmark Results\n\nNo comparative benchmark suite attached to this task.\n\n## Execution Time\n\n- **End-to-End Duration:** `892.86 ms` (0.89 s)\n\n## Technical Observations\n\n- retry() recovered on attempt 3 while functools.wraps preserved the wrapped function name.\n- Bounded LRU cache recorded 2 hits, 3 misses, and 1 evictions.\n\n## Limitations\n\n- TTL cache keys must be hashable (tuples/primitives).\n- Stacking multiple decorators adds small per-call Python frame overhead.\n\n## Conclusion\n\nTask `PI-001` (Parameterized Engineering Decorators) passed execution validation and all automated unit tests. Artifacts are ready for review via pull request.\n"
+    },
     {
       "schema_version": 1,
       "report_type": "daily",
