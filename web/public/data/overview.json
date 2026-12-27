@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-26T10:39:26.667415+00:00",
+  "generated_at": "2026-12-27T10:44:38.175190+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 10,
-    "pending_experiments": 362,
+    "completed_experiments": 11,
+    "pending_experiments": 361,
     "failed_experiments": 0,
-    "successful_runs": 10,
+    "successful_runs": 11,
     "failed_runs": 0,
-    "total_runs": 10,
+    "total_runs": 11,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 11,
+    "total_tests_passed": 12,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 18
+    "reports_generated": 19
   },
   "categories": [
     {
@@ -43,8 +43,8 @@
       "id": "automation",
       "label": "Automation",
       "total": 31,
-      "completed": 1,
-      "pending": 30,
+      "completed": 2,
+      "pending": 29,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-27-au-005-1992ac",
+      "task_id": "AU-005",
+      "task_title": "Resilient REST API Client",
+      "category": "automation",
+      "category_label": "Automation",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-27T10:44:34.285105+00:00",
+      "duration_ms": 1397.59,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-27_au-005.md"
+    },
     {
       "run_id": "2026-12-26-pi-001-fac9c5",
       "task_id": "PI-001",
@@ -238,20 +252,6 @@
       "tests_passed": 1,
       "tests_total": 1,
       "report_md_path": "reports/daily/2026-12-23_al-002.md"
-    },
-    {
-      "run_id": "2026-12-23-ds-002-ae1c43",
-      "task_id": "DS-002",
-      "task_title": "Circular Ring-Buffer Queue",
-      "category": "data_structures",
-      "category_label": "Data Structures",
-      "status": "completed",
-      "trigger": "seed",
-      "started_at": "2026-12-23T06:45:55.769055+00:00",
-      "duration_ms": 7890.45,
-      "tests_passed": 2,
-      "tests_total": 2,
-      "report_md_path": "reports/daily/2026-12-23_ds-002.md"
     }
   ],
   "latest_benchmarks": [
