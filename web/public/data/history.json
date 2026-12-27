@@ -1,18 +1,77 @@
 {
-  "generated_at": "2026-12-26T10:39:26.667415+00:00",
+  "generated_at": "2026-12-27T10:44:38.175190+00:00",
   "summary": {
-    "total_runs": 10,
-    "successful_runs": 10,
+    "total_runs": 11,
+    "successful_runs": 11,
     "failed_runs": 0,
     "skipped_runs": 0,
     "success_rate_pct": 100.0,
-    "average_duration_ms": 6015.23,
-    "total_tests_passed": 11,
+    "average_duration_ms": 5595.45,
+    "total_tests_passed": 12,
     "total_tests_failed": 0,
-    "last_run_at": "2026-12-26T10:39:23.130773+00:00",
+    "last_run_at": "2026-12-27T10:44:34.285105+00:00",
     "last_status": "completed"
   },
   "items": [
+    {
+      "run_id": "2026-12-27-au-005-1992ac",
+      "dedup_key": "AU-005:2026-12-27",
+      "task_id": "AU-005",
+      "task_title": "Resilient REST API Client",
+      "category": "automation",
+      "trigger": "scheduled",
+      "status": "completed",
+      "started_at": "2026-12-27T10:44:34.285105+00:00",
+      "finished_at": "2026-12-27T10:44:35.685815+00:00",
+      "duration_ms": 1397.59,
+      "attempts": 1,
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tests_total": 1,
+      "experiment_output": {
+        "status": "ok",
+        "task_id": "AU-005",
+        "title": "Resilient REST API Client",
+        "parameters": {
+          "pages": 2,
+          "injected_503_on_first_call": true
+        },
+        "metrics": {
+          "items_fetched": 4,
+          "retries_performed": 1,
+          "total_http_calls": 3
+        },
+        "observations": [
+          "Client recovered automatically from an injected HTTP 503 with exponential backoff.",
+          "Retrieved 4 items across 2 pages in 3 total HTTP requests."
+        ],
+        "limitations": [
+          "Local demo exercises loopback HTTP rather than live public endpoints.",
+          "Production rate-limiters should respect Retry-After headers when present."
+        ]
+      },
+      "benchmark_summary": null,
+      "validation_errors": [],
+      "error_message": null,
+      "stdout_excerpt": "{\n  \"status\": \"ok\",\n  \"task_id\": \"AU-005\",\n  \"title\": \"Resilient REST API Client\",\n  \"parameters\": {\n    \"pages\": 2,\n    \"injected_503_on_first_call\": true\n  },\n  \"metrics\": {\n    \"items_fetched\": 4,\n    \"retries_performed\": 1,\n    \"total_http_calls\": 3\n  },\n  \"observations\": [\n    \"Client recovered automatically from an injected HTTP 503 with exponential backoff.\",\n    \"Retrieved 4 items across 2 pages in 3 total HTTP requests.\"\n  ],\n  \"limitations\": [\n    \"Local demo exercises loopback HTTP rather than live public endpoints.\",\n    \"Production rate-limiters should respect Retry-After headers when present.\"\n  ]\n}",
+      "stderr_excerpt": "",
+      "report_md_path": "reports/daily/2026-12-27_au-005.md",
+      "report_json_path": "reports/daily/2026-12-27_au-005.json",
+      "pr_url": null,
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-27T10:44:34.288203+00:00"
+      }
+    },
     {
       "run_id": "2026-12-26-pi-001-fac9c5",
       "dedup_key": "PI-001:2026-12-26",

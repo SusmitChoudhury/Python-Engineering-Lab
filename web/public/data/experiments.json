@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:39:26.667415+00:00",
+  "generated_at": "2026-12-27T10:44:38.175190+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -646,11 +646,11 @@
         "requests"
       ],
       "priority": 11,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-27T10:44:35.685815+00:00",
+      "last_duration_ms": 1397.59,
+      "attempts": 1,
       "line_count": 162,
       "problem_statement": "Consume paginated REST endpoints reliably under transient 429/503 responses without external network fragility during automated CI runs.",
       "explanation": "ResilientAPIClient wraps requests.Session with explicit timeouts, bounded exponential backoff on retryable status codes (429, 502, 503, 504), and cursor/page iteration. The self-test spins up an ephemeral localhost HTTP server that deliberately returns a transient 503 before serving paginated JSON.",
@@ -667,7 +667,26 @@
       ],
       "example_input": "GET /items across 2 pages with transient HTTP 503 on first request",
       "example_output": "retries_used=1, items_fetched=4, status='ok'",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-27-au-005-1992ac",
+        "status": "completed",
+        "started_at": "2026-12-27T10:44:34.285105+00:00",
+        "duration_ms": 1397.59,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "items_fetched": 4,
+          "retries_performed": 1,
+          "total_http_calls": 3
+        },
+        "observations": [
+          "Client recovered automatically from an injected HTTP 503 with exponential backoff.",
+          "Retrieved 4 items across 2 pages in 3 total HTTP requests."
+        ],
+        "report_md_path": "reports/daily/2026-12-27_au-005.md"
+      }
     },
     {
       "id": "DE-003",
