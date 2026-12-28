@@ -1,8 +1,72 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T10:44:35.686963+00:00",
-  "total_executions": 11,
+  "updated_at": "2026-12-28T12:30:48.199325+00:00",
+  "total_executions": 12,
   "executions": [
+    {
+      "run_id": "2026-12-28-de-003-5a8962",
+      "dedup_key": "DE-003:2026-12-28",
+      "task_id": "DE-003",
+      "task_title": "Deterministic ETL Pipeline",
+      "category": "data_engineering",
+      "trigger": "scheduled",
+      "status": "completed",
+      "started_at": "2026-12-28T12:30:47.225353+00:00",
+      "finished_at": "2026-12-28T12:30:48.198053+00:00",
+      "duration_ms": 969.56,
+      "attempts": 1,
+      "exit_code": 0,
+      "tests_passed": 1,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tests_total": 1,
+      "experiment_output": {
+        "status": "ok",
+        "task_id": "DE-003",
+        "title": "Deterministic ETL Pipeline",
+        "parameters": {
+          "source": "service_events.csv",
+          "stages": [
+            "extract",
+            "transform",
+            "load"
+          ]
+        },
+        "metrics": {
+          "summary_services": 5,
+          "idempotent_checksum": true,
+          "sha256_prefix": "020da5cc0552f01c",
+          "duplicates_removed": 1
+        },
+        "observations": [
+          "Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.",
+          "Lineage manifest recorded row counts and cleansing stats alongside checksum."
+        ],
+        "limitations": [
+          "Targets local filesystem artifacts rather than distributed object storage.",
+          "Full-refresh mode; incremental watermarks are outside this experiment scope."
+        ]
+      },
+      "benchmark_summary": null,
+      "validation_errors": [],
+      "error_message": null,
+      "stdout_excerpt": "{\n  \"status\": \"ok\",\n  \"task_id\": \"DE-003\",\n  \"title\": \"Deterministic ETL Pipeline\",\n  \"parameters\": {\n    \"source\": \"service_events.csv\",\n    \"stages\": [\n      \"extract\",\n      \"transform\",\n      \"load\"\n    ]\n  },\n  \"metrics\": {\n    \"summary_services\": 5,\n    \"idempotent_checksum\": true,\n    \"sha256_prefix\": \"020da5cc0552f01c\",\n    \"duplicates_removed\": 1\n  },\n  \"observations\": [\n    \"Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.\",\n    \"Lineage manifest recorded row counts and cleansing stats alongside checksum.\"\n  ],\n  \"limitations\": [\n    \"Targets local filesystem artifacts rather than distributed object storage.\",\n    \"Full-refresh mode; incremental watermarks are outside this experiment scope.\"\n  ]\n}",
+      "stderr_excerpt": "",
+      "report_md_path": "reports/daily/2026-12-28_de-003.md",
+      "report_json_path": "reports/daily/2026-12-28_de-003.json",
+      "pr_url": null,
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-28T12:30:47.228468+00:00"
+      }
+    },
     {
       "run_id": "2026-12-27-au-005-1992ac",
       "dedup_key": "AU-005:2026-12-27",

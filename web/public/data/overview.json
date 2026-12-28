@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-27T10:44:38.175190+00:00",
+  "generated_at": "2026-12-28T12:30:51.104542+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 11,
-    "pending_experiments": 361,
+    "completed_experiments": 12,
+    "pending_experiments": 360,
     "failed_experiments": 0,
-    "successful_runs": 11,
+    "successful_runs": 12,
     "failed_runs": 0,
-    "total_runs": 11,
+    "total_runs": 12,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 12,
+    "total_tests_passed": 13,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 19
+    "reports_generated": 20
   },
   "categories": [
     {
@@ -51,8 +51,8 @@
       "id": "data_engineering",
       "label": "Data Engineering",
       "total": 31,
-      "completed": 1,
-      "pending": 30,
+      "completed": 2,
+      "pending": 29,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-28-de-003-5a8962",
+      "task_id": "DE-003",
+      "task_title": "Deterministic ETL Pipeline",
+      "category": "data_engineering",
+      "category_label": "Data Engineering",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-28T12:30:47.225353+00:00",
+      "duration_ms": 969.56,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-28_de-003.md"
+    },
     {
       "run_id": "2026-12-27-au-005-1992ac",
       "task_id": "AU-005",
@@ -238,20 +252,6 @@
       "tests_passed": 1,
       "tests_total": 1,
       "report_md_path": "reports/daily/2026-12-23_pi-005.md"
-    },
-    {
-      "run_id": "2026-12-23-al-002-750abb",
-      "task_id": "AL-002",
-      "task_title": "Sorting Algorithms Suite",
-      "category": "algorithms",
-      "category_label": "Algorithms",
-      "status": "completed",
-      "trigger": "seed",
-      "started_at": "2026-12-23T06:46:08.951100+00:00",
-      "duration_ms": 11931.5,
-      "tests_passed": 1,
-      "tests_total": 1,
-      "report_md_path": "reports/daily/2026-12-23_al-002.md"
     }
   ],
   "latest_benchmarks": [

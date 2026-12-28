@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Deterministic ETL Pipeline",
+  "task_id": "DE-003",
+  "category": "data_engineering",
+  "category_label": "Data Engineering",
+  "execution_date": "2026-12-28T12:30:47.225353+00:00",
+  "run_id": "2026-12-28-de-003-5a8962",
+  "status": "completed",
+  "duration_ms": 969.56,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "source": "service_events.csv",
+    "stages": [
+      "extract",
+      "transform",
+      "load"
+    ]
+  },
+  "metrics": {
+    "summary_services": 5,
+    "idempotent_checksum": true,
+    "sha256_prefix": "020da5cc0552f01c",
+    "duplicates_removed": 1
+  },
+  "observations": [
+    "Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.",
+    "Lineage manifest recorded row counts and cleansing stats alongside checksum."
+  ],
+  "limitations": [
+    "Targets local filesystem artifacts rather than distributed object storage.",
+    "Full-refresh mode; incremental watermarks are outside this experiment scope."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-28T12:30:47.228468+00:00"
+  },
+  "error_message": null,
+  "content_hash": "e651200d9c20fea8",
+  "markdown_file": "2026-12-28_de-003.md"
+}
