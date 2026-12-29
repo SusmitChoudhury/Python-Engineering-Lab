@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:44:38.175190+00:00",
+  "generated_at": "2026-12-28T12:30:51.104542+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -702,11 +702,11 @@
         "pandas"
       ],
       "priority": 12,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-28T12:30:48.198053+00:00",
+      "last_duration_ms": 969.56,
+      "attempts": 1,
       "line_count": 120,
       "problem_statement": "Compose modular extract, transform, and load stages into an idempotent batch ETL job that emits curated outputs plus a SHA-256 lineage manifest.",
       "explanation": "Separating extract(), transform(), and load() keeps each stage independently testable. Writing deterministic sorted JSONL/CSV outputs alongside a content checksum manifest allows downstream consumers to verify completeness and detect drift.",
@@ -723,7 +723,27 @@
       ],
       "example_input": "service_events.csv -> extract -> clean+transform -> load summary + manifest",
       "example_output": "idempotent SHA-256 checksum across repeated executions",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-28-de-003-5a8962",
+        "status": "completed",
+        "started_at": "2026-12-28T12:30:47.225353+00:00",
+        "duration_ms": 969.56,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "summary_services": 5,
+          "idempotent_checksum": true,
+          "sha256_prefix": "020da5cc0552f01c",
+          "duplicates_removed": 1
+        },
+        "observations": [
+          "Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.",
+          "Lineage manifest recorded row counts and cleansing stats alongside checksum."
+        ],
+        "report_md_path": "reports/daily/2026-12-28_de-003.md"
+      }
     },
     {
       "id": "ML-004",

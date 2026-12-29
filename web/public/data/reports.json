@@ -1,6 +1,63 @@
 {
-  "generated_at": "2026-12-27T10:44:38.175190+00:00",
+  "generated_at": "2026-12-28T12:30:51.104542+00:00",
   "daily": [
+    {
+      "schema_version": 1,
+      "report_type": "daily",
+      "title": "Deterministic ETL Pipeline",
+      "task_id": "DE-003",
+      "category": "data_engineering",
+      "category_label": "Data Engineering",
+      "execution_date": "2026-12-28T12:30:47.225353+00:00",
+      "run_id": "2026-12-28-de-003-5a8962",
+      "status": "completed",
+      "duration_ms": 969.56,
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "parameters": {
+        "source": "service_events.csv",
+        "stages": [
+          "extract",
+          "transform",
+          "load"
+        ]
+      },
+      "metrics": {
+        "summary_services": 5,
+        "idempotent_checksum": true,
+        "sha256_prefix": "020da5cc0552f01c",
+        "duplicates_removed": 1
+      },
+      "observations": [
+        "Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.",
+        "Lineage manifest recorded row counts and cleansing stats alongside checksum."
+      ],
+      "limitations": [
+        "Targets local filesystem artifacts rather than distributed object storage.",
+        "Full-refresh mode; incremental watermarks are outside this experiment scope."
+      ],
+      "benchmark_id": null,
+      "benchmark_measurements": [],
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.5.5",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-28T12:30:47.228468+00:00"
+      },
+      "error_message": null,
+      "content_hash": "e651200d9c20fea8",
+      "markdown_file": "2026-12-28_de-003.md",
+      "markdown": "# Daily Engineering Report: Deterministic ETL Pipeline\n\n- **Task ID:** `DE-003`\n- **Category:** Data Engineering\n- **Execution Date (UTC):** `2026-12-28T12:30:47.225353+00:00`\n- **Run ID:** `2026-12-28-de-003-5a8962`\n- **Trigger:** `scheduled`\n- **Status:** **COMPLETED**\n- **Attempts:** 1\n- **Total Duration:** 969.56 ms\n- **Environment:** Python `3.12.16` on `Linux-7.0.0-1024-azure-x86_64-with-glibc2.43`\n\n## Objective\n\nModular extract-transform-load job emitting deterministic CSV summaries and SHA-256 lineage manifests.\n\n## Methodology\n\n1. Validated task registry entry and safe path bounds for `experiments/data_engineering/etl_pipeline.py`.\n2. Executed module script in an isolated subprocess (`shell=False`, timeout `60s`).\n3. Verified expected JSON schema keys against actual stdout payload.\n4. Executed verification test suite via `pytest tests/test_data_engineering.py -k etl`.\n\n## Input Parameters\n\n```json\n{\n  \"source\": \"service_events.csv\",\n  \"stages\": [\n    \"extract\",\n    \"transform\",\n    \"load\"\n  ]\n}\n```\n\n## Actual Results\n\n| Metric | Measured Value |\n| --- | --- |\n| summary_services | `5` |\n| idempotent_checksum | `True` |\n| sha256_prefix | `020da5cc0552f01c` |\n| duplicates_removed | `1` |\n\n## Test Results\n\n- **Command:** `pytest tests/test_data_engineering.py -k etl`\n- **Passed:** 1\n- **Failed:** 0\n- **Skipped:** 0\n- **Total Recorded:** 1\n\n## Benchmark Results\n\nNo comparative benchmark suite attached to this task.\n\n## Execution Time\n\n- **End-to-End Duration:** `969.56 ms` (0.97 s)\n\n## Technical Observations\n\n- Two independent ETL runs produced byte-for-byte identical SHA-256 summary outputs.\n- Lineage manifest recorded row counts and cleansing stats alongside checksum.\n\n## Limitations\n\n- Targets local filesystem artifacts rather than distributed object storage.\n- Full-refresh mode; incremental watermarks are outside this experiment scope.\n\n## Conclusion\n\nTask `DE-003` (Deterministic ETL Pipeline) passed execution validation and all automated unit tests. Artifacts are ready for review via pull request.\n"
+    },
     {
       "schema_version": 1,
       "report_type": "daily",
