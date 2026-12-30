@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "HTTP/1.1 Request Parser",
+  "task_id": "SN-001",
+  "category": "systems_networking",
+  "category_label": "Systems & Networking",
+  "execution_date": "2026-12-30T11:16:54.282279+00:00",
+  "run_id": "2026-12-30-sn-001-946d3c",
+  "status": "completed",
+  "duration_ms": 273.98,
+  "tests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "total": 2
+  },
+  "parameters": {
+    "raw_length_bytes": 146
+  },
+  "metrics": {
+    "method": "POST",
+    "target": "/v1/orders?dry_run=true",
+    "version": "HTTP/1.1",
+    "header_count": 4,
+    "merged_x_tag": "alpha, beta",
+    "body_length": 14
+  },
+  "observations": [
+    "Repeated X-Tag headers were combined in order with comma separation.",
+    "Content-Length matched the UTF-8 byte length of the parsed body."
+  ],
+  "limitations": [
+    "Does not decode chunked transfer encoding or folded obsolete headers.",
+    "Assumes UTF-8/ASCII-compatible header lines rather than strict ISO-8859-1 bytes."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.6.0",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-30T11:16:54.285384+00:00"
+  },
+  "error_message": null,
+  "content_hash": "a730b47f3630e1ab",
+  "markdown_file": "2026-12-30_sn-001.md"
+}
