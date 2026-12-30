@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-29T11:43:13.671128+00:00",
+  "generated_at": "2026-12-30T11:16:56.876298+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 13,
-    "pending_experiments": 359,
+    "completed_experiments": 14,
+    "pending_experiments": 358,
     "failed_experiments": 0,
-    "successful_runs": 13,
+    "successful_runs": 14,
     "failed_runs": 0,
-    "total_runs": 13,
+    "total_runs": 14,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 14,
+    "total_tests_passed": 16,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 21
+    "reports_generated": 22
   },
   "categories": [
     {
@@ -67,8 +67,8 @@
       "id": "systems_networking",
       "label": "Systems & Networking",
       "total": 31,
-      "completed": 0,
-      "pending": 31,
+      "completed": 1,
+      "pending": 30,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-30-sn-001-946d3c",
+      "task_id": "SN-001",
+      "task_title": "HTTP/1.1 Request Parser",
+      "category": "systems_networking",
+      "category_label": "Systems & Networking",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-30T11:16:54.282279+00:00",
+      "duration_ms": 273.98,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "report_md_path": "reports/daily/2026-12-30_sn-001.md"
+    },
     {
       "run_id": "2026-12-29-ml-004-79bbfb",
       "task_id": "ML-004",
@@ -238,20 +252,6 @@
       "tests_passed": 1,
       "tests_total": 1,
       "report_md_path": "reports/daily/2026-12-23_de-001.md"
-    },
-    {
-      "run_id": "2026-12-23-au-004-d6b2a5",
-      "task_id": "AU-004",
-      "task_title": "Structured Log Analyzer",
-      "category": "automation",
-      "category_label": "Automation",
-      "status": "completed",
-      "trigger": "seed",
-      "started_at": "2026-12-23T06:46:40.982913+00:00",
-      "duration_ms": 5719.05,
-      "tests_passed": 1,
-      "tests_total": 1,
-      "report_md_path": "reports/daily/2026-12-23_au-004.md"
     }
   ],
   "latest_benchmarks": [

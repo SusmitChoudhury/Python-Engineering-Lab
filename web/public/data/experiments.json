@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:43:13.671128+00:00",
+  "generated_at": "2026-12-30T11:16:56.876298+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -814,11 +814,11 @@
       "test_command": "pytest tests/test_systems_networking.py -k http_request_parser",
       "dependencies": [],
       "priority": 14,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-30T11:16:54.559387+00:00",
+      "last_duration_ms": 273.98,
+      "attempts": 1,
       "line_count": 126,
       "problem_statement": "Parse a raw HTTP/1.1 request message into its method, target, protocol version, case-normalized headers, and body while enforcing RFC-style structural checks.",
       "explanation": "The parser splits the message on the CRLF blank-line separator between the header section and body, validates the three-token request line and HTTP/1.x token, lowercases header names per RFC 9110, and merges repeated header values with commas.",
@@ -835,7 +835,29 @@
       ],
       "example_input": "POST /v1/items?limit=5 HTTP/1.1\\r\\nHost: api.example\\r\\nContent-Length: 7\\r\\n\\r\\nhello=1",
       "example_output": "method='POST', target='/v1/items?limit=5', headers={'host': 'api.example', ...}",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-30-sn-001-946d3c",
+        "status": "completed",
+        "started_at": "2026-12-30T11:16:54.282279+00:00",
+        "duration_ms": 273.98,
+        "tests_passed": 2,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 2,
+        "metrics": {
+          "method": "POST",
+          "target": "/v1/orders?dry_run=true",
+          "version": "HTTP/1.1",
+          "header_count": 4,
+          "merged_x_tag": "alpha, beta",
+          "body_length": 14
+        },
+        "observations": [
+          "Repeated X-Tag headers were combined in order with comma separation.",
+          "Content-Length matched the UTF-8 byte length of the parsed body."
+        ],
+        "report_md_path": "reports/daily/2026-12-30_sn-001.md"
+      }
     },
     {
       "id": "SC-001",

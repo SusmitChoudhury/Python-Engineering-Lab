@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-29T11:43:13.671128+00:00",
+  "generated_at": "2026-12-30T11:16:56.876298+00:00",
   "daily": [
+    {
+      "schema_version": 1,
+      "report_type": "daily",
+      "title": "HTTP/1.1 Request Parser",
+      "task_id": "SN-001",
+      "category": "systems_networking",
+      "category_label": "Systems & Networking",
+      "execution_date": "2026-12-30T11:16:54.282279+00:00",
+      "run_id": "2026-12-30-sn-001-946d3c",
+      "status": "completed",
+      "duration_ms": 273.98,
+      "tests": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "total": 2
+      },
+      "parameters": {
+        "raw_length_bytes": 146
+      },
+      "metrics": {
+        "method": "POST",
+        "target": "/v1/orders?dry_run=true",
+        "version": "HTTP/1.1",
+        "header_count": 4,
+        "merged_x_tag": "alpha, beta",
+        "body_length": 14
+      },
+      "observations": [
+        "Repeated X-Tag headers were combined in order with comma separation.",
+        "Content-Length matched the UTF-8 byte length of the parsed body."
+      ],
+      "limitations": [
+        "Does not decode chunked transfer encoding or folded obsolete headers.",
+        "Assumes UTF-8/ASCII-compatible header lines rather than strict ISO-8859-1 bytes."
+      ],
+      "benchmark_id": null,
+      "benchmark_measurements": [],
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.6.0",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-30T11:16:54.285384+00:00"
+      },
+      "error_message": null,
+      "content_hash": "a730b47f3630e1ab",
+      "markdown_file": "2026-12-30_sn-001.md",
+      "markdown": "# Daily Engineering Report: HTTP/1.1 Request Parser\n\n- **Task ID:** `SN-001`\n- **Category:** Systems & Networking\n- **Execution Date (UTC):** `2026-12-30T11:16:54.282279+00:00`\n- **Run ID:** `2026-12-30-sn-001-946d3c`\n- **Trigger:** `scheduled`\n- **Status:** **COMPLETED**\n- **Attempts:** 1\n- **Total Duration:** 273.98 ms\n- **Environment:** Python `3.12.16` on `Linux-7.0.0-1024-azure-x86_64-with-glibc2.43`\n\n## Objective\n\nParse a raw HTTP/1.1 request message into its method, target, protocol version, case-normalized headers, and body while enforcing RFC-style structural checks.\n\n## Methodology\n\n1. Validated task registry entry and safe path bounds for `experiments/systems_networking/http_request_parser.py`.\n2. Executed module script in an isolated subprocess (`shell=False`, timeout `60s`).\n3. Verified expected JSON schema keys against actual stdout payload.\n4. Executed verification test suite via `pytest tests/test_systems_networking.py -k http_request_parser`.\n\n## Input Parameters\n\n```json\n{\n  \"raw_length_bytes\": 146\n}\n```\n\n## Actual Results\n\n| Metric | Measured Value |\n| --- | --- |\n| method | `POST` |\n| target | `/v1/orders?dry_run=true` |\n| version | `HTTP/1.1` |\n| header_count | `4` |\n| merged_x_tag | `alpha, beta` |\n| body_length | `14` |\n\n## Test Results\n\n- **Command:** `pytest tests/test_systems_networking.py -k http_request_parser`\n- **Passed:** 2\n- **Failed:** 0\n- **Skipped:** 0\n- **Total Recorded:** 2\n\n## Benchmark Results\n\nNo comparative benchmark suite attached to this task.\n\n## Execution Time\n\n- **End-to-End Duration:** `273.98 ms` (0.27 s)\n\n## Technical Observations\n\n- Repeated X-Tag headers were combined in order with comma separation.\n- Content-Length matched the UTF-8 byte length of the parsed body.\n\n## Limitations\n\n- Does not decode chunked transfer encoding or folded obsolete headers.\n- Assumes UTF-8/ASCII-compatible header lines rather than strict ISO-8859-1 bytes.\n\n## Conclusion\n\nTask `SN-001` (HTTP/1.1 Request Parser) passed execution validation and all automated unit tests. Artifacts are ready for review via pull request.\n"
+    },
     {
       "schema_version": 1,
       "report_type": "daily",
