@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-28T12:30:51.104542+00:00",
+  "generated_at": "2026-12-29T11:43:13.671128+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 12,
-    "pending_experiments": 360,
+    "completed_experiments": 13,
+    "pending_experiments": 359,
     "failed_experiments": 0,
-    "successful_runs": 12,
+    "successful_runs": 13,
     "failed_runs": 0,
-    "total_runs": 12,
+    "total_runs": 13,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 13,
+    "total_tests_passed": 14,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 20
+    "reports_generated": 21
   },
   "categories": [
     {
@@ -59,8 +59,8 @@
       "id": "ml_engineering",
       "label": "Machine Learning Engineering",
       "total": 31,
-      "completed": 1,
-      "pending": 30,
+      "completed": 2,
+      "pending": 29,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2026-12-29-ml-004-79bbfb",
+      "task_id": "ML-004",
+      "task_title": "Model Evaluation & Cross-Validation",
+      "category": "ml_engineering",
+      "category_label": "Machine Learning Engineering",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2026-12-29T11:43:10.436171+00:00",
+      "duration_ms": 446.51,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2026-12-29_ml-004.md"
+    },
     {
       "run_id": "2026-12-28-de-003-5a8962",
       "task_id": "DE-003",
@@ -238,20 +252,6 @@
       "tests_passed": 1,
       "tests_total": 1,
       "report_md_path": "reports/daily/2026-12-23_au-004.md"
-    },
-    {
-      "run_id": "2026-12-23-pi-005-fa0d01",
-      "task_id": "PI-005",
-      "task_title": "Memory Management & __slots__",
-      "category": "python_internals",
-      "category_label": "Python Internals",
-      "status": "completed",
-      "trigger": "seed",
-      "started_at": "2026-12-23T06:46:26.211609+00:00",
-      "duration_ms": 9507.21,
-      "tests_passed": 1,
-      "tests_total": 1,
-      "report_md_path": "reports/daily/2026-12-23_pi-005.md"
     }
   ],
   "latest_benchmarks": [

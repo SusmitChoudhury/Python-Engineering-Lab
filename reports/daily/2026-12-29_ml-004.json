@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Model Evaluation & Cross-Validation",
+  "task_id": "ML-004",
+  "category": "ml_engineering",
+  "category_label": "Machine Learning Engineering",
+  "execution_date": "2026-12-29T11:43:10.436171+00:00",
+  "run_id": "2026-12-29-ml-004-79bbfb",
+  "status": "completed",
+  "duration_ms": 446.51,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "folds": 5,
+    "samples": 300,
+    "model": "LogisticRegressionNP"
+  },
+  "metrics": {
+    "cv_mean_f1": 0.9173,
+    "cv_std_f1": 0.0239,
+    "cv_mean_roc_auc": 0.9829,
+    "cv_std_roc_auc": 0.0125
+  },
+  "observations": [
+    "StandardScaler was refit independently inside each fold to prevent cross-fold leakage.",
+    "5-fold CV achieved mean F1=0.9173 and mean ROC-AUC=0.9829."
+  ],
+  "limitations": [
+    "ROC-AUC can look optimistic on severely imbalanced data compared to PR-AUC.",
+    "Fixed 0.5 threshold ignores domain-specific false-positive/false-negative costs."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.6.0",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-29T11:43:10.439309+00:00"
+  },
+  "error_message": null,
+  "content_hash": "bc56b2c959f5e596",
+  "markdown_file": "2026-12-29_ml-004.md"
+}

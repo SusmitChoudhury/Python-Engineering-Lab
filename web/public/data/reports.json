@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-28T12:30:51.104542+00:00",
+  "generated_at": "2026-12-29T11:43:13.671128+00:00",
   "daily": [
+    {
+      "schema_version": 1,
+      "report_type": "daily",
+      "title": "Model Evaluation & Cross-Validation",
+      "task_id": "ML-004",
+      "category": "ml_engineering",
+      "category_label": "Machine Learning Engineering",
+      "execution_date": "2026-12-29T11:43:10.436171+00:00",
+      "run_id": "2026-12-29-ml-004-79bbfb",
+      "status": "completed",
+      "duration_ms": 446.51,
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "parameters": {
+        "folds": 5,
+        "samples": 300,
+        "model": "LogisticRegressionNP"
+      },
+      "metrics": {
+        "cv_mean_f1": 0.9173,
+        "cv_std_f1": 0.0239,
+        "cv_mean_roc_auc": 0.9829,
+        "cv_std_roc_auc": 0.0125
+      },
+      "observations": [
+        "StandardScaler was refit independently inside each fold to prevent cross-fold leakage.",
+        "5-fold CV achieved mean F1=0.9173 and mean ROC-AUC=0.9829."
+      ],
+      "limitations": [
+        "ROC-AUC can look optimistic on severely imbalanced data compared to PR-AUC.",
+        "Fixed 0.5 threshold ignores domain-specific false-positive/false-negative costs."
+      ],
+      "benchmark_id": null,
+      "benchmark_measurements": [],
+      "environment": {
+        "python_version": "3.12.16",
+        "python_implementation": "CPython",
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "machine": "x86_64",
+        "processor": "unknown",
+        "cpu_count": 4,
+        "numpy_version": "2.6.0",
+        "pandas_version": "2.3.3",
+        "captured_at": "2026-12-29T11:43:10.439309+00:00"
+      },
+      "error_message": null,
+      "content_hash": "bc56b2c959f5e596",
+      "markdown_file": "2026-12-29_ml-004.md",
+      "markdown": "# Daily Engineering Report: Model Evaluation & Cross-Validation\n\n- **Task ID:** `ML-004`\n- **Category:** Machine Learning Engineering\n- **Execution Date (UTC):** `2026-12-29T11:43:10.436171+00:00`\n- **Run ID:** `2026-12-29-ml-004-79bbfb`\n- **Trigger:** `scheduled`\n- **Status:** **COMPLETED**\n- **Attempts:** 1\n- **Total Duration:** 446.51 ms\n- **Environment:** Python `3.12.16` on `Linux-7.0.0-1024-azure-x86_64-with-glibc2.43`\n\n## Objective\n\nConfusion matrix, precision/recall/F1, rank-based ROC-AUC, and leakage-free stratified 5-fold CV.\n\n## Methodology\n\n1. Validated task registry entry and safe path bounds for `experiments/ml_engineering/model_evaluation.py`.\n2. Executed module script in an isolated subprocess (`shell=False`, timeout `60s`).\n3. Verified expected JSON schema keys against actual stdout payload.\n4. Executed verification test suite via `pytest tests/test_ml_engineering.py -k evaluation`.\n\n## Input Parameters\n\n```json\n{\n  \"folds\": 5,\n  \"samples\": 300,\n  \"model\": \"LogisticRegressionNP\"\n}\n```\n\n## Actual Results\n\n| Metric | Measured Value |\n| --- | --- |\n| cv_mean_f1 | `0.9173` |\n| cv_std_f1 | `0.0239` |\n| cv_mean_roc_auc | `0.9829` |\n| cv_std_roc_auc | `0.0125` |\n\n## Test Results\n\n- **Command:** `pytest tests/test_ml_engineering.py -k evaluation`\n- **Passed:** 1\n- **Failed:** 0\n- **Skipped:** 0\n- **Total Recorded:** 1\n\n## Benchmark Results\n\nNo comparative benchmark suite attached to this task.\n\n## Execution Time\n\n- **End-to-End Duration:** `446.51 ms` (0.45 s)\n\n## Technical Observations\n\n- StandardScaler was refit independently inside each fold to prevent cross-fold leakage.\n- 5-fold CV achieved mean F1=0.9173 and mean ROC-AUC=0.9829.\n\n## Limitations\n\n- ROC-AUC can look optimistic on severely imbalanced data compared to PR-AUC.\n- Fixed 0.5 threshold ignores domain-specific false-positive/false-negative costs.\n\n## Conclusion\n\nTask `ML-004` (Model Evaluation & Cross-Validation) passed execution validation and all automated unit tests. Artifacts are ready for review via pull request.\n"
+    },
     {
       "schema_version": 1,
       "report_type": "daily",

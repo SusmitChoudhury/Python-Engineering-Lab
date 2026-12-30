@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:30:51.104542+00:00",
+  "generated_at": "2026-12-29T11:43:13.671128+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -759,11 +759,11 @@
         "numpy"
       ],
       "priority": 13,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-29T11:43:10.885835+00:00",
+      "last_duration_ms": 446.51,
+      "attempts": 1,
       "line_count": 137,
       "problem_statement": "Assess classifier reliability rigorously beyond raw accuracy using confusion matrices, precision, recall, F1, exact rank-based ROC-AUC, and k-fold CV.",
       "explanation": "ROC-AUC is computed via the Mann-Whitney U rank statistic, which is invariant to probability calibration monotonic shifts. Stratified K-Fold fits feature scalers strictly inside each training fold to prevent leakage.",
@@ -780,7 +780,27 @@
       ],
       "example_input": "5-fold CV over 300 binary samples using LogisticRegressionNP",
       "example_output": "mean F1, mean ROC-AUC, and fold std deviation",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-29-ml-004-79bbfb",
+        "status": "completed",
+        "started_at": "2026-12-29T11:43:10.436171+00:00",
+        "duration_ms": 446.51,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "cv_mean_f1": 0.9173,
+          "cv_std_f1": 0.0239,
+          "cv_mean_roc_auc": 0.9829,
+          "cv_std_roc_auc": 0.0125
+        },
+        "observations": [
+          "StandardScaler was refit independently inside each fold to prevent cross-fold leakage.",
+          "5-fold CV achieved mean F1=0.9173 and mean ROC-AUC=0.9829."
+        ],
+        "report_md_path": "reports/daily/2026-12-29_ml-004.md"
+      }
     },
     {
       "id": "SN-001",
