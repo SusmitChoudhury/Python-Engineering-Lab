@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Constant-Time Comparison",
+  "task_id": "SC-001",
+  "category": "security_cryptography",
+  "category_label": "Security & Cryptography",
+  "execution_date": "2026-12-31T11:37:59.802055+00:00",
+  "run_id": "2026-12-31-sc-001-7753dc",
+  "status": "completed",
+  "duration_ms": 501.3,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "candidate_count": 4
+  },
+  "metrics": {
+    "pair_checks": {
+      "case_0": true,
+      "case_1": false,
+      "case_2": false,
+      "case_3": false
+    },
+    "set_hit": true,
+    "set_miss": false
+  },
+  "observations": [
+    "Exact token returned True while near-miss and empty strings returned False.",
+    "Set verification iterated through all configured tokens instead of early returning."
+  ],
+  "limitations": [
+    "Python runtime interpreter noise cannot guarantee hardware-level side-channel silence.",
+    "Input length differences may still leak when comparing unequal-length secrets directly."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.6.0",
+    "pandas_version": "2.3.3",
+    "captured_at": "2026-12-31T11:37:59.805967+00:00"
+  },
+  "error_message": null,
+  "content_hash": "8f1abd4432d90fad",
+  "markdown_file": "2026-12-31_sc-001.md"
+}
