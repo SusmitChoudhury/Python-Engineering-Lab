@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:16:56.876298+00:00",
+  "generated_at": "2026-12-31T11:38:04.173062+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -871,11 +871,11 @@
       "test_command": "pytest tests/test_security_cryptography.py -k constant_time_compare",
       "dependencies": [],
       "priority": 15,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2026-12-31T11:38:00.307298+00:00",
+      "last_duration_ms": 501.3,
+      "attempts": 1,
       "line_count": 79,
       "problem_statement": "Compare authentication secrets, MAC tags, and API tokens without leaking matching prefix length through short-circuit string equality timing side channels.",
       "explanation": "Standard Python equality exits at the first differing byte. Encoding inputs as UTF-8 bytes and delegating to hmac.compare_digest scans the full length when sizes match, returning a strict boolean without prefix-dependent early return.",
@@ -892,7 +892,31 @@
       ],
       "example_input": "constant_time_equal('secret-token-1', 'secret-token-2')",
       "example_output": "False (verified via hmac.compare_digest)",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2026-12-31-sc-001-7753dc",
+        "status": "completed",
+        "started_at": "2026-12-31T11:37:59.802055+00:00",
+        "duration_ms": 501.3,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "pair_checks": {
+            "case_0": true,
+            "case_1": false,
+            "case_2": false,
+            "case_3": false
+          },
+          "set_hit": true,
+          "set_miss": false
+        },
+        "observations": [
+          "Exact token returned True while near-miss and empty strings returned False.",
+          "Set verification iterated through all configured tokens instead of early returning."
+        ],
+        "report_md_path": "reports/daily/2026-12-31_sc-001.md"
+      }
     },
     {
       "id": "NS-001",
