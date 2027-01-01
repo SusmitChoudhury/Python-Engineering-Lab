@@ -1,6 +1,6 @@
 schema_version: 1
 project: python-engineering-lab
-updated_at: '2026-12-30T11:16:54.562038+00:00'
+updated_at: '2027-01-01T11:52:46.040589+00:00'
 tasks:
 - id: DS-002
   title: Circular Ring-Buffer Queue
@@ -389,15 +389,15 @@ tasks:
     - metrics
     - observations
   priority: 15
-  status: pending
+  status: completed
   benchmark_id: null
-  last_executed_at: null
-  last_duration_ms: null
-  attempts: 0
+  last_executed_at: '2027-01-01T11:52:46.036647+00:00'
+  last_duration_ms: 300.13
+  attempts: 1
   max_retries: 2
   timeout_seconds: 60
   last_error: null
-  last_report_path: null
+  last_report_path: reports/daily/2027-01-01_sc-001.md
 - id: NS-001
   title: Bisection Root Finding
   category: numerical_scientific
