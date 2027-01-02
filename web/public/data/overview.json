@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-31T11:38:04.173062+00:00",
+  "generated_at": "2027-01-02T10:52:10.223041+00:00",
   "metrics": {
     "total_experiments": 372,
-    "completed_experiments": 15,
-    "pending_experiments": 357,
+    "completed_experiments": 16,
+    "pending_experiments": 356,
     "failed_experiments": 0,
-    "successful_runs": 15,
+    "successful_runs": 16,
     "failed_runs": 0,
-    "total_runs": 15,
+    "total_runs": 16,
     "success_rate_pct": 100.0,
-    "total_tests_passed": 17,
+    "total_tests_passed": 18,
     "total_tests_failed": 0,
     "benchmark_suites": 7,
-    "reports_generated": 23
+    "reports_generated": 24
   },
   "categories": [
     {
@@ -83,8 +83,8 @@
       "id": "numerical_scientific",
       "label": "Numerical & Scientific Computing",
       "total": 31,
-      "completed": 0,
-      "pending": 31,
+      "completed": 1,
+      "pending": 30,
       "failed": 0
     },
     {
@@ -113,6 +113,20 @@
     }
   ],
   "recent_activity": [
+    {
+      "run_id": "2027-01-02-ns-001-a9a1a0",
+      "task_id": "NS-001",
+      "task_title": "Bisection Root Finding",
+      "category": "numerical_scientific",
+      "category_label": "Numerical & Scientific Computing",
+      "status": "completed",
+      "trigger": "scheduled",
+      "started_at": "2027-01-02T10:52:07.344506+00:00",
+      "duration_ms": 463.97,
+      "tests_passed": 1,
+      "tests_total": 1,
+      "report_md_path": "reports/daily/2027-01-02_ns-001.md"
+    },
     {
       "run_id": "2026-12-31-sc-001-7753dc",
       "task_id": "SC-001",
@@ -238,20 +252,6 @@
       "tests_passed": 1,
       "tests_total": 1,
       "report_md_path": "reports/daily/2026-12-23_al-001.md"
-    },
-    {
-      "run_id": "2026-12-23-ml-005-73c7d6",
-      "task_id": "ML-005",
-      "task_title": "Model Performance Comparison Harness",
-      "category": "ml_engineering",
-      "category_label": "Machine Learning Engineering",
-      "status": "completed",
-      "trigger": "seed",
-      "started_at": "2026-12-23T06:47:10.028938+00:00",
-      "duration_ms": 9025.95,
-      "tests_passed": 1,
-      "tests_total": 1,
-      "report_md_path": "reports/daily/2026-12-23_ml-005.md"
     }
   ],
   "latest_benchmarks": [

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "report_type": "daily",
+  "title": "Bisection Root Finding",
+  "task_id": "NS-001",
+  "category": "numerical_scientific",
+  "category_label": "Numerical & Scientific Computing",
+  "execution_date": "2027-01-02T10:52:07.344506+00:00",
+  "run_id": "2027-01-02-ns-001-a9a1a0",
+  "status": "completed",
+  "duration_ms": 463.97,
+  "tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "parameters": {
+    "bracket": [
+      1.0,
+      2.0
+    ],
+    "tol": 1e-09,
+    "max_iter": 100
+  },
+  "metrics": {
+    "root": 1.5213797064,
+    "residual": 2.1086234980316476e-09,
+    "iterations": 30,
+    "theoretical_bound": 30,
+    "final_width": 1.862645149230957e-09
+  },
+  "observations": [
+    "Every iteration halved the bracket width deterministically without derivatives.",
+    "Observed iteration count stayed within the theoretical ceil(log2((b-a)/tol)) bound."
+  ],
+  "limitations": [
+    "Requires an initial bracket with f(a) * f(b) < 0 and misses even-multiplicity roots.",
+    "Linear convergence rate (one binary digit per iteration) is slower than Newton-Raphson."
+  ],
+  "benchmark_id": null,
+  "benchmark_measurements": [],
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 4,
+    "numpy_version": "2.6.0",
+    "pandas_version": "2.3.3",
+    "captured_at": "2027-01-02T10:52:07.347340+00:00"
+  },
+  "error_message": null,
+  "content_hash": "5ace9ce3172936cd",
+  "markdown_file": "2027-01-02_ns-001.md"
+}
