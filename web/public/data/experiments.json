@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:38:04.173062+00:00",
+  "generated_at": "2027-01-02T10:52:10.223041+00:00",
   "items": [
     {
       "id": "DS-002",
@@ -930,11 +930,11 @@
       "test_command": "pytest tests/test_numerical_scientific.py -k bisection_root",
       "dependencies": [],
       "priority": 16,
-      "status": "pending",
+      "status": "completed",
       "benchmark_id": null,
-      "last_executed_at": null,
-      "last_duration_ms": null,
-      "attempts": 0,
+      "last_executed_at": "2027-01-02T10:52:07.811330+00:00",
+      "last_duration_ms": 463.97,
+      "attempts": 1,
       "line_count": 103,
       "problem_statement": "Locate a root of a continuous scalar function on a sign-changing interval [a, b] while recording the bracket narrowing history.",
       "explanation": "By the Intermediate Value Theorem, if f(a) and f(b) have opposite signs, a root lies in (a, b). Each iteration evaluates the midpoint m = (a + b) / 2 and replaces the endpoint sharing the sign of f(m), halving the interval width.",
@@ -951,7 +951,28 @@
       ],
       "example_input": "f(x) = x^3 - x - 2 on [1.0, 2.0], tol=1e-9",
       "example_output": "root=1.5213797068, iterations=30, |f(root)|<1e-9",
-      "latest_run": null
+      "latest_run": {
+        "run_id": "2027-01-02-ns-001-a9a1a0",
+        "status": "completed",
+        "started_at": "2027-01-02T10:52:07.344506+00:00",
+        "duration_ms": 463.97,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "tests_total": 1,
+        "metrics": {
+          "root": 1.5213797064,
+          "residual": 2.1086234980316476e-09,
+          "iterations": 30,
+          "theoretical_bound": 30,
+          "final_width": 1.862645149230957e-09
+        },
+        "observations": [
+          "Every iteration halved the bracket width deterministically without derivatives.",
+          "Observed iteration count stayed within the theoretical ceil(log2((b-a)/tol)) bound."
+        ],
+        "report_md_path": "reports/daily/2027-01-02_ns-001.md"
+      }
     },
     {
       "id": "SA-001",
